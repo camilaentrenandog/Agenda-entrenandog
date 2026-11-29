@@ -1,4 +1,3 @@
-/* Prototipo local: sin solicitudes de red, persistencia ni reservas reales. */
 (() => {
   const form = document.querySelector('#evaluation-form');
   if (!form) return;
@@ -9,8 +8,8 @@
   const counter = document.querySelector('#step-counter');
   const label = document.querySelector('#step-label');
   const error = document.querySelector('#form-error');
-  const calendar = document.querySelector('#calendar-preview');
   const phone = document.querySelector('#tutor-phone');
+  const calendly = 'https://calendly.com/cursos-entrenandog/30min';
   let current = 0;
 
   function clearError() {
@@ -26,7 +25,6 @@
     current = Math.max(0, Math.min(index, steps.length - 1));
     clearError();
     form.hidden = false;
-    calendar.hidden = true;
     steps.forEach((step, position) => {
       step.hidden = position !== current;
       step.disabled = position !== current;
@@ -37,7 +35,7 @@
     previous.disabled = current === 0;
     next.disabled = false;
     next.innerHTML = current === steps.length - 1
-      ? 'Ver calendario <span aria-hidden="true">→</span>'
+      ? 'Enviar y elegir horario <span aria-hidden="true">→</span>'
       : 'Siguiente <span aria-hidden="true">→</span>';
     if (focus) steps[current].querySelector('.step-title').focus({ preventScroll: true });
   }
@@ -74,15 +72,6 @@
   const CRM = 'https://script.google.com/macros/s/AKfycbwbaSG-cdtqiWROFE0erD7rNYpKBW1Vy-1zBjmuOPcfO1BTJZYAEGeeqnzf77n6JCOe/exec';
   const abierto = Date.now();
 
-  function abrirAgenda() {
-    form.hidden = true;
-    steps.forEach(step => { step.disabled = true; });
-    calendar.hidden = false;
-    counter.textContent = 'Siguiente paso';
-    label.textContent = 'Elige tu horario';
-    document.querySelector('#calendar-title').focus({ preventScroll: true });
-  }
-
   async function enviar() {
     // FormData ignora los campos deshabilitados, y acá todos los pasos menos el
     // actual lo están: hay que recorrer los campos a mano o se envía solo el último paso.
@@ -113,22 +102,21 @@
     next.textContent = 'Enviando…';
     try {
       await enviar();
-      abrirAgenda();
+      window.location.assign(calendly);
     } catch (fallo) {
       error.textContent = fallo.message && fallo.message !== 'Failed to fetch'
         ? fallo.message
         : 'No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo otra vez.';
       error.hidden = false;
+      next.innerHTML = 'Reintentar <span aria-hidden="true">→</span>';
       console.error(fallo);
     } finally {
       next.disabled = false;
-      next.innerHTML = 'Enviar solicitud';
     }
   }
 
   next.addEventListener('click', advance);
   previous.addEventListener('click', () => showStep(current - 1));
-  document.querySelector('#edit-application').addEventListener('click', () => showStep(steps.length - 1));
   form.addEventListener('submit', event => { event.preventDefault(); advance(); });
   form.addEventListener('input', event => {
     if (typeof event.target.setCustomValidity === 'function') event.target.setCustomValidity('');

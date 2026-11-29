@@ -8,8 +8,8 @@
   <meta name="description" content="Entiende qué puede estar detrás de esas reacciones o comportamientos que complican el día a día y les dificultan disfrutar juntos. Asesoría 1 a 1 con Camila López Bennett.">
   <link rel="preload" href="assets/fonts/LoraVariable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/ManropeVariable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="easy-vsl-asesoria.css?v=20261129-02">
-  <script src="easy-vsl-asesoria.js?v=20261129-02" defer></script>
+  <link rel="stylesheet" href="easy-vsl-asesoria.css?v=20261129-03">
+  <script src="easy-vsl-asesoria.js?v=20261129-03" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -40,7 +40,7 @@
       <div class="application-card">
         <h2 id="application-title" class="visually-hidden">Solicitud de evaluación</h2>
         <div class="application-progress" aria-live="polite" aria-atomic="true"><span id="step-counter">Paso 1 de 5</span><span id="step-label">Tu situación</span></div>
-        <!-- Prototipo local: respuestas solo en memoria de esta vista; sin envíos ni persistencia. -->
+        <!-- La solicitud se guarda antes de abrir Calendly. -->
         <form id="evaluation-form" novalidate autocomplete="off">
           <fieldset data-form-step data-step-label="Tu situación" disabled>
             <legend class="visually-hidden">Tu situación</legend>
@@ -98,11 +98,6 @@
             <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
 </form>
-        <section class="calendar-preview" id="calendar-preview" aria-labelledby="calendar-title" hidden>
-          <h3 class="step-title" id="calendar-title" tabindex="-1">Elige un horario para conversar</h3>
-          <div class="calendar-pending"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="7" width="22" height="21" rx="3"/><path d="M5 13h22M11 4v6M21 4v6M11 19h3M19 19h3M11 23h3"/></svg><p>Calendario en preparación</p><span>Aquí verás los días y las horas disponibles de Camila.</span></div>
-          <div class="form-navigation"><button class="form-back" id="edit-application" type="button"><span aria-hidden="true">←</span> Revisar mis datos</button></div>
-        </section>
         <noscript><p class="field-note">Activa JavaScript para recorrer los pasos de este formulario de prueba.</p></noscript>
       </div>
     </section>
