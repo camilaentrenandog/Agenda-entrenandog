@@ -1,0 +1,100 @@
+/* Prototipo local: sin solicitudes de red, persistencia ni reservas reales. */
+(() => {
+  const form = document.querySelector('#evaluation-form');
+  if (!form) return;
+
+  const steps = [...form.querySelectorAll('[data-form-step]')];
+  const next = document.querySelector('#next-step');
+  const previous = document.querySelector('#previous-step');
+  const counter = document.querySelector('#step-counter');
+  const label = document.querySelector('#step-label');
+  const error = document.querySelector('#form-error');
+  const calendar = document.querySelector('#calendar-preview');
+  const phone = document.querySelector('#tutor-phone');
+  let current = 0;
+
+  function clearError() {
+    error.hidden = true;
+    error.textContent = '';
+    form.querySelectorAll('[aria-invalid]').forEach(field => {
+      field.removeAttribute('aria-invalid');
+      field.removeAttribute('aria-errormessage');
+    });
+  }
+
+  function showStep(index, focus = true) {
+    current = Math.max(0, Math.min(index, steps.length - 1));
+    clearError();
+    form.hidden = false;
+    calendar.hidden = true;
+    steps.forEach((step, position) => {
+      step.hidden = position !== current;
+      step.disabled = position !== current;
+    });
+    counter.textContent = `Paso ${current + 1} de ${steps.length}`;
+    label.textContent = steps[current].dataset.stepLabel;
+    previous.hidden = current === 0;
+    previous.disabled = current === 0;
+    next.disabled = false;
+    next.innerHTML = current === steps.length - 1
+      ? 'Ver calendario <span aria-hidden="true">→</span>'
+      : 'Siguiente <span aria-hidden="true">→</span>';
+    if (focus) steps[current].querySelector('.step-title').focus({ preventScroll: true });
+  }
+
+  function validateStep() {
+    clearError();
+    const controls = [...steps[current].querySelectorAll('input, textarea')];
+    controls.forEach(field => {
+      field.setCustomValidity('');
+      if (field.required && !['radio', 'checkbox'].includes(field.type) && !field.value.trim()) {
+        field.setCustomValidity('Completa este campo para continuar.');
+      }
+    });
+    if (steps[current].contains(phone) && phone.value.trim()) {
+      const digits = phone.value.replace(/\D/g, '');
+      if (!/^[+\d\s().-]+$/.test(phone.value) || digits.length < 7 || digits.length > 15) {
+        phone.setCustomValidity('Escribe un teléfono válido, incluyendo el código de país.');
+      }
+    }
+    const invalid = controls.find(field => !field.checkValidity());
+    if (!invalid) return true;
+    let message = invalid.validationMessage;
+    if (invalid.type === 'radio') message = 'Selecciona la opción que mejor describe tu situación.';
+    else if (invalid.validity.typeMismatch) message = 'Revisa el formato de tu correo electrónico.';
+    else if (invalid.validity.valueMissing) message = 'Completa este campo para continuar.';
+    error.textContent = message;
+    error.hidden = false;
+    invalid.setAttribute('aria-invalid', 'true');
+    invalid.setAttribute('aria-errormessage', 'form-error');
+    invalid.focus();
+    return false;
+  }
+
+  function advance() {
+    if (!validateStep()) return;
+    if (current < steps.length - 1) {
+      showStep(current + 1);
+      return;
+    }
+    // La integración futura debe guardar la solicitud en backend y esperar
+    // confirmación antes de abrir la agenda. Esta maqueta solo cambia la vista.
+    form.hidden = true;
+    steps.forEach(step => { step.disabled = true; });
+    calendar.hidden = false;
+    counter.textContent = 'Siguiente paso';
+    label.textContent = 'Elige tu horario';
+    document.querySelector('#calendar-title').focus({ preventScroll: true });
+  }
+
+  next.addEventListener('click', advance);
+  previous.addEventListener('click', () => showStep(current - 1));
+  document.querySelector('#edit-application').addEventListener('click', () => showStep(steps.length - 1));
+  form.addEventListener('submit', event => { event.preventDefault(); advance(); });
+  form.addEventListener('input', event => {
+    if (typeof event.target.setCustomValidity === 'function') event.target.setCustomValidity('');
+    clearError();
+  });
+  form.addEventListener('change', clearError);
+  showStep(0, false);
+})();
