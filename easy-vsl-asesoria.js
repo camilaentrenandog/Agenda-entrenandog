@@ -84,7 +84,16 @@
   }
 
   async function enviar() {
-    const datos = Object.fromEntries(new FormData(form).entries());
+    // FormData ignora los campos deshabilitados, y acá todos los pasos menos el
+    // actual lo están: hay que recorrer los campos a mano o se envía solo el último paso.
+    const datos = {};
+    form.querySelectorAll('input[name], textarea[name], select[name]').forEach(campo => {
+      if (campo.type === 'checkbox' || campo.type === 'radio') {
+        if (campo.checked) datos[campo.name] = campo.value || 'on';
+      } else {
+        datos[campo.name] = campo.value;
+      }
+    });
     datos.ms = Date.now() - abierto;
     datos.origen = 'landing-agenda';
     // Se envía como texto plano a propósito: evita el preflight CORS que
@@ -106,7 +115,9 @@
       await enviar();
       abrirAgenda();
     } catch (fallo) {
-      error.textContent = 'No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo otra vez.';
+      error.textContent = fallo.message && fallo.message !== 'Failed to fetch'
+        ? fallo.message
+        : 'No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo otra vez.';
       error.hidden = false;
       console.error(fallo);
     } finally {
