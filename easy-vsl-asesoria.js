@@ -98,3 +98,13 @@
   form.addEventListener('change', clearError);
   showStep(0, false);
 })();
+
+// El reproductor de YouTube se carga solo al hacer clic: el hero no paga su peso al abrir.
+document.querySelectorAll('[data-video]').forEach(portada => portada.addEventListener('click', () => {
+  const marco = document.createElement('iframe');
+  marco.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(portada.dataset.video)}?autoplay=1&rel=0`;
+  marco.title = portada.getAttribute('aria-label');
+  marco.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  marco.allowFullscreen = true;
+  portada.replaceWith(marco);
+}));
