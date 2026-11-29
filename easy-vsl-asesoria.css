@@ -124,3 +124,4 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}.button:hover{transform:none}}
 @media(forced-colors:active){.easy-hero h1{background:none;color:CanvasText;-webkit-text-fill-color:CanvasText;filter:none}.form-next,.form-navigation{background:Canvas;color:CanvasText;border:1px solid ButtonText}}
 @media print{.skip-link,.easy-hero::before,.easy-hero::after{display:none}.easy-hero-copy,.easy-video-frame{width:100%}.easy-hero{padding-top:24px}.easy-hero h1{font-size:32px;background:none;color:#143d27;-webkit-text-fill-color:#143d27;filter:none}.easy-subtitle{font-size:16px}.easy-video-frame,.application-card{break-inside:avoid;box-shadow:none}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

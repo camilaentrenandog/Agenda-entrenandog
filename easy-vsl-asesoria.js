@@ -71,20 +71,48 @@
     return false;
   }
 
-  function advance() {
-    if (!validateStep()) return;
-    if (current < steps.length - 1) {
-      showStep(current + 1);
-      return;
-    }
-    // La integración futura debe guardar la solicitud en backend y esperar
-    // confirmación antes de abrir la agenda. Esta maqueta solo cambia la vista.
+  const CRM = 'https://script.google.com/macros/s/AKfycbwbaSG-cdtqiWROFE0erD7rNYpKBW1Vy-1zBjmuOPcfO1BTJZYAEGeeqnzf77n6JCOe/exec';
+  const abierto = Date.now();
+
+  function abrirAgenda() {
     form.hidden = true;
     steps.forEach(step => { step.disabled = true; });
     calendar.hidden = false;
     counter.textContent = 'Siguiente paso';
     label.textContent = 'Elige tu horario';
     document.querySelector('#calendar-title').focus({ preventScroll: true });
+  }
+
+  async function enviar() {
+    const datos = Object.fromEntries(new FormData(form).entries());
+    datos.ms = Date.now() - abierto;
+    datos.origen = 'landing-agenda';
+    // Se envía como texto plano a propósito: evita el preflight CORS que
+    // Apps Script no responde.
+    const respuesta = await fetch(CRM, { method: 'POST', body: JSON.stringify(datos) });
+    const cuerpo = await respuesta.json();
+    if (!cuerpo.ok) throw new Error(cuerpo.error || 'No se pudo guardar');
+  }
+
+  async function advance() {
+    if (!validateStep()) return;
+    if (current < steps.length - 1) {
+      showStep(current + 1);
+      return;
+    }
+    next.disabled = true;
+    next.textContent = 'Enviando…';
+    try {
+      await enviar();
+      abrirAgenda();
+    } catch (fallo) {
+      error.textContent = 'No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo otra vez.';
+      error.hidden = false;
+      console.error(fallo);
+    } finally {
+      next.disabled = false;
+      next.innerHTML = 'Enviar solicitud';
+    }
   }
 
   next.addEventListener('click', advance);
