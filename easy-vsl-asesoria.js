@@ -9,7 +9,7 @@
   const label = document.querySelector('#step-label');
   const error = document.querySelector('#form-error');
   const phone = document.querySelector('#tutor-phone');
-  const calendly = 'https://calendly.com/cursos-entrenandog/30min';
+  const calendly = 'https://calendly.com/camilalopezbennett/30min';
   let current = 0;
 
   function clearError() {
