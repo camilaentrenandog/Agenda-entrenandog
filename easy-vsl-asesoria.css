@@ -28,6 +28,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .easy-hero h1{color:var(--heading);font-family:var(--serif);font-size:clamp(1.75rem,calc(1.125rem + 3.2vw),4.5rem);font-weight:700;line-height:1.12;letter-spacing:-.025em;text-wrap:balance;padding-bottom:.14em;margin-bottom:-.14em;filter:drop-shadow(1.5px 2px 0 rgb(14 57 32 / 18%))}
 @supports (background-clip:text) or (-webkit-background-clip:text){.easy-hero h1{background:linear-gradient(165deg,#258044 0%,#1b6539 38%,#103822 82%,#10261b 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}}
 .easy-subtitle{width:86%;max-width:1040px;margin:clamp(20px,1.9vw,28px) auto 0;font-size:clamp(1.0625rem,calc(.875rem + .55vw),1.5rem);font-weight:600;line-height:1.5;letter-spacing:0;text-wrap:balance}
+.easy-subtitle+.easy-subtitle{margin-top:14px}
 .easy-video-frame{width:calc(100% - 32px);max-width:640px;margin:clamp(24px,2.2vw,32px) auto 0;padding:6px;border:1px solid var(--line);border-radius:22px;background:var(--white);box-shadow:0 10px 26px rgb(23 99 52 / 5%)}
 /* Los rótulos no estiran el espacio reservado al video, incluso en 320 px. */
 .easy-video-placeholder{position:relative;aspect-ratio:16/9;width:100%;padding:0;border:0;border-radius:15px;background:var(--green);color:var(--white);overflow:hidden;cursor:pointer;display:block}
