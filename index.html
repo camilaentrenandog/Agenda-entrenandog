@@ -32,7 +32,9 @@
   };
   fbq('set', 'autoConfig', false, window.ENTRENANDOG_PIXEL_ID);
   fbq('init', window.ENTRENANDOG_PIXEL_ID);
-  fbq('track', 'PageView', {}, { eventID: window.ENTRENANDOG_EVENT_ID('pageview') });
+  // 'landing' distingue de qué página viene el PageView: en Meta vas a poder
+  // filtrar o segmentar anuncios por esta landing en particular.
+  fbq('track', 'PageView', { landing: 'landing-agenda' }, { eventID: window.ENTRENANDOG_EVENT_ID('pageview') });
   </script>
   <noscript><img height="1" width="1" style="display:none"
   src="https://www.facebook.com/tr?id=1134941072770474&ev=PageView&noscript=1"
