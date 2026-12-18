@@ -71,8 +71,11 @@
 
   const CRM = 'https://script.google.com/macros/s/AKfycbwbaSG-cdtqiWROFE0erD7rNYpKBW1Vy-1zBjmuOPcfO1BTJZYAEGeeqnzf77n6JCOe/exec';
   const abierto = Date.now();
+  // Se guardan afuera de enviar() para que, cuando Calendly confirme el
+  // agendamiento, el listener de abajo sepa quién fue y qué respondió.
+  let datosEnviados = null;
 
-  async function enviar() {
+  function recolectarDatos() {
     // FormData ignora los campos deshabilitados, y acá todos los pasos menos el
     // actual lo están: hay que recorrer los campos a mano o se envía solo el último paso.
     const datos = {};
@@ -85,12 +88,33 @@
     });
     datos.ms = Date.now() - abierto;
     datos.origen = 'landing-agenda';
+    return datos;
+  }
+
+  async function enviar(datos) {
     // Se envía como texto plano a propósito: evita el preflight CORS que
     // Apps Script no responde.
     const respuesta = await fetch(CRM, { method: 'POST', body: JSON.stringify(datos) });
     const cuerpo = await respuesta.json();
     if (!cuerpo.ok) throw new Error(cuerpo.error || 'No se pudo guardar');
   }
+
+  // Cliente potencial: se dispara solo cuando Calendly confirma que la
+  // persona eligió hora de verdad, no cuando solo abre el widget.
+  function avisarClientePotencial() {
+    if (!window.fbq || !datosEnviados) return;
+    fbq('track', 'Lead', {
+      busco_ayuda_antes: datosEnviados.ayuda_previa || '',
+      contexto: datosEnviados.contexto || '',
+      comportamiento: datosEnviados.comportamiento || '',
+      compromiso: datosEnviados.compromiso || ''
+    }, { eventID: window.ENTRENANDOG_EVENT_ID('lead-agenda') });
+  }
+
+  window.addEventListener('message', event => {
+    if (event.origin !== 'https://calendly.com') return;
+    if (event.data && event.data.event === 'calendly.event_scheduled') avisarClientePotencial();
+  });
 
   async function advance() {
     if (!validateStep()) return;
@@ -101,8 +125,15 @@
     next.disabled = true;
     next.textContent = 'Enviando…';
     try {
-      await enviar();
-      window.location.assign(calendly);
+      const datos = recolectarDatos();
+      await enviar(datos);
+      datosEnviados = datos;
+      next.textContent = 'Enviado';
+      // Se abre embebido (no se sale de entrenandog.cl): así se puede
+      // escuchar el mensaje de Calendly cuando confirme la hora. Si el
+      // widget no alcanzó a cargar, se cae al redirect de siempre.
+      if (window.Calendly) window.Calendly.initPopupWidget({ url: calendly });
+      else window.location.assign(calendly);
     } catch (fallo) {
       error.textContent = fallo.message && fallo.message !== 'Failed to fetch'
         ? fallo.message

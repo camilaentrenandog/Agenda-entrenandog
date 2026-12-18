@@ -8,8 +8,36 @@
   <meta name="description" content="Aprende a comprender a tu perro como yo comprendo a Kala. Asesoría 1 a 1 con herramientas adaptadas a tu perro y a tu realidad.">
   <link rel="preload" href="assets/fonts/LoraVariable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/ManropeVariable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="easy-vsl-asesoria.css?v=20261130-01">
-  <script src="easy-vsl-asesoria.js?v=20261130-01" defer></script>
+  <link rel="stylesheet" href="easy-vsl-asesoria.css?v=20261218-01">
+  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+  <script src="easy-vsl-asesoria.js?v=20261218-01" defer></script>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  window.ENTRENANDOG_PIXEL_ID = '1134941072770474';
+  // Un id unico por evento: evita el doble conteo y es lo que permitira
+  // deduplicar contra la API de Conversiones si algun dia se monta.
+  window.ENTRENANDOG_EVENT_ID = function (nombre) {
+    var unico;
+    try { unico = window.crypto.randomUUID(); }
+    catch (error) { unico = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); }
+    return 'edog-' + nombre + '-' + unico;
+  };
+  fbq('set', 'autoConfig', false, window.ENTRENANDOG_PIXEL_ID);
+  fbq('init', window.ENTRENANDOG_PIXEL_ID);
+  fbq('track', 'PageView', {}, { eventID: window.ENTRENANDOG_EVENT_ID('pageview') });
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1134941072770474&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -46,7 +74,23 @@
           <fieldset data-form-step data-step-label="Tu situación" disabled>
             <legend class="visually-hidden">Tu situación</legend>
             <h3 class="step-title" tabindex="-1">Cuéntame qué está pasando</h3>
-            <label for="case-description">¿Qué situación con tu perro te preocupa y en qué momentos ocurre?<textarea id="case-description" name="situacion" rows="3" required maxlength="3000" placeholder="Cuéntame cómo lo están viviendo en su día a día."></textarea></label>
+            <div class="commitment-options" role="radiogroup" aria-labelledby="contexto-question">
+              <p id="contexto-question" class="field-question">¿En qué momentos ocurre lo que te preocupa?</p>
+              <label class="radio-option"><input name="contexto" type="radio" value="paseos" required><span>Durante los paseos</span></label>
+              <label class="radio-option"><input name="contexto" type="radio" value="casa" required><span>En casa</span></label>
+              <label class="radio-option"><input name="contexto" type="radio" value="convivencia" required><span>En la convivencia con otros perros o personas</span></label>
+              <label class="radio-option"><input name="contexto" type="radio" value="varios" required><span>En varios de estos momentos</span></label>
+            </div>
+            <div class="commitment-options" role="radiogroup" aria-labelledby="comportamiento-question">
+              <p id="comportamiento-question" class="field-question">¿Qué es lo que más te cuesta con él?</p>
+              <label class="radio-option"><input name="comportamiento" type="radio" value="ladra" required><span>Ladra mucho</span></label>
+              <label class="radio-option"><input name="comportamiento" type="radio" value="correa" required><span>Tira de la correa</span></label>
+              <label class="radio-option"><input name="comportamiento" type="radio" value="miedo" required><span>Tiene miedo o se pone nervioso</span></label>
+              <label class="radio-option"><input name="comportamiento" type="radio" value="reacciona" required><span>Reacciona con otros perros o personas</span></label>
+              <label class="radio-option"><input name="comportamiento" type="radio" value="muerde" required><span>Muerde o intenta morder</span></label>
+              <label class="radio-option"><input name="comportamiento" type="radio" value="otra" required><span>Otra cosa</span></label>
+            </div>
+            <label for="case-description"><span>Cuéntame en una frase qué pasa exactamente <span class="optional">(opcional)</span></span><textarea id="case-description" name="situacion_detalle" rows="2" maxlength="1000" placeholder="Así llego sabiendo un poco más antes de la llamada."></textarea></label>
           </fieldset>
           <fieldset data-form-step data-step-label="Su contexto" hidden disabled>
             <legend class="visually-hidden">Su contexto</legend>
@@ -60,7 +104,11 @@
           <fieldset data-form-step data-step-label="Lo que buscas" hidden disabled>
             <legend class="visually-hidden">Lo que buscas</legend>
             <h3 class="step-title" tabindex="-1">Lo que has intentado y lo que buscas</h3>
-            <label for="previous-help">¿Has buscado ayuda o probado alguna pauta? ¿Cómo les fue?<textarea id="previous-help" name="ayuda_previa" rows="2" required maxlength="2000" placeholder="También puedes contarme si todavía no has probado nada."></textarea></label>
+            <div class="commitment-options" role="radiogroup" aria-labelledby="ayuda-question">
+              <p id="ayuda-question" class="field-question">¿Has buscado ayuda antes o probado alguna pauta con tu perro?</p>
+              <label class="radio-option"><input name="ayuda_previa" type="radio" value="si" required><span>Sí, ya busqué ayuda o probé alguna pauta</span></label>
+              <label class="radio-option"><input name="ayuda_previa" type="radio" value="no" required><span>No, todavía no he buscado ayuda</span></label>
+            </div>
             <label for="desired-change">¿Qué te gustaría mejorar en su día a día?<textarea id="desired-change" name="objetivo" rows="2" required maxlength="1500" placeholder="¿Qué les gustaría poder disfrutar juntos?"></textarea></label>
           </fieldset>
           <fieldset data-form-step data-step-label="Tu participación" hidden disabled>
