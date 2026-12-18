@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="360" viewBox="400 30 400 370" fill="none">
+  <title>Observar al perro en su entorno</title>
+  <desc>Tres escenas dibujadas a mano muestran al mismo perro observando a otro perro, una experiencia emocional posible y una respuesta corporal mientras su tutor lo acompaña.</desc>
+  <defs>
+    <style>
+      .ink{stroke:#252A2D;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+      .fine{stroke:#252A2D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+      .soft{stroke:#252A2D;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.28}
+      .paper{fill:#fff}
+      .cream{fill:#F6E9DE}
+      .sage{fill:#E7F2E8}
+    </style>
+    <!-- El cuerpo y las marcas se repiten para que sea reconocible el mismo perro. -->
+    <g id="patas-lejanas" class="ink" fill="#F6E9DE">
+      <path d="M87 99c-3 13-3 31-7 45l-1 6c4 3 13 3 18 1l3-8 12-37"/>
+      <path d="M159 92c5 18 10 36 16 51l-1 6c5 3 15 3 20 0l-2-7c-9-16-13-35-18-51"/>
+    </g>
+    <g id="tronco-perro">
+      <path class="paper ink" d="M57 65C39 65 26 54 18 41c1 17 14 31 35 38-3 11-1 21 11 27 17 9 30-2 43 0 13 3 33 4 48-4l10-18c15-2 26-10 31-19l15-1c7-1 12-5 11-9l-17-6c-4-10-11-15-20-16l-1-11c-5-10-16-14-25-7-7 6-9 18-9 30l-9 11c-17-7-39-10-61-7-9 2-17 8-23 16Z"/>
+      <!-- Oreja caída y manchas: mestizo, sin asociarlo a una raza concreta. -->
+      <path class="cream" d="M147 50c-9-2-18-2-28-2-2 10 5 20 17 23l16-4 5-10Z"/>
+      <path class="cream fine" d="M162 20c-10 5-14 21-13 35 0 8 4 14 10 13 9-9 15-27 12-38-1-5-4-9-9-10Z"/>
+      <path class="fine" d="M157 28c-4 7-6 15-6 24"/>
+      <path class="fine" d="M184 34c5 2 10 5 13 10"/>
+      <path class="fine" d="M196 64c-3 4-8 5-14 4"/>
+      <path class="ink" d="m215 52 6 3-3 4-6-2Z" fill="#252A2D"/>
+      <ellipse cx="185" cy="48" rx="2.5" ry="3" fill="#252A2D"/>
+      <path class="fine" d="m176 76-7 10m-2-4-4 9"/>
+      <path class="fine" d="m63 62 10-5m-2 3 8-3"/>
+      <path class="soft" d="M82 52c17-3 36-2 51 3"/>
+      <path class="fine" d="m95 102-6-3m11 5-4-3"/>
+    </g>
+    <g id="pata-trasera" class="paper ink">
+      <path d="M68 98c-1 12-5 23-9 32l-5 14-4 6c3 4 14 5 19 2l3-7 15-34"/>
+      <path class="fine" d="m57 147 1 5m7-5-1 6"/>
+      <path class="fine" d="M69 108c4 2 6 4 8 7"/>
+    </g>
+    <g id="pata-delantera" class="paper ink">
+      <path d="M150 96c0 16 0 30 3 45l-2 8c4 4 17 5 23 1l1-5-8-5c-1-13 0-28 4-42"/>
+      <path class="fine" d="m159 146 1 6m7-6v6"/>
+    </g>
+    <g id="pata-en-paso" class="paper ink">
+      <path d="M150 96c-2 10-3 20 0 28l19 7 11 10c4 2 10 1 12-3l-9-13-16-7 4-20"/>
+      <path class="fine" d="m181 132 7 7m-11-6 6 8"/>
+    </g>
+    <g id="perro-quieto">
+      <use href="#patas-lejanas"/>
+      <use href="#tronco-perro"/>
+      <use href="#pata-trasera"/>
+      <use href="#pata-delantera"/>
+    </g>
+    <g id="perro-en-paso">
+      <use href="#patas-lejanas"/>
+      <use href="#tronco-perro"/>
+      <use href="#pata-trasera"/>
+      <use href="#pata-en-paso"/>
+    </g>
+  </defs>
+
+  <!-- 1. La percepción ocurre en una situación concreta. -->
+  <g id="escena-percepcion">
+    <path class="cream" d="M57 319c-17-36-7-83 23-104 23-16 49-7 72-14 25-7 46-29 73-24 38 7 61 48 70 83 8 29 35 41 24 66-15 33-74 27-113 28-57 2-131 8-149-35Z" opacity=".75"/>
+    <path class="soft" d="M48 247c23-14 46-11 65-24 34-24 56-22 81-11 27 12 55 9 78 1 33-12 65-5 90 6"/>
+    <!-- Segundo perro más pequeño y alto en el plano: está a distancia. -->
+    <g transform="translate(318 175) scale(-.36 .36)">
+      <use href="#perro-quieto"/>
+    </g>
+    <path class="fine" d="M244 234c18 3 41 2 59-2" opacity=".23"/>
+    <g transform="translate(78 219) scale(.88)">
+      <use href="#perro-quieto"/>
+    </g>
+    <path class="fine" d="M49 357c49-4 78-1 119-2 43 0 81-3 134-1"/>
+    <path class="soft" d="m76 367 33-1m94 0 47-1"/>
+    <path class="fine" d="m51 351-1-18m2 10 8-8m-9 2-7-7" opacity=".6"/>
+    <path class="fine" d="m326 349 3-17m-1 8 7-6" opacity=".45"/>
+  </g>
+
+  <!-- 2. La burbuja no asigna una emoción concreta ni una causa única. -->
+  <g id="escena-emocion">
+    <path class="sage" d="M474 313c-13-21-13-63 10-90 21-24 58-24 87-32 32-8 57-23 88-9 30 13 35 45 48 70 10 21 35 38 21 64-16 30-62 31-100 32-49 1-125 11-154-35Z"/>
+    <!-- Burbuja orgánica de experiencia interna, sin emoji ni rostro. -->
+    <path class="paper ink" d="M561 112c-13-19-2-40 19-43 9-18 36-22 53-9 18-11 42-1 47 17 22 1 33 20 24 37 8 21-9 40-29 38-14 16-38 19-53 5-20 9-45-1-46-20-17-1-23-13-15-25Z"/>
+    <path class="cream" d="M586 94c5-14 23-18 37-13 11-7 31-2 34 10 14 4 19 20 10 29-2 14-24 20-36 12-15 7-33 0-34-13-13-1-18-16-11-25Z"/>
+    <path class="fine" d="M592 104c8-10 18-9 27-1 10 10 22 12 34 1"/>
+    <path class="fine" d="M600 117c8-4 17-1 24 5 8 5 15 6 22 2"/>
+    <path class="soft" d="M584 87c8-9 17-12 26-9"/>
+    <path class="ink paper" d="M626 176c3-5 9-6 13-2 4 4 1 10-4 11-5 1-10-3-9-9Z"/>
+    <path class="fine paper" d="M642 199c2-3 5-4 8-1 3 2 2 6-1 7-4 2-8-1-7-6Z"/>
+    <g transform="translate(485 219) scale(.88)">
+      <use href="#perro-quieto"/>
+    </g>
+    <path class="fine" d="M456 357c58-4 87 0 132-2 45-1 86-3 139-1"/>
+    <path class="soft" d="m491 367 38-1m78 1 48-2"/>
+    <path class="fine" d="m724 350-1-15m1 8 6-6" opacity=".5"/>
+  </g>
+
+  <!-- 3. Una respuesta corporal leve; el tutor forma parte del contexto. -->
+  <g id="escena-conducta">
+    <path class="cream" d="M879 324c-19-23-17-62-1-88 14-23 44-34 70-28 28 7 48 19 77 16 44-6 90-20 117 10 26 29 24 71 2 94-28 28-75 22-113 23-55 1-119 12-152-27Z" opacity=".83"/>
+    <!-- Tutor adulto en postura de observación, manos relajadas, sin premios ni órdenes. -->
+    <g>
+      <path class="sage ink" d="M929 184c8-12 26-17 40-10l12 12 8 51-6 28-60 1-8-29 4-31Z"/>
+      <path class="fine" d="M927 194c-1 19-3 37 0 53m47-57 1 38"/>
+      <!-- Brazo lejano, relajado. -->
+      <path class="paper ink" d="m919 200-12 39 2 37c0 8 4 14 9 12 5-3 3-11 1-17l2-28 11-26"/>
+      <path class="fine" d="m912 276 1 8m4-10 2 9"/>
+      <!-- Piernas y calzado. -->
+      <path class="paper ink" d="M925 258c-3 31-5 62-4 89l-7 8c1 6 23 8 30 3l1-11 9-63 7 63-3 9c4 5 24 7 30 1l-4-12-3-80"/>
+      <path class="fine" d="m954 271-1 14m-29 64 19 1m19-1 21 1"/>
+      <path class="fine" d="M927 269c5 2 12 2 18 0"/>
+      <!-- Cabeza de perfil, mirada a la altura del entorno del perro. -->
+      <path class="paper ink" d="M939 168v11c5 6 15 7 20 0l-1-13 9-7 1-12 7-4-5-5c2-16-8-29-23-28-14 0-22 11-20 25l3 22Z"/>
+      <path class="ink" d="M929 145c-9-17-3-34 12-38 13-4 26 2 30 14-5 3-12 2-17-1 0 10-5 15-13 19l-3 15-8-5Z" fill="#252A2D"/>
+      <path class="fine" d="M941 144c-6-5-10 2-5 7m25-13 3-1m-4 17 6-1"/>
+      <!-- Brazo próximo: baja con naturalidad, sin señalar ni manipular al perro. -->
+      <path class="paper ink" d="M976 196c8 14 14 33 16 49l13 18c4 6 8 10 7 15-2 5-7 4-11 0l-18-20c-6-14-12-27-16-41"/>
+      <path class="fine" d="m1001 270 7 6m-10-2 6 7"/>
+      <path class="fine" d="M952 187c7 1 11 4 14 8"/>
+    </g>
+    <g transform="translate(1005 233) scale(.8)">
+      <use href="#perro-en-paso"/>
+    </g>
+    <!-- Dos marcas curvas mínimas sugieren movimiento, no un resultado adquirido. -->
+    <path class="fine" d="M1138 346c8-1 15-4 20-9" opacity=".37"/>
+    <path class="soft" d="M1149 353c8-3 14-6 19-11"/>
+    <path class="fine" d="M872 366c46-4 79-2 119-1 69 1 119-4 179-1"/>
+    <path class="soft" d="m902 377 35-2m151 0 40-2"/>
+    <path class="fine" d="m1169 360 2-17m-1 8 7-6" opacity=".5"/>
+  </g>
+</svg>
