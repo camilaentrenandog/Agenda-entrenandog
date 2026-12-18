@@ -69,7 +69,8 @@
     return false;
   }
 
-  const CRM = 'https://script.google.com/macros/s/AKfycbwbaSG-cdtqiWROFE0erD7rNYpKBW1Vy-1zBjmuOPcfO1BTJZYAEGeeqnzf77n6JCOe/exec';
+  // Antes vivía en contacto@casascad.com; ahora en cursos.entrenandog@gmail.com.
+  const CRM = 'https://script.google.com/macros/s/AKfycbwi3vx0pI7359ygvN1M6Eu9ItIA_Dsi6mbUScy42HDQqw3kbWzsB4wD9F_yYjpnU4CF/exec';
   const abierto = Date.now();
   // Se guardan afuera de enviar() para que, cuando Calendly confirme el
   // agendamiento, el listener de abajo sepa quién fue y qué respondió.
