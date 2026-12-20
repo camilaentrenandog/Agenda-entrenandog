@@ -1,0 +1,40 @@
+# Webinar · 9 de enero de 2027
+
+Dos páginas nuevas, independientes de la agenda y la comunidad existentes:
+
+- `/webinar/`: invitación, video y formulario de registro.
+- `/webinar/confirmacion.html`: video de preparación, calendario, grupo de WhatsApp e Instagram.
+
+La propuesta usa crema, bosque, coral, Lora, Manrope, Caveat y fotografías reales de Camila y Kala. La fecha de inicio es `2027-01-09T15:00:00Z`: 12:00 Chile continental, 16:00 España peninsular y 09:00 Ciudad de México. Duración prevista: 90 minutos.
+
+## Vista previa
+
+`content.mjs` mantiene `mode: 'preview'`. La barra superior lo indica. El formulario permite probar el recorrido sin escribir en Google ni enviar eventos a Meta. No se necesita introducir datos personales para revisar el diseño: la barra también enlaza directamente con la confirmación.
+
+Desde la raíz del repositorio:
+
+```sh
+python3 -m http.server 4177 --bind 127.0.0.1
+```
+
+Abrir <http://localhost:4177/webinar/>. Los módulos requieren HTTP; no abrir los HTML mediante `file://`.
+
+## Completar y publicar
+
+En `content.mjs`, incorporar los enlaces reales de YouTube en `registrationVideo` y `confirmationVideo`, y el enlace de invitación del grupo en `whatsappUrl`. No se ha reutilizado el video de la agenda. Después de revisar el contenido, cambiar `mode` a `'live'`. La aplicación rechaza el envío si falta alguno de esos elementos. El seguimiento de Meta tiene su propio interruptor `trackingEnabled`; permanece apagado en esta propuesta.
+
+El formulario requiere nombre, WhatsApp con código de país, correo y situación del perro. Solo confirma cuando Apps Script responde que guardó el mismo identificador de registro. Los reintentos del mismo formulario conservan ID y fecha. La confirmación no incluye datos personales en la URL.
+
+Las cuatro situaciones permiten inscribirse. Si se habilita el Pixel, `CompleteRegistration` representa una inscripción guardada; `Lead` se envía solo para las dos opciones que declaran una preocupación. Ningún nombre, teléfono, correo ni respuesta se envía al Pixel.
+
+El botón Instagram abre el chat; la persona debe escribir y enviar `LISTO`. Esta página no activa por sí sola una automatización de mensajes.
+
+No agregar secretos al repositorio. El endpoint público del formulario y el ID público de Pixel no son credenciales de administración.
+
+## Comprobación
+
+```sh
+node --test tests/webinar-core.test.mjs tests/webinar-transport.test.mjs
+```
+
+Las pruebas locales no crean leads. La configuración de borrador se verifica como parte de la revisión previa a publicar; al habilitar producción debe actualizarse la expectativa de esa prueba.

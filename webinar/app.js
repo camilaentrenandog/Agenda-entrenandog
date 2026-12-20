@@ -1,0 +1,253 @@
+import { WEBINAR } from './content.mjs';
+import { REGISTRATION_OPTIONS, validateRegistration, createSubmissionSession,
+  getCountdown, calendarIcs, youtubeEmbedUrl } from './core.mjs';
+import { publicationIssues, saveRegistration, whatsappGroupUrl } from './transport.mjs';
+
+const $ = selector => document.querySelector(selector);
+const preview = WEBINAR.mode === 'preview';
+const ready = WEBINAR.mode === 'live' && publicationIssues(WEBINAR).length === 0;
+const storageKey = `entrenandog-confirmation:${WEBINAR.activityId}`;
+const form = $('#webinar-form');
+let feedbackTimer;
+
+function feedback(message) {
+  const element = $('#page-feedback');
+  if (!element) return;
+  clearTimeout(feedbackTimer);
+  element.textContent = message;
+  element.hidden = false;
+  feedbackTimer = setTimeout(() => { element.hidden = true; }, 8000);
+}
+
+function saveConfirmation(value) {
+  try {
+    sessionStorage.setItem(storageKey, JSON.stringify({ ...value, savedAt: Date.now() }));
+    return true;
+  } catch { return false; }
+}
+
+function readConfirmation() {
+  try {
+    const value = JSON.parse(sessionStorage.getItem(storageKey));
+    if (!value || !['preview', 'live'].includes(value.mode) ||
+        typeof value.registro !== 'string' || !Number.isFinite(value.savedAt) ||
+        value.savedAt > Date.now() || Date.now() - value.savedAt > 86400000) return null;
+    return value;
+  } catch { return null; }
+}
+
+function setupPreview() {
+  if (!preview) return;
+  const banner = $('#preview-banner');
+  if (banner) {
+    banner.hidden = false;
+    banner.replaceChildren(document.createTextNode('Vista previa · Puedes revisar el recorrido sin enviar datos. '));
+    if (form) {
+      const link = document.createElement('a');
+      link.href = './confirmacion.html';
+      link.textContent = 'Ver la confirmación';
+      banner.append(link);
+    }
+  }
+}
+
+function setupVideos() {
+  for (const container of document.querySelectorAll('[data-video]')) {
+    const kind = container.dataset.video;
+    const source = youtubeEmbedUrl(kind === 'confirmation' ? WEBINAR.confirmationVideo : WEBINAR.registrationVideo);
+    if (!source) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'video-play';
+    button.textContent = kind === 'confirmation' ? 'Ver el mensaje de Camila' : 'Ver la invitación de Camila';
+    button.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = `${source}?autoplay=1&rel=0`;
+      iframe.title = kind === 'confirmation' ? 'Camila: prepara tu clase' : 'Camila: invitación a la clase';
+      iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      container.replaceChildren(iframe);
+      iframe.focus();
+    }, { once: true });
+    const placeholder = container.querySelector('.video-placeholder');
+    if (placeholder) placeholder.remove();
+    container.append(button);
+  }
+}
+
+function setupCountdown() {
+  const element = $('#countdown');
+  if (!element) return;
+  const labels = ['días', 'horas', 'min', 'seg'];
+  const units = ['days', 'hours', 'minutes', 'seconds'];
+  element.classList.add('countdown-grid');
+  const values = units.map((unit, index) => {
+    const wrapper = document.createElement('span');
+    wrapper.className = 'countdown-unit';
+    const number = document.createElement('strong');
+    const label = document.createElement('span');
+    label.textContent = labels[index];
+    wrapper.append(number, label);
+    return { unit, wrapper, number };
+  });
+  element.replaceChildren(...values.map(value => value.wrapper));
+  let timer;
+  const update = () => {
+    const remaining = getCountdown(WEBINAR.startIso);
+    if (remaining.expired) {
+      clearInterval(timer);
+      element.classList.remove('countdown-grid');
+      element.textContent = 'La clase ya comenzó.';
+      if (form && !preview) {
+        $('#register-submit').disabled = true;
+        showFormError('Las inscripciones a esta clase ya cerraron.');
+      }
+      return;
+    }
+    for (const value of values) value.number.textContent = String(remaining[value.unit]).padStart(2, '0');
+  };
+  update();
+  if (!getCountdown(WEBINAR.startIso).expired) timer = setInterval(update, 1000);
+}
+
+function showFormError(message, errors = {}) {
+  const error = $('#form-error');
+  if (error) { error.textContent = message; error.hidden = !message; }
+  if (!form) return;
+  for (const name of ['nombre', 'telefono', 'email', 'etapa_perro']) {
+    const input = form.elements.namedItem(name);
+    input?.setAttribute('aria-invalid', errors[name] ? 'true' : 'false');
+  }
+}
+
+function createPixel() {
+  if (!ready || !WEBINAR.trackingEnabled || !/^\d+$/.test(WEBINAR.pixelId)) return () => {};
+  if (!window.fbq) {
+    const fbq = function () { fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments); };
+    fbq.queue = []; fbq.loaded = true; fbq.version = '2.0'; fbq.push = fbq;
+    window.fbq = fbq;
+    window._fbq = fbq;
+    const script = document.createElement('script');
+    script.async = true; script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.append(script);
+    fbq('init', WEBINAR.pixelId);
+    fbq('track', 'PageView');
+  }
+  const sent = new Set();
+  return ({ registro, qualified }) => {
+    if (sent.has(registro)) return;
+    sent.add(registro);
+    // No name, email, phone or questionnaire answer is sent to Meta.
+    const details = { content_name: WEBINAR.activityId };
+    window.fbq('track', 'CompleteRegistration', details, { eventID: `${registro}:registration` });
+    if (qualified) window.fbq('track', 'Lead', details, { eventID: `${registro}:lead` });
+  };
+}
+
+function setupRegistration() {
+  if (!form) return;
+  const button = $('#register-submit');
+  // A missing script must never fall back to posting personal data to this static page.
+  form.noValidate = true;
+  const select = form.elements.namedItem('etapa_perro');
+  for (const option of REGISTRATION_OPTIONS) {
+    const existing = Array.from(select.options).find(item => item.value === option.value);
+    if (existing) existing.textContent = option.label;
+  }
+  form.elements.namedItem('nombre').maxLength = 100;
+  const session = createSubmissionSession({ activityId: WEBINAR.activityId });
+  let submitting = false;
+  if (preview) button.textContent = 'Ver confirmación de prueba ↗';
+  else if (!ready) {
+    button.disabled = true;
+    showFormError('Las inscripciones todavía no están abiertas. Vuelve pronto.');
+  }
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submitting || (!preview && !ready)) return;
+    if (!preview && getCountdown(WEBINAR.startIso).expired) {
+      showFormError('Las inscripciones a esta clase ya cerraron.');
+      button.disabled = true;
+      return;
+    }
+    const input = Object.fromEntries(new FormData(form));
+    const validation = validateRegistration(input);
+    if (!validation.valid) {
+      showFormError(Object.values(validation.errors).join(' '), validation.errors);
+      form.elements.namedItem(Object.keys(validation.errors)[0])?.focus();
+      return;
+    }
+    showFormError('');
+    submitting = true;
+    button.disabled = true;
+    button.setAttribute('aria-busy', 'true');
+    const originalLabel = button.textContent;
+    button.textContent = preview ? 'Abriendo la vista previa…' : 'Guardando tu inscripción…';
+    try {
+      const payload = session.build(input);
+      const result = preview ? { registro: `preview:${payload.submission_id}` }
+        : await saveRegistration(payload, { endpoint: WEBINAR.crmUrl });
+      const stored = saveConfirmation({ mode: preview ? 'preview' : 'live', registro: result.registro });
+      try { trackRegistration(result); } catch { /* A blocked tracker cannot undo a saved registration. */ }
+      if (stored) window.location.assign('./confirmacion.html');
+      else {
+        button.textContent = preview ? 'Vista previa completada' : 'Inscripción guardada';
+        const status = $('#form-error');
+        status.setAttribute('role', 'status');
+        status.replaceChildren(document.createTextNode(preview ? 'Esta prueba no envió datos. ' : 'Tu inscripción quedó guardada. '));
+        const link = document.createElement('a');
+        link.href = './confirmacion.html'; link.textContent = 'Continúa aquí para preparar la clase.';
+        status.append(link); status.hidden = false;
+      }
+    } catch (error) {
+      showFormError(error.message || 'No pudimos confirmar tu inscripción. Vuelve a intentarlo.');
+      button.disabled = false;
+      button.textContent = originalLabel;
+      submitting = false;
+    } finally { button.removeAttribute('aria-busy'); }
+  });
+  // Enabled only after the handler is installed; HTML starts disabled.
+  if (preview || (ready && !getCountdown(WEBINAR.startIso).expired)) button.disabled = false;
+}
+
+function setupConfirmation() {
+  const title = $('#confirmation-title');
+  if (!title) return;
+  const confirmation = readConfirmation();
+  if (confirmation?.mode === 'live' && ready) {
+    title.textContent = '¡Listo, tu lugar está asegurado! Falta un paso.';
+    $('.registration-fallback').hidden = true;
+    document.title = 'Inscripción confirmada · Entrenandog';
+  } else if (preview) {
+    title.textContent = 'Así se verá tu confirmación';
+  }
+  const whatsapp = whatsappGroupUrl(WEBINAR.whatsappUrl);
+  const link = $('#whatsapp-link');
+  if (whatsapp && !preview && ready) {
+    link.href = whatsapp; link.target = '_blank'; link.rel = 'noopener noreferrer';
+    link.removeAttribute('aria-disabled');
+    $('#whatsapp-status').textContent = 'Entra al grupo para tener a mano la información de esta clase.';
+    const description = link.closest('article').querySelector('h3 + p');
+    if (description) description.textContent = 'Entra al grupo de WhatsApp de la clase para encontrar la información del encuentro.';
+  }
+  $('#calendar-download')?.addEventListener('click', () => {
+    const ics = calendarIcs({ title: `Entrenandog · ${WEBINAR.title}`, startIso: WEBINAR.startIso,
+      durationMinutes: WEBINAR.durationMinutes, uid: `${WEBINAR.activityId}-2027@entrenandog.cl`,
+      description: 'Clase gratis en vivo con Camila y Kala. 12:00 Chile continental / 16:00 España peninsular / 09:00 CDMX. Guarda la información de acceso de la clase.',
+      url: WEBINAR.registrationUrl });
+    const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    const anchor = document.createElement('a');
+    anchor.href = url; anchor.download = 'clase-entrenandog-9-enero-2027.ics';
+    document.body.append(anchor); anchor.click(); anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    feedback('Se descargó la fecha para añadirla a tu calendario.');
+  });
+}
+
+const trackRegistration = createPixel();
+setupPreview();
+setupVideos();
+setupRegistration();
+setupCountdown();
+setupConfirmation();

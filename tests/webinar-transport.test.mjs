@@ -1,0 +1,68 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { publicationIssues, saveRegistration, whatsappGroupUrl } from '../webinar/transport.mjs';
+import { WEBINAR } from '../webinar/content.mjs';
+
+const endpoint = 'https://script.google.com/macros/s/test-script-id/exec';
+const payload = { submission_id: 'submission-123', email: 'person@example.com' };
+const ok = result => ({ ok: true, json: async () => result });
+
+test('draft configuration stays preview and explicitly lists missing launch assets', () => {
+  assert.equal(WEBINAR.mode, 'preview');
+  assert.equal(WEBINAR.trackingEnabled, false);
+  assert.deepEqual(publicationIssues(WEBINAR), ['video de registro', 'video de confirmación', 'grupo de WhatsApp']);
+  assert.deepEqual(publicationIssues({ ...WEBINAR, registrationVideo: 'aB1_cD2-eF3', confirmationVideo: 'aB1_cD2-eF3',
+    whatsappUrl: 'https://chat.whatsapp.com/abcdefghijklmnopqrstuv' }), []);
+});
+
+test('WhatsApp group addresses accept only a real HTTPS group link shape', () => {
+  const url = 'https://chat.whatsapp.com/abcdefghijklmnopqrstuv';
+  assert.equal(whatsappGroupUrl(url), url);
+  for (const input of ['', 'https://wa.me/56912345678', 'javascript:alert(1)',
+    'https://chat.whatsapp.com.evil.test/abcdefghijklmnopqrstuv',
+    'https://@chat.whatsapp.com/abcdefghijklmnopqrstuv',
+    'https://person@chat.whatsapp.com/abcdefghijklmnopqrstuv',
+    'https://chat.whatsapp.com/short', 'http://chat.whatsapp.com/abcdefghijklmnopqrstuv']) {
+    assert.equal(whatsappGroupUrl(input), null, input);
+  }
+});
+
+test('a saved acknowledgment must match the stable submitted ID, including a recovered duplicate', async () => {
+  const requests = [];
+  const fetchImpl = async (url, options) => {
+    requests.push({ url, options });
+    return ok({ ok: true, registro: payload.submission_id, qualified: true, duplicate: true });
+  };
+  const saved = await saveRegistration(payload, { endpoint, fetchImpl });
+  assert.deepEqual(saved, { registro: payload.submission_id, qualified: true, duplicate: true });
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].url, endpoint);
+  assert.equal(requests[0].options.method, 'POST');
+  assert.equal(requests[0].options.credentials, 'omit');
+  assert.equal(requests[0].options.headers['Content-Type'], 'text/plain;charset=UTF-8');
+  assert.deepEqual(JSON.parse(requests[0].options.body), payload);
+});
+
+test('HTTP 200, a swallowed honeypot, a server validation failure or a wrong ID cannot become success', async () => {
+  for (const result of [{}, { ok: true }, { ok: false, error: 'No guardado' },
+    { ok: true, registro: 'another-submission' }]) {
+    await assert.rejects(saveRegistration(payload, { endpoint, fetchImpl: async () => ok(result) }));
+  }
+  await assert.rejects(saveRegistration(payload, { endpoint, fetchImpl: async () => ({ ok: false }) }));
+  await assert.rejects(saveRegistration(payload, { endpoint, fetchImpl: async () => ({ ok: true,
+    json: async () => { throw new SyntaxError(); } }) }));
+  const saved = await saveRegistration(payload, { endpoint,
+    fetchImpl: async () => ok({ ok: true, registro: payload.submission_id, qualified: 'true' }) });
+  assert.equal(saved.qualified, false);
+});
+
+test('bad endpoint never sends personal data, and network failure remains retryable', async () => {
+  let calls = 0;
+  await assert.rejects(saveRegistration(payload, { endpoint: 'https://evil.test/exec', fetchImpl: async () => { calls++; } }));
+  assert.equal(calls, 0);
+  await assert.rejects(saveRegistration(payload, { endpoint, fetchImpl: async () => { throw new TypeError('offline'); } }), /conexión/);
+  await assert.rejects(saveRegistration(payload, { endpoint, timeoutMs: 5, fetchImpl: async (url, { signal }) =>
+    new Promise((resolve, reject) => signal.addEventListener('abort', () => {
+      const error = new Error(); error.name = 'AbortError'; reject(error);
+    }, { once: true })) }), /Pulsa de nuevo/);
+});
