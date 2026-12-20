@@ -206,6 +206,41 @@ function setupRegistration() {
   if (preview || (ready && !getCountdown(WEBINAR.startIso).expired)) button.disabled = false;
 }
 
+// Horizontal review carousel. Without scripting the track still scrolls and swipes natively.
+function setupCarousels() {
+  for (const carousel of document.querySelectorAll('.reviews-carousel')) {
+    const track = carousel.querySelector('.reviews-track');
+    const previous = carousel.querySelector('.carousel-prev');
+    const next = carousel.querySelector('.carousel-next');
+    if (!track || !previous || !next) continue;
+    const hint = carousel.parentElement?.querySelector('.carousel-hint') ?? null;
+    const step = () => {
+      const card = track.querySelector('figure');
+      const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
+      return card ? card.getBoundingClientRect().width + gap : Math.round(track.clientWidth * 0.8);
+    };
+    const sync = () => {
+      const scrollable = track.scrollWidth - track.clientWidth;
+      const navigable = scrollable > 4;
+      previous.hidden = !navigable;
+      next.hidden = !navigable;
+      if (hint) hint.hidden = !navigable;
+      if (!navigable) return;
+      previous.disabled = track.scrollLeft <= 4;
+      next.disabled = track.scrollLeft >= scrollable - 4;
+    };
+    previous.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    track.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    // Images settle the track width only once they decode.
+    for (const image of track.querySelectorAll('img')) {
+      if (!image.complete) image.addEventListener('load', sync, { once: true });
+    }
+    sync();
+  }
+}
+
 function setupConfirmation() {
   const title = $('#confirmation-title');
   if (!title) return;
@@ -264,4 +299,5 @@ setupPreview();
 setupVideos();
 setupRegistration();
 setupCountdown();
+setupCarousels();
 setupConfirmation();
