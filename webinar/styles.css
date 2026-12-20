@@ -178,3 +178,55 @@ p+p{margin-top:18px}
 .button-primary,.preparation-item .button-primary{font-size:19px}
 @media(max-width:760px){.field input,.field select{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* Webinar structure: clear invitation, curriculum and post-registration steps. */
+.webinar-hero{text-align:center;padding-block:35px 66px}
+.webinar-hero .eyebrow{margin-bottom:20px}
+.webinar-hero h1{max-width:940px;margin-inline:auto;font-size:clamp(40px,5vw,65px)}
+.webinar-hero .hero-intro{max-width:760px;margin:25px auto 0;font-size:18px}
+.hero-video{max-width:860px;margin:37px auto 30px;text-align:left}
+.hero-video .video-frame{border-width:10px;border-radius:8px}
+.hero-video .video-poster{object-position:50% 33%}
+.webinar-hero .button{min-width:280px}
+.trust-line{list-style:none;display:flex;justify-content:center;gap:16px 30px;flex-wrap:wrap;margin:29px 0 0;padding:0;color:var(--sage);font-size:11px;font-weight:700}
+.trust-line li::before{content:'✓';margin-right:8px;color:var(--forest)}
+.event-countdown{padding-block:33px;background:var(--mint);border-block:1px solid #173a2a16}
+.countdown-layout{display:flex;align-items:center;justify-content:space-between;gap:30px}
+.countdown-layout>div:first-child>p:last-child{font-size:13px;margin-top:8px}
+.event-countdown .countdown-block{margin:0;border:0;padding:0;max-width:none}
+.for-you{background:var(--mint)}
+.for-you-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:80px;align-items:center}
+.for-you h2{margin-top:18px;max-width:430px}
+.for-you .handwritten{margin-top:25px}
+.check-list{list-style:none;padding:0;margin:0}
+.check-list li{position:relative;padding:23px 0 23px 34px;border-bottom:1px solid #173a2a24;font-size:16px}
+.check-list li:first-child{border-top:1px solid #173a2a24}
+.check-list li::before{content:'✓';position:absolute;left:0;font-weight:800;color:var(--forest)}
+.includes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px}
+.includes-grid article{padding-top:24px;border-top:2px solid var(--coral)}
+.includes-grid h3{font-size:27px;margin-top:15px}
+.includes-grid p{font-size:15px;color:var(--sage);margin-top:16px}
+.section-cta{text-align:center;margin-top:42px}
+.section-cta p{font-size:12px;color:var(--sage);margin-top:12px}
+.faq-section{background:var(--paper)}
+.faq-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px}
+.faq-layout h2{margin-top:16px}
+.faq-list details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq-list details:first-child{border-top:1px solid var(--line)}
+.faq-list summary{font-size:16px;font-weight:800;cursor:pointer;padding-right:10px}
+.faq-list details p{color:var(--sage);font-size:14px;margin-top:14px}
+.confirmation-status{border-radius:5px;padding:14px 24px;background:var(--mint);font-weight:800;font-size:13px;margin-bottom:28px}
+.confirmation-date{font-size:13px;font-weight:800;margin-top:23px}
+.confirmation-video .step-heading{justify-content:center;text-align:center}
+.confirmation-hero{padding-bottom:35px}
+.next-step-primary{background:var(--mint);padding:32px;border-bottom:0}
+.next-step-primary .step-number{color:var(--forest)}
+.instagram-actions{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.copy-keyword{color:var(--forest);font-size:13px;font-weight:800;background:transparent;border:0;border-bottom:1px solid var(--forest);padding:7px 0;margin-top:23px}
+.calendar-section{max-width:900px;text-align:center;padding:0 0 85px}
+.calendar-section h2{font-size:35px;margin-top:17px}
+.calendar-section>p:not(.eyebrow){font-size:14px;color:var(--sage);margin-top:20px}
+.calendar-section .time-line{font-size:12px!important;font-weight:800;color:var(--forest)!important}
+.calendar-section .button{margin-top:24px;font-size:16px}
+@media(max-width:760px){.webinar-hero{padding-top:20px;padding-bottom:45px}.webinar-hero h1{font-size:clamp(38px,7.5vw,54px)}.webinar-hero .hero-intro{font-size:16px}.hero-video{margin-top:28px}.hero-video .video-frame{border-width:7px}.trust-line{font-size:10px;gap:12px}.countdown-layout{flex-direction:column;text-align:center;gap:24px}.countdown-grid{justify-content:center}.for-you-layout,.faq-layout{grid-template-columns:minmax(0,1fr);gap:32px}.for-you h2{max-width:560px}.check-list li{font-size:15px}.includes-grid{grid-template-columns:minmax(0,1fr);gap:28px}.includes-grid h3{font-size:26px}.includes-grid p{margin-top:12px}.calendar-section{width:calc(100% - 40px);padding-bottom:65px}.calendar-section h2{font-size:31px}.next-step-primary{padding:25px 20px}.confirmation-status{font-size:12px;padding:12px 16px}.confirmation-date{font-size:12px;line-height:1.8}.instagram-actions{gap:15px}.copy-keyword{margin-top:5px}.confirmation-video .step-heading h2{font-size:27px}}
+@media(max-width:400px){.brand{font-size:25px}.brand>span{font-size:9px}.webinar-hero h1{font-size:37px}.webinar-hero .hero-intro{font-size:15px}.webinar-hero .button{width:100%;min-width:0}.trust-line{display:grid;gap:9px;text-align:left;max-width:250px;margin-inline:auto}.event-countdown{padding-block:27px}.countdown-layout>div:first-child>p:last-child{font-size:12px}.hero-video .video-frame{border-width:5px}.faq-list summary{font-size:15px}.calendar-section{width:calc(100% - 32px)}.calendar-section h2{font-size:29px}.calendar-section .button{max-width:100%;font-size:14px}.next-step-primary{padding:23px 16px}.confirmation-status{font-size:11px}.confirmation-date{font-size:11px}.instagram-actions .button{width:100%}}
