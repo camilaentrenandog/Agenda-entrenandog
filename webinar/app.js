@@ -165,8 +165,7 @@ function setupRegistration() {
   form.elements.namedItem('nombre').maxLength = 100;
   const session = createSubmissionSession({ activityId: WEBINAR.activityId });
   let submitting = false;
-  if (preview) button.textContent = 'Ver confirmación de prueba ↗';
-  else if (!ready) {
+  if (!preview && !ready) {
     button.disabled = true;
     showFormError('Las inscripciones todavía no están abiertas. Vuelve pronto.');
   }

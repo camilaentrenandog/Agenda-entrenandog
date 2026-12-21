@@ -15,6 +15,8 @@ Las tres capturas del registro son las mismas usadas en la página de comunidad:
 
 El título vigente es **Lo que hay detrás de la reacción de tu perro**. La bajada relaciona señales, necesidades y vida cotidiana; los ejemplos particulares no definen quién puede asistir. Las fuentes locales son Manrope, Lora y Caveat. Los estilos se adaptan al ancho móvil y respetan la preferencia de movimiento reducido.
 
+La revisión posterior del 21-dic presenta **Entrenamiento privado** y, debajo, **Cupos agotándose**, según la redacción solicitada. Todos los CTA de captación, incluido el formulario, dicen **Asegura tu lugar ahora**. El texto explica para qué sirve interpretar señales, cómo influyen las características de cada perro, qué observar en la rutina y cómo decidir ante una reacción. El tercer módulo concreta ajustes de rutina, actuación ante conflictos y manejo del espacio y la distancia.
+
 `content.mjs` mantiene `mode: 'preview'`. La barra superior lo indica. El formulario permite probar el recorrido sin escribir en Google ni enviar eventos a Meta. No se necesita introducir datos personales para revisar el diseño: la barra también enlaza directamente con la confirmación.
 
 Desde la raíz del repositorio:
