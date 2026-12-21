@@ -17,7 +17,7 @@ Los enlaces a CSS y al módulo principal de ambas páginas incluyen una versión
 
 ## Producción
 
-El título vigente es **Lo que hay detrás de la reacción de tu perro**. El apoyo del CTA dice «Una clase para conocer y comprender mejor a los perros» y el formulario invita a conocer y comprender mejor a tu perro. La bajada relaciona señales, necesidades y vida cotidiana; los ejemplos particulares no definen quién puede asistir. Las fuentes locales son Manrope, Lora y Caveat. Los estilos se adaptan al ancho móvil y respetan la preferencia de movimiento reducido.
+El título visible del hero es **Cómo entender qué le pasa a tu perro y saber cómo ayudarlo, incluso si sientes que ya probaste de todo.** El subtítulo dice **Te muestro el Método Kala con casos reales y respondo tus preguntas en vivo.** Son los textos exactos solicitados por Cristian. El título de pestaña y la descripción de esta página acompañan el nuevo texto; el título de actividad del calendario y la confirmación se gestionan por separado. Se conserva el diseño, con el acento ciruela/subrayado en «ayudarlo», el precio histórico debajo, las fotos, la calificación y el formulario. Las fuentes locales son Manrope, Lora y Caveat. Los estilos se adaptan al ancho móvil y respetan la preferencia de movimiento reducido.
 
 La revisión posterior del 21-dic presenta **Entrenamiento privado** y, debajo, **Cupos agotándose**, según la redacción solicitada. Todos los CTA de captación, incluido el formulario, dicen **Asegura tu lugar ahora**. El texto explica para qué sirve interpretar señales, cómo influyen las características de cada perro, qué observar en la rutina y cómo decidir ante una reacción.
 
