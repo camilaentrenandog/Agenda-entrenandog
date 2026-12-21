@@ -66,6 +66,9 @@ body.registration-page .registration-event-strip {
 body.registration-page .registration-event-strip p { margin: 0; max-width: none; font-size: 13px; line-height: 1.6; }
 body.registration-page .registration-event-strip p strong { display: block; color: var(--reg-paper); font-size: 16px; }
 body.registration-page .registration-event-strip p span { display: block; color: #f5e7f3; }
+body.registration-page .registration-event-strip .event-times { display: flex; flex-wrap: wrap; gap: 5px 18px; margin-top: 5px; }
+body.registration-page .registration-event-strip .event-country { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+body.registration-page .registration-event-strip .country-flag { display: inline; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; font-size: 19px; line-height: 1; }
 body.registration-page .event-strip-cta {
   display: inline-flex;
   align-items: center;
@@ -119,10 +122,17 @@ body.registration-page .hero-kicker {
   font-size: clamp(21px, 2.4vw, 29px);
   font-style: italic;
   font-weight: 800;
+  -webkit-text-stroke: .55px var(--reg-plum);
+  text-shadow: 0 0 12px #b157a347, 0 0 25px #9b438f2e;
+  letter-spacing: -.02em;
   line-height: 1.35;
   text-transform: uppercase;
   text-decoration: underline;
+  text-decoration-thickness: 3px;
   text-underline-offset: 5px;
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  body.registration-page .hero-kicker { background: linear-gradient(110deg, #632260 5%, #9b438f 36%, #b157a3 49%, #7a2b73 63%, #632260 94%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 }
 body.registration-page .hero-availability { margin: 0 auto 23px; color: var(--reg-ink); font-size: clamp(16px, 1.7vw, 21px); font-weight: 800; line-height: 1.4; text-transform: uppercase; }
 body.registration-page .webinar-hero .eyebrow { max-width: 1100px; margin: 0 auto 16px; color: var(--reg-muted); font-size: 12px; line-height: 1.6; letter-spacing: .06em; }
@@ -387,6 +397,7 @@ body.registration-page .review-dialog p { margin: 15px auto 0; max-width: 620px;
 @media (max-width: 520px) {
   body.registration-page .shell { width: calc(100% - 32px); }
   body.registration-page .registration-event-strip { flex-direction: column; gap: 12px; text-align: center; padding: 15px; }
+  body.registration-page .registration-event-strip .event-times { justify-content: center; gap: 7px 14px; }
   body.registration-page .event-strip-cta { width: 100%; min-height: 44px; padding-block: 11px; }
   body.registration-page .webinar-hero { width: calc(100% - 32px); }
   body.registration-page .webinar-hero h1 { font-size: clamp(34px, 8.6vw, 42px); }
@@ -438,6 +449,7 @@ body.registration-page .review-dialog p { margin: 15px auto 0; max-width: 620px;
 }
 
 @media (forced-colors: active) {
+  body.registration-page .hero-kicker { background: none; color: CanvasText; -webkit-text-fill-color: CanvasText; -webkit-text-stroke: 0; text-shadow: none; }
   body.registration-page .shift-grid li::before { border: 1px solid CanvasText; background: Canvas; color: CanvasText; }
   body.registration-page,
   body.registration-page h1,
