@@ -3,9 +3,9 @@
 Dos páginas nuevas, independientes de la agenda y la comunidad existentes:
 
 - `/webinar/`: invitación, video y formulario de registro.
-- `/webinar/confirmacion.html`: video de preparación, calendario, grupo de WhatsApp e Instagram.
+- `/webinar/confirmacion.html`: video de preparación, Google Calendar, WhatsApp e Instagram.
 
-La propuesta usa crema, bosque, coral, Lora, Manrope, Caveat y fotografías reales de Camila y Kala. El orden de secciones sigue la jerarquía de la referencia de registro/confirmación indicada por Cristian, con el contenido propio de la clase: franja de fecha, invitación con video y CTA, contador, casos de Coki/Kayla/Emma, beneficios, temario numerado, Camila y Kala, antes/después, qué incluye el lugar, mensajes de tutores, perfil de asistentes, preguntas frecuentes y formulario. Todos los CTA llevan al mismo formulario. La confirmación destaca el acuse de registro, el video de ~4 minutos, WhatsApp, Instagram LISTO, calendario, mensajes de tutores y preguntas frecuentes en ese orden. Los mensajes de tutores usan el mismo carrusel horizontal en las dos páginas: sin JavaScript la tira sigue desplazándose con el dedo o con la rueda, y las flechas solo aparecen cuando hay algo fuera de la vista. La fecha de inicio es `2027-01-09T15:00:00Z`: 12:00 Chile continental, 16:00 España peninsular y 09:00 Ciudad de México. Duración prevista: 90 minutos.
+La propuesta usa crema, bosque, coral, Lora, Manrope, Caveat y fotografías reales de Camila y Kala. El orden de secciones sigue la jerarquía de la referencia de registro/confirmación indicada por Cristian, con el contenido propio de la clase: franja de fecha, invitación con video y CTA, contador, casos de Coki/Kayla/Emma, beneficios, temario numerado, Camila y Kala, antes/después, qué incluye el lugar, mensajes de tutores, perfil de asistentes, preguntas frecuentes y formulario. Todos los CTA llevan al mismo formulario. La confirmación destaca el acuse de registro, el video de ~4 minutos, WhatsApp, Instagram Listo!, calendario, mensajes de tutores y preguntas frecuentes en ese orden. Los mensajes de tutores usan el mismo carrusel horizontal en las dos páginas: sin JavaScript la tira sigue desplazándose con el dedo o con la rueda, y las flechas solo aparecen cuando hay algo fuera de la vista. La fecha de inicio es `2027-01-09T15:00:00Z`: 12:00 Chile continental, 16:00 España peninsular y 09:00 Ciudad de México. Duración prevista: 90 minutos.
 
 ## Vista previa
 
@@ -21,13 +21,19 @@ Abrir <http://localhost:4177/webinar/>. Los módulos requieren HTTP; no abrir lo
 
 ## Completar y publicar
 
-En `content.mjs`, incorporar los enlaces reales de YouTube en `registrationVideo` y `confirmationVideo`, y el enlace de invitación del grupo en `whatsappUrl`. No se ha reutilizado el video de la agenda. Después de revisar el contenido, cambiar `mode` a `'live'`. La aplicación rechaza el envío si falta alguno de esos elementos. El seguimiento de Meta tiene su propio interruptor `trackingEnabled`; permanece apagado en esta propuesta.
+En `content.mjs`, incorporar los enlaces reales de YouTube en `registrationVideo` y `confirmationVideo`; `whatsappUrl` ya abre el chat de `+56 9 8209 1817` con un mensaje de consulta. No se ha reutilizado el video de la agenda. Después de revisar el contenido y autorizar la automatización de registro, cambiar `mode` a `'live'`. La aplicación rechaza el envío si falta alguno de esos elementos. El seguimiento de Meta tiene su propio interruptor `trackingEnabled`; permanece apagado en esta propuesta.
 
 El formulario requiere nombre, WhatsApp con código de país, correo y situación del perro. Solo confirma cuando Apps Script responde que guardó el mismo identificador de registro. Los reintentos del mismo formulario conservan ID y fecha. La confirmación no incluye datos personales en la URL.
 
 Las cuatro situaciones permiten inscribirse. Si se habilita el Pixel, la confirmación usa el acuse de guardado conservado en la sesión para enviar `CompleteRegistration`; `Lead` requiere `qualified: true` del servidor. Si el navegador bloquea el almacenamiento, se usa el acuse en la página de registro. Una visita directa sin ese acuse no genera una inscripción. Los marcadores y los IDs estables evitan repetir conversiones al recargar. Ningún nombre, teléfono, correo ni respuesta se envía al Pixel.
 
-El botón Instagram abre el chat; la persona debe escribir o pegar y enviar `LISTO`. El botón auxiliar copia la palabra. Esta página no activa por sí sola una automatización de mensajes.
+El botón Instagram abre el chat de `@entre.nandog` e intenta copiar `Listo!`; la persona pega o escribe el texto y pulsa Enviar. El botón auxiliar también copia la palabra. Esta página no activa por sí sola una automatización de mensajes.
+
+## Calendario y correo de confirmación
+
+La clase se anuncia en Google Meet. El botón **Guardar en Google Calendar** abre un borrador de evento a la hora correcta, sin invitados ni datos personales; el visitante revisa y pulsa Guardar. El archivo ICS sigue disponible para otros calendarios. Mientras no exista un enlace de Meet confirmado por Apps Script, ambos guardan la fecha y la página de confirmación, sin inventar una sala.
+
+El acuse del servidor puede devolver `meeting_url`, `google_calendar_url` y `email_status`. El cliente conserva solo valores válidos en la sesión, sin correo ni nombre. El acceso a la sala solo se muestra después de un registro real con un enlace válido. `email_status: sent` permite decir que se envió la confirmación; `queued`, `pending` o `processing` indican que llegará después. Los demás estados no se presentan como correo enviado. La integración del servidor y su autorización se configuran fuera de este repositorio.
 
 ## Eventos propuestos
 
@@ -39,11 +45,12 @@ El botón Instagram abre el chat; la persona debe escribir o pegar y enviar `LIS
 | `CompleteRegistration` | Registro guardado confirmado por Apps Script. |
 | `Lead` | El mismo registro devuelve intención calificada. |
 | `WebinarConfirmationViewed` | Llegada a la confirmación con acuse de registro. |
-| `WebinarWhatsAppClick` | Clic en el enlace válido del grupo. |
+| `WebinarWhatsAppClick` | Clic en el enlace válido del chat de WhatsApp. |
 | `WebinarInstagramClick` | Clic para abrir el chat. |
-| `WebinarCalendarDownload` | Accionamiento de la descarga del calendario. |
+| `WebinarCalendarDownload` | Accionamiento de la descarga del archivo ICS. |
+| `WebinarGoogleCalendarClick` | Apertura del borrador de evento en Google Calendar. |
 
-Parámetros permitidos: `content_name`, `event_slug`, `funnel_type`, `page_type`, `step`; las acciones incluyen `destination` y solo Instagram incluye `keyword: 'LISTO'`. El `eventID` va como opción separada del Pixel. Un clic no confirma ingreso al grupo ni mensaje enviado. No hay conexión CAPI ni captura de UTMs en esta propuesta.
+Parámetros permitidos: `content_name`, `event_slug`, `funnel_type`, `page_type`, `step`; las acciones incluyen `destination` y solo Instagram incluye `keyword: 'Listo!'`. El `eventID` va como opción separada del Pixel. Un clic no confirma que se haya enviado un mensaje ni guardado un evento. No hay conexión CAPI ni captura de UTMs en esta propuesta.
 
 No agregar secretos al repositorio. El endpoint público del formulario y el ID público de Pixel no son credenciales de administración.
 

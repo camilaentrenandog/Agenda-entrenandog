@@ -1,7 +1,7 @@
 import { WEBINAR } from './content.mjs';
 import { REGISTRATION_OPTIONS, validateRegistration, createSubmissionSession,
-  getCountdown, calendarIcs, youtubeEmbedUrl } from './core.mjs';
-import { publicationIssues, saveRegistration, whatsappGroupUrl } from './transport.mjs';
+  getCountdown, calendarIcs, googleCalendarUrl, googleCalendarTemplateUrl, googleMeetUrl, youtubeEmbedUrl } from './core.mjs';
+import { publicationIssues, saveRegistration, whatsappChatUrl } from './transport.mjs';
 import { createWebinarTracker } from './tracking.mjs';
 
 const $ = selector => document.querySelector(selector);
@@ -10,6 +10,18 @@ const ready = WEBINAR.mode === 'live' && publicationIssues(WEBINAR).length === 0
 const storageKey = `entrenandog-confirmation:${WEBINAR.activityId}`;
 const form = $('#webinar-form');
 let feedbackTimer;
+
+function automationDetails(value = {}) {
+  const details = {};
+  const meetingUrl = googleMeetUrl(value.meeting_url);
+  const calendarUrl = googleCalendarTemplateUrl(value.google_calendar_url);
+  if (meetingUrl) details.meeting_url = meetingUrl;
+  if (calendarUrl) details.google_calendar_url = calendarUrl;
+  if (['queued', 'pending', 'sent', 'processing', 'uncertain', 'unavailable'].includes(value.email_status)) {
+    details.email_status = value.email_status;
+  }
+  return details;
+}
 
 function feedback(message) {
   const element = $('#page-feedback');
@@ -22,7 +34,8 @@ function feedback(message) {
 
 function saveConfirmation(value) {
   try {
-    sessionStorage.setItem(storageKey, JSON.stringify({ ...value, savedAt: Date.now() }));
+    sessionStorage.setItem(storageKey, JSON.stringify({ mode: value.mode, registro: value.registro,
+      qualified: value.qualified === true, ...automationDetails(value), savedAt: Date.now() }));
     return true;
   } catch { return false; }
 }
@@ -33,7 +46,8 @@ function readConfirmation() {
     if (!value || !['preview', 'live'].includes(value.mode) ||
         typeof value.registro !== 'string' || !Number.isFinite(value.savedAt) ||
         value.savedAt > Date.now() || Date.now() - value.savedAt > 86400000) return null;
-    return value;
+    return { mode: value.mode, registro: value.registro, qualified: value.qualified === true,
+      ...automationDetails(value), savedAt: value.savedAt };
   } catch { return null; }
 }
 
@@ -183,7 +197,7 @@ function setupRegistration() {
       const result = preview ? { registro: `preview:${payload.submission_id}` }
         : await saveRegistration(payload, { endpoint: WEBINAR.crmUrl });
       const stored = saveConfirmation({ mode: preview ? 'preview' : 'live', registro: result.registro,
-        qualified: result.qualified === true });
+        qualified: result.qualified === true, ...automationDetails(result) });
       if (stored) window.location.assign('./confirmacion.html');
       else {
         tracker.registration(result, 'registration');
@@ -246,39 +260,65 @@ function setupConfirmation() {
   if (!title) return;
   const confirmation = readConfirmation();
   if (confirmation?.mode === 'live' && ready) {
-    title.textContent = '¡Listo, tu lugar está asegurado! Falta un paso.';
+    title.textContent = '¡Listo, tu inscripción quedó guardada!';
     $('#registration-status').textContent = '✓ Tu inscripción quedó guardada. Nos vemos en la clase.';
     $('.registration-fallback').hidden = true;
     document.title = 'Inscripción confirmada · Entrenandog';
     tracker.confirmation(confirmation);
+    const emailStatus = $('#email-status');
+    if (emailStatus && confirmation.email_status) {
+      emailStatus.hidden = false;
+      emailStatus.textContent = confirmation.email_status === 'sent'
+        ? 'Te enviamos la confirmación por correo con los detalles de la clase.'
+        : ['queued', 'pending', 'processing'].includes(confirmation.email_status)
+          ? 'Tu inscripción quedó guardada. Recibirás un correo con los detalles de la clase.'
+          : 'Tu inscripción quedó guardada. Guarda la fecha y escríbenos por WhatsApp si necesitas los detalles.';
+    }
   } else if (preview) {
     title.textContent = 'Así se verá tu confirmación';
     $('#registration-status').textContent = 'Vista previa del recorrido después de inscribirte';
   }
   const actionOptions = { pageType: 'confirmation',
     registro: confirmation?.mode === 'live' && ready ? confirmation.registro : null };
-  const whatsapp = whatsappGroupUrl(WEBINAR.whatsappUrl);
+  const whatsapp = whatsappChatUrl(WEBINAR.whatsappUrl);
   const link = $('#whatsapp-link');
-  if (whatsapp && !preview && ready) {
+  if (whatsapp) {
     link.href = whatsapp; link.target = '_blank'; link.rel = 'noopener noreferrer';
     link.removeAttribute('aria-disabled');
-    $('#whatsapp-status').textContent = 'Entra al grupo para tener a mano la información de esta clase.';
+    $('#whatsapp-status').textContent = 'Se abrirá el chat con +56 9 8209 1817. Revisa el mensaje y pulsa Enviar.';
     const description = link.closest('article').querySelector('h3 + p');
-    if (description) description.textContent = 'Entra al grupo de WhatsApp de la clase para encontrar la información del encuentro.';
+    if (description) description.textContent = 'Escríbenos por WhatsApp para recibir la información del encuentro.';
     link.addEventListener('click', () => tracker.action('whatsapp', actionOptions));
   }
-  $('#instagram-link')?.addEventListener('click', () => tracker.action('instagram', actionOptions));
-  $('#copy-instagram-keyword')?.addEventListener('click', async () => {
+  const keyword = WEBINAR.instagramKeyword;
+  const copyKeyword = async () => {
     try {
-      await navigator.clipboard.writeText('LISTO');
-      feedback('LISTO copiado. Abre el chat de Instagram, pega la palabra y envíala.');
-    } catch { feedback('Escribe LISTO en el chat de Instagram y pulsa enviar.'); }
+      await navigator.clipboard.writeText(keyword);
+      feedback(`${keyword} copiado. Abre el chat de Instagram, pega la palabra y envíala.`);
+    } catch { feedback(`Escribe ${keyword} en el chat de Instagram y pulsa enviar.`); }
+  };
+  $('#instagram-link')?.addEventListener('click', () => {
+    tracker.action('instagram', actionOptions);
+    void copyKeyword();
   });
+  $('#copy-instagram-keyword')?.addEventListener('click', copyKeyword);
+  const meetingUrl = confirmation?.mode === 'live' && ready ? googleMeetUrl(confirmation.meeting_url) : null;
+  const calendarDescription = 'Clase gratis en vivo por Google Meet con Camila y Kala. 12:00 Chile continental / 16:00 España peninsular / 09:00 CDMX.';
+  const calendarLink = $('#google-calendar-link');
+  if (calendarLink) {
+    calendarLink.href = googleCalendarTemplateUrl(confirmation?.mode === 'live' && ready ? confirmation.google_calendar_url : '')
+      || googleCalendarUrl({ title: `Entrenandog · ${WEBINAR.title}`, startIso: WEBINAR.startIso,
+        durationMinutes: WEBINAR.durationMinutes, description: calendarDescription,
+        meetingUrl: meetingUrl || '', url: WEBINAR.confirmationUrl });
+    calendarLink.addEventListener('click', () => tracker.action('google_calendar', actionOptions));
+  }
+  const meetLink = $('#meet-link');
+  if (meetLink && meetingUrl) { meetLink.href = meetingUrl; meetLink.hidden = false; }
   $('#calendar-download')?.addEventListener('click', () => {
     const ics = calendarIcs({ title: `Entrenandog · ${WEBINAR.title}`, startIso: WEBINAR.startIso,
       durationMinutes: WEBINAR.durationMinutes, uid: `${WEBINAR.activityId}-2027@entrenandog.cl`,
-      description: 'Clase gratis en vivo con Camila y Kala. 12:00 Chile continental / 16:00 España peninsular / 09:00 CDMX. Guarda la información de acceso de la clase.',
-      url: WEBINAR.registrationUrl });
+      description: [calendarDescription, meetingUrl ? `Google Meet: ${meetingUrl}` : '', WEBINAR.confirmationUrl].filter(Boolean).join('\n\n'),
+      location: meetingUrl || 'Google Meet', url: meetingUrl || WEBINAR.confirmationUrl });
     const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
     const anchor = document.createElement('a');
     anchor.href = url; anchor.download = 'clase-entrenandog-9-enero-2027.ics';

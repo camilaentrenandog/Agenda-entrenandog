@@ -228,6 +228,10 @@ p+p{margin-top:18px}
 .calendar-section>p:not(.eyebrow){font-size:14px;color:var(--sage);margin-top:20px}
 .calendar-section .time-line{font-size:12px!important;font-weight:800;color:var(--forest)!important}
 .calendar-section .button{margin-top:24px;font-size:16px}
+.calendar-actions{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.calendar-actions .button{max-width:100%}
+.calendar-section .calendar-actions .button-primary{font-size:19px}
+.email-status{font-size:14px;line-height:1.7;color:var(--sage);max-width:680px;margin:15px auto 22px}
 
 /* Review direction: centered titles and a centered video on each page. */
 h1,h2,h3{text-align:center;margin-inline:auto}

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   REGISTRATION_OPTIONS, validateRegistration, isQualifiedContext,
-  createSubmissionSession, getCountdown, calendarIcs, youtubeEmbedUrl,
+  createSubmissionSession, getCountdown, calendarIcs, googleCalendarUrl, googleCalendarTemplateUrl, googleMeetUrl, youtubeEmbedUrl,
 } from '../webinar/core.mjs';
 
 const validInput = {
@@ -172,5 +172,47 @@ test('YouTube parser rejects spoofing, userinfo, unsafe schemes and ambiguous or
     `https://youtu.be/${id}/extra`, `https://www.youtube.com/watch?v=${id}&v=otherId1234`,
     `https://youtube.com/watch?v=${id}%0A`, `https://you\ntube.com/watch?v=${id}`, `//youtube.com/watch?v=${id}`]) {
     assert.equal(youtubeEmbedUrl(input), null, String(input));
+  }
+});
+
+test('Google Calendar draft preserves the class instant, Meet platform and confirmation page', () => {
+  const config = { title: 'Entrenandog · La clase', startIso: START, durationMinutes: 90,
+    description: 'Clase gratis con Camila y Kala.', url: 'https://entrenandog.cl/webinar/confirmacion.html' };
+  const fallback = new URL(googleCalendarUrl(config));
+  assert.equal(fallback.origin, 'https://calendar.google.com');
+  assert.equal(fallback.pathname, '/calendar/render');
+  assert.equal(fallback.searchParams.get('action'), 'TEMPLATE');
+  assert.equal(fallback.searchParams.get('dates'), '20270109T150000Z/20270109T163000Z');
+  assert.equal(fallback.searchParams.get('location'), 'Google Meet');
+  assert.ok(fallback.searchParams.get('details').includes(config.url));
+  assert.equal(fallback.searchParams.has('add'), false);
+  assert.equal(googleCalendarTemplateUrl(fallback.href), fallback.href);
+
+  const meet = 'https://meet.google.com/abc-defg-hij';
+  const ready = new URL(googleCalendarUrl({ ...config, meetingUrl: meet }));
+  assert.equal(ready.searchParams.get('location'), meet);
+  assert.ok(ready.searchParams.get('details').includes(meet));
+  const ics = calendarIcs({ ...config, location: meet, url: meet });
+  assert.ok(ics.includes(`LOCATION:${meet}\r\n`));
+  assert.ok(ics.includes(`URL:${meet}\r\n`));
+  assert.doesNotMatch(ics, /ATTENDEE|ORGANIZER|example\.com/);
+  assert.throws(() => googleCalendarUrl({ ...config, meetingUrl: 'javascript:alert(1)' }), TypeError);
+  assert.throws(() => googleCalendarUrl({ ...config, url: 'http://entrenandog.cl/' }), TypeError);
+});
+
+test('server Calendar and Meet links cannot redirect to another service or add guests', () => {
+  const meet = 'https://meet.google.com/abc-defg-hij';
+  assert.equal(googleMeetUrl(meet), meet);
+  for (const value of [undefined, '', 'http://meet.google.com/abc-defg-hij',
+    'https://meet.google.com.evil.test/abc-defg-hij', 'https://meet.google.com/abc-defg-hij?authuser=person@example.com',
+    'https://person@meet.google.com/abc-defg-hij', 'https://meet.google.com/not-a-real-code']) {
+    assert.equal(googleMeetUrl(value), null, String(value));
+  }
+  const link = googleCalendarUrl({ title: 'La clase', startIso: START });
+  for (const value of ['', null, link.replace('calendar.google.com', 'calendar.google.com.evil.test'),
+    link.replace('https:', 'javascript:'), link.replace('https://', 'https://person@'),
+    link.replace('https://', 'https://@'), link.replace('TEMPLATE', 'DELETE'),
+    `${link}&add=person%40example.com`, `${link}&action=TEMPLATE`, `${link}#private`]) {
+    assert.equal(googleCalendarTemplateUrl(value), null, String(value));
   }
 });

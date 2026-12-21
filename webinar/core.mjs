@@ -167,7 +167,7 @@ function foldCalendarLine(line) {
 }
 
 /** A deterministic, UTC event calendar. UID identifies the event, never a registrant. */
-export function calendarIcs({ title, startIso, durationMinutes = 90, description = '', url = '', uid } = {}) {
+export function calendarIcs({ title, startIso, durationMinutes = 90, description = '', url = '', location = '', uid } = {}) {
   const start = instant(startIso, 'startIso');
   if (!text(title)) throw new TypeError('El calendario necesita un título.');
   if (typeof durationMinutes !== 'number' || !Number.isFinite(durationMinutes) || durationMinutes <= 0) {
@@ -185,6 +185,7 @@ export function calendarIcs({ title, startIso, durationMinutes = 90, description
     `DTSTAMP:${startDate}`, `DTSTART:${startDate}`, `DTEND:${endDate}`,
     `SUMMARY:${calendarText(title)}`, `DESCRIPTION:${calendarText(description)}`,
   ];
+  if (location) lines.push(`LOCATION:${calendarText(location)}`);
   if (url) {
     if (typeof url !== 'string' || /[\u0000-\u0020\u007f]/.test(url)) throw new TypeError('URL del evento no válida.');
     let eventUrl;
@@ -196,6 +197,53 @@ export function calendarIcs({ title, startIso, durationMinutes = 90, description
   }
   lines.push('END:VEVENT', 'END:VCALENDAR');
   return lines.map(foldCalendarLine).join('\r\n') + '\r\n';
+}
+
+/** Only a generated Google Meet conference URL; never a guessed or arbitrary URL. */
+export function googleMeetUrl(value) {
+  return typeof value === 'string' && /^https:\/\/meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3}$/.test(value)
+    ? value : null;
+}
+
+/** Validate a Calendar template returned by the registration server. */
+export function googleCalendarTemplateUrl(value) {
+  if (typeof value !== 'string' || /[\s\u0000-\u001f\u007f]/.test(value)) return null;
+  if (value.match(/^https:\/\/([^/?#]*)/i)?.[1]?.includes('@')) return null;
+  let parsed;
+  try { parsed = new URL(value); } catch { return null; }
+  if (parsed.protocol !== 'https:' || parsed.hostname !== 'calendar.google.com' || parsed.port ||
+      parsed.username || parsed.password || parsed.pathname !== '/calendar/render' || parsed.hash ||
+      parsed.searchParams.getAll('action').length !== 1 || parsed.searchParams.get('action') !== 'TEMPLATE') return null;
+  const allowed = new Set(['action', 'text', 'dates', 'details', 'location', 'ctz']);
+  for (const key of parsed.searchParams.keys()) {
+    if (!allowed.has(key) || parsed.searchParams.getAll(key).length !== 1) return null;
+  }
+  if (!/^\d{8}T\d{6}Z\/\d{8}T\d{6}Z$/.test(parsed.searchParams.get('dates') || '')) return null;
+  return parsed.href;
+}
+
+/** Opens a Calendar draft. The visitor still chooses whether to save it. */
+export function googleCalendarUrl({ title, startIso, durationMinutes = 90, description = '', meetingUrl = '', url = '' } = {}) {
+  const start = instant(startIso, 'startIso');
+  if (!text(title) || typeof durationMinutes !== 'number' || !Number.isFinite(durationMinutes) || durationMinutes <= 0) {
+    throw new TypeError('El calendario necesita título y duración válidos.');
+  }
+  const meet = meetingUrl ? googleMeetUrl(meetingUrl) : null;
+  if (meetingUrl && !meet) throw new TypeError('El enlace de Google Meet no es válido.');
+  if (url) {
+    let parsed;
+    try { parsed = new URL(url); } catch { throw new TypeError('La página de la clase no es válida.'); }
+    if (parsed.protocol !== 'https:' || parsed.username || parsed.password || /[\u0000-\u0020\u007f]/.test(url)) {
+      throw new TypeError('La página de la clase no es válida.');
+    }
+  }
+  const link = new URL('https://calendar.google.com/calendar/render');
+  link.searchParams.set('action', 'TEMPLATE');
+  link.searchParams.set('text', title.trim());
+  link.searchParams.set('dates', `${utcCalendarDate(start)}/${utcCalendarDate(start + durationMinutes * 60000)}`);
+  link.searchParams.set('details', [description, meet ? `Google Meet: ${meet}` : '', url].filter(Boolean).join('\n\n'));
+  link.searchParams.set('location', meet || 'Google Meet');
+  return link.href;
 }
 
 export function youtubeEmbedUrl(urlOrId) {

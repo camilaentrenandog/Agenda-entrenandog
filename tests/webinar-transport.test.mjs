@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { publicationIssues, saveRegistration, whatsappGroupUrl } from '../webinar/transport.mjs';
+import { publicationIssues, saveRegistration, whatsappGroupUrl, whatsappChatUrl } from '../webinar/transport.mjs';
 import { WEBINAR } from '../webinar/content.mjs';
 
 const endpoint = 'https://script.google.com/macros/s/test-script-id/exec';
@@ -10,9 +10,9 @@ const ok = result => ({ ok: true, json: async () => result });
 test('draft configuration stays preview and explicitly lists missing launch assets', () => {
   assert.equal(WEBINAR.mode, 'preview');
   assert.equal(WEBINAR.trackingEnabled, false);
-  assert.deepEqual(publicationIssues(WEBINAR), ['video de registro', 'video de confirmación', 'grupo de WhatsApp']);
+  assert.deepEqual(publicationIssues(WEBINAR), ['video de registro', 'video de confirmación']);
   assert.deepEqual(publicationIssues({ ...WEBINAR, registrationVideo: 'aB1_cD2-eF3', confirmationVideo: 'aB1_cD2-eF3',
-    whatsappUrl: 'https://chat.whatsapp.com/abcdefghijklmnopqrstuv' }), []);
+    whatsappUrl: 'https://wa.me/56982091817' }), []);
 });
 
 test('WhatsApp group addresses accept only a real HTTPS group link shape', () => {
@@ -25,6 +25,18 @@ test('WhatsApp group addresses accept only a real HTTPS group link shape', () =>
     'https://chat.whatsapp.com/short', 'http://chat.whatsapp.com/abcdefghijklmnopqrstuv']) {
     assert.equal(whatsappGroupUrl(input), null, input);
   }
+});
+
+test('the configured WhatsApp button targets the business number with a neutral draft', () => {
+  const parsed = new URL(whatsappChatUrl(WEBINAR.whatsappUrl));
+  assert.equal(parsed.hostname, 'wa.me');
+  assert.equal(parsed.pathname, '/56982091817');
+  assert.equal(parsed.searchParams.get('text'), 'Hola, quiero recibir la información de la clase de Entrenandog del 9 de enero.');
+  assert.equal(whatsappChatUrl('https://wa.me/56982091817'), 'https://wa.me/56982091817');
+  for (const value of ['', 'http://wa.me/56982091817', 'https://wa.me.evil.test/56982091817',
+    'https://person@wa.me/56982091817', 'https://@wa.me/56982091817', 'https://wa.me/+56982091817',
+    'https://wa.me/056982091817', 'https://wa.me/123', 'https://wa.me/56982091817?text=a&text=b',
+    'https://wa.me/56982091817?email=person@example.com']) assert.equal(whatsappChatUrl(value), null, value);
 });
 
 test('a saved acknowledgment must match the stable submitted ID, including a recovered duplicate', async () => {
@@ -65,4 +77,21 @@ test('bad endpoint never sends personal data, and network failure remains retrya
     new Promise((resolve, reject) => signal.addEventListener('abort', () => {
       const error = new Error(); error.name = 'AbortError'; reject(error);
     }, { once: true })) }), /Pulsa de nuevo/);
+});
+
+test('automation acknowledgment preserves only validated meeting, calendar and email status fields', async () => {
+  const meeting_url = 'https://meet.google.com/abc-defg-hij';
+  const google_calendar_url = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=La+clase&dates=20270109T150000Z%2F20270109T163000Z&location=Google+Meet';
+  const receipt = await saveRegistration(payload, { endpoint, fetchImpl: async () => ok({
+    ok: true, registro: payload.submission_id, qualified: true, meeting_url, google_calendar_url,
+    email_status: 'queued', email: payload.email, nombre: 'Private name', token: 'private-token',
+  }) });
+  assert.deepEqual(receipt, { registro: payload.submission_id, qualified: true, duplicate: false,
+    meeting_url, google_calendar_url, email_status: 'queued' });
+  assert.doesNotMatch(JSON.stringify(receipt), /person@example|Private name|private-token/);
+  const invalid = await saveRegistration(payload, { endpoint, fetchImpl: async () => ok({
+    ok: true, registro: payload.submission_id, meeting_url: 'https://evil.test/meeting',
+    google_calendar_url: `${google_calendar_url}&add=private%40example.com`, email_status: true,
+  }) });
+  assert.deepEqual(invalid, { registro: payload.submission_id, qualified: false, duplicate: false });
 });

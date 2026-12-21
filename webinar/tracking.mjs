@@ -3,9 +3,10 @@ const REGISTRATION_ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{7,199}$/;
 const ACTIVITY_ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$/;
 const PAGE_TYPES = new Set(['registration', 'confirmation']);
 const ACTIONS = Object.freeze({
-  whatsapp: { event: 'WebinarWhatsAppClick', step: 'whatsapp_click', destination: 'whatsapp_group' },
+  whatsapp: { event: 'WebinarWhatsAppClick', step: 'whatsapp_click', destination: 'whatsapp_chat' },
   instagram: { event: 'WebinarInstagramClick', step: 'instagram_click', destination: 'instagram_dm' },
   calendar: { event: 'WebinarCalendarDownload', step: 'calendar_download', destination: 'calendar' },
+  google_calendar: { event: 'WebinarGoogleCalendarClick', step: 'google_calendar_click', destination: 'google_calendar' },
 });
 
 /**
@@ -92,7 +93,7 @@ export function createWebinarTracker({
       if (registro !== null && (typeof registro !== 'string' || !REGISTRATION_ID.test(registro))) return false;
       const action = ACTIONS[kind];
       const params = { ...base(pageType, action.step), destination: action.destination };
-      if (kind === 'instagram') params.keyword = 'LISTO';
+      if (kind === 'instagram') params.keyword = 'Listo!';
       return emit({ method: 'trackCustom', event: action.event, params,
         scope: registro === null ? `instance:${instanceId()}` : `registration:${registro}`,
         kind });

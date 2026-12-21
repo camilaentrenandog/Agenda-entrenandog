@@ -124,8 +124,8 @@ test('button events use fixed action properties; arbitrary input and personal da
     keyword: 'SECRET', utm_campaign: 'untrusted' };
   for (const kind of ['whatsapp', 'instagram', 'calendar']) instance.action(kind, options);
   assert.deepEqual(calls.map(call => call[1]), ['WebinarWhatsAppClick', 'WebinarInstagramClick', 'WebinarCalendarDownload']);
-  assert.deepEqual(calls.map(call => call[2].destination), ['whatsapp_group', 'instagram_dm', 'calendar']);
-  assert.deepEqual(calls.map(call => call[2].keyword), [undefined, 'LISTO', undefined]);
+  assert.deepEqual(calls.map(call => call[2].destination), ['whatsapp_chat', 'instagram_dm', 'calendar']);
+  assert.deepEqual(calls.map(call => call[2].keyword), [undefined, 'Listo!', undefined]);
   assert.deepEqual(calls.map(call => call[2].step), ['whatsapp_click', 'instagram_click', 'calendar_download']);
   assert.equal(calls.every(call => call[0] === 'trackCustom'), true);
   assert.doesNotMatch(JSON.stringify(calls), /private@example|A Private Name|56912345678|private\.test|SECRET|untrusted/);
@@ -185,4 +185,15 @@ test('unavailable UUID generation safely falls back without exposing invalid ide
     assert.match(calls[0][3].eventID, /instance:anonymous-/);
     assert.doesNotMatch(calls[0][3].eventID, /private@example/);
   }
+});
+
+test('Google Calendar click is distinct from an ICS download and does not claim an event was saved', () => {
+  const { instance, calls } = tracker();
+  assert.equal(instance.action('google_calendar', { registro }), true);
+  assert.equal(instance.action('google_calendar', { registro }), false);
+  assert.equal(instance.action('calendar', { registro }), true);
+  assert.deepEqual(calls.map(call => call[1]), ['WebinarGoogleCalendarClick', 'WebinarCalendarDownload']);
+  assert.equal(calls[0][2].destination, 'google_calendar');
+  assert.equal(calls[0][2].step, 'google_calendar_click');
+  assert.doesNotMatch(JSON.stringify(calls), /CalendarSaved|CalendarBooked|Appointment/);
 });
