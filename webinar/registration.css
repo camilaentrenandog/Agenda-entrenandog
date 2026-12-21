@@ -143,6 +143,8 @@ body.registration-page .hero-emphasis { color: var(--reg-plum); white-space: nor
 body.registration-page .hero-emphasis::after { background: #feb35069; bottom: -.015em; height: .12em; border-radius: 3px; }
 body.registration-page .webinar-hero .hero-intro { max-width: 1160px; margin: 24px auto 29px; color: var(--reg-muted); font-size: clamp(17px, 1.55vw, 20px); line-height: 1.75; text-wrap: balance; }
 body.registration-page .webinar-hero .hero-intro strong { color: var(--reg-plum-dark); }
+body.registration-page .webinar-hero .hero-price { max-width: 1160px; margin: -9px auto 29px; color: var(--reg-ink); font-size: clamp(17px, 1.55vw, 20px); line-height: 1.75; text-wrap: balance; }
+body.registration-page .webinar-hero .hero-price strong { color: var(--reg-plum-dark); font-weight: 800; }
 body.registration-page .hero-host { max-width: 1050px; margin: -10px auto 18px; color: var(--reg-muted); font-size: 14px; line-height: 1.7; }
 
 /* Wide, uncomplicated CTAs with a soft light edge, never a moving shine. */
@@ -227,34 +229,27 @@ body.registration-page .shift-grid article { min-width: 0; padding: 31px; border
 body.registration-page .shift-before { background: #f8f2ee; }
 body.registration-page .shift-after { background: var(--reg-lavender); }
 body.registration-page .shift-grid h3 { font-size: 24px; margin-bottom: 20px; }
-body.registration-page .shift-grid li { padding-block: 14px; padding-left: 29px; color: var(--reg-muted); font-size: 15px; }
+body.registration-page .shift-grid li { padding-block: 14px; padding-left: 42px; color: var(--reg-muted); font-size: 15px; }
 body.registration-page .shift-grid li + li { border-color: #6322601c; }
-body.registration-page .shift-before li::before { color: #8a5276; }
-body.registration-page .shift-after li::before { color: var(--reg-plum); }
+body.registration-page .shift-grid li::before { display: grid; place-items: center; top: 14px; width: 26px; height: 26px; border-radius: 50%; color: #161616; font-size: 20px; font-weight: 900; line-height: 1; }
+body.registration-page .shift-before li::before { background: #ef3f3f; }
+body.registration-page .shift-after li::before { background: #2cc840; }
 
-/* A single ticket panel makes the free class tangible. */
+/* White ticket, clear inclusions, and room for the real examples. */
 body.registration-page .ticket {  background: radial-gradient(ellipse at 50% 0, #d7c5e14a, transparent 75%), var(--reg-cream); border-block: 1px solid #63226012; }
-body.registration-page .ticket-panel { max-width: 1200px; margin: 0 auto; padding: clamp(28px, 4.5vw, 54px); border: 1px solid #b98bc2; border-radius: 29px; background: radial-gradient(ellipse at 15% 0, #863c7d7d, transparent 65%), var(--reg-plum-dark); box-shadow: 0 0 0 5px #d7c5e14a, 0 17px 45px #63226014; color: var(--reg-paper); text-align: center; }
-body.registration-page .ticket-panel .ticket-icon { display: grid; place-items: center; width: 60px; height: 60px; margin: 0 auto 20px; border: 1px solid #feb35077; border-radius: 18px; background: #feb35014; color: var(--reg-amber); }
-body.registration-page .ticket-panel h3 { color: var(--reg-paper); font-size: 29px; }
-body.registration-page .ticket-panel h2 { color: var(--reg-paper); font-size: clamp(29px, 3.5vw, 42px); }
-body.registration-page .ticket-panel .eyebrow { color: var(--reg-amber); }
-body.registration-page .ticket-panel .section-heading { margin-bottom: 19px; }
-body.registration-page .ticket-note { max-width: 1000px; margin: 20px auto 0; color: #f1e2ee; font-size: 13px; line-height: 1.7; }
-body.registration-page .ticket-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; max-width: none; margin: 25px auto 0; padding: 0; list-style: none; }
-body.registration-page .ticket-list li { display: block; min-width: 0; padding: 24px 0; border: 0; border-top: 1px solid #eee4f333; border-radius: 0; background: transparent; box-shadow: none; text-align: center; }
-body.registration-page .ticket-list li:nth-child(even) { border-top-color: #eee4f333; }
-body.registration-page .ticket-list li > .icon { width: 25px; height: 25px; margin: 0 auto 12px; color: var(--reg-amber); }
-body.registration-page .ticket-list h3 { color: var(--reg-paper); font-size: 21px; }
-body.registration-page .ticket-list p { max-width: 1000px; margin: 11px auto 0; color: #f1e2ee; font-size: 15px; line-height: 1.75; }
-body.registration-page .ticket-reference { max-width: 1000px; margin: 24px auto 0; color: #f1e2ee; font-size: 17px; line-height: 1.7; }
-body.registration-page .ticket-reference strong { color: var(--reg-amber); }
-body.registration-page .ticket-panel .price-line { margin: 13px auto 24px; color: var(--reg-paper); font: 800 29px/1.3 var(--sans); }
-body.registration-page .ticket-panel .price-line strong { padding: 0; border-radius: 0; background: none; color: var(--reg-amber); }
-body.registration-page .ticket-panel .button-primary { width: min(100%, 460px); background: var(--reg-paper); border-color: #fff; color: var(--reg-plum-dark); box-shadow: 0 0 24px #d7c5e125; }
-body.registration-page .ticket-panel .button-primary:hover { background: var(--reg-lavender); color: var(--reg-plum-dark); box-shadow: 0 0 30px #d7c5e13b; }
-body.registration-page .ticket-panel .button .cta-copy small { color: var(--reg-plum-dark); }
-body.registration-page .ticket-panel :focus-visible { outline-color: var(--reg-amber); }
+body.registration-page .ticket-panel { max-width: 1200px; margin: 0 auto; padding: clamp(28px, 4.5vw, 58px); border: 1px solid #b98bc2; border-radius: 29px; background: #fff; box-shadow: 0 0 0 5px #d7c5e14a, 0 17px 45px #63226014; color: #161616; text-align: center; }
+body.registration-page .ticket-panel .ticket-icon { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 20px; border: 1px solid var(--reg-line); border-radius: 18px; background: var(--reg-lavender); color: var(--reg-plum); }
+body.registration-page .ticket-panel h2 { color: #161616; font-size: clamp(29px, 3.5vw, 42px); }
+body.registration-page .ticket-panel .eyebrow { color: #161616; }
+body.registration-page .ticket-panel .section-heading { margin-bottom: 30px; }
+body.registration-page .ticket-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; max-width: none; margin: 0; padding: 0; list-style: none; }
+body.registration-page .ticket-list li { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: start; gap: 24px; min-width: 0; padding: 29px 0; border: 0; border-top: 1px solid var(--reg-line); border-radius: 0; background: transparent; box-shadow: none; text-align: left; }
+body.registration-page .ticket-item-number { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid var(--reg-line); border-radius: 15px; background: var(--reg-lavender); color: #161616; font-size: 20px; font-weight: 800; line-height: 1; }
+body.registration-page .ticket-item-copy { min-width: 0; }
+body.registration-page .ticket-list h3 { margin: 0; color: #161616; font-size: clamp(21px, 2.1vw, 27px); text-align: left; text-wrap: pretty; }
+body.registration-page .ticket-list p { max-width: none; margin: 12px 0 0; color: #161616; font-size: 17px; line-height: 1.8; text-wrap: pretty; }
+body.registration-page .ticket-cta { margin-top: 17px; }
+body.registration-page .ticket-panel .button-primary { width: min(100%, 460px); }
 
 /* Three original message captures; no stars or video affordances. */
 body.registration-page .reviews-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 23px; padding: 4px 2px 20px; overflow: visible; scroll-snap-type: none; }
@@ -347,6 +342,7 @@ body.registration-page .review-dialog p { margin: 15px auto 0; max-width: 620px;
   body.registration-page .webinar-hero .eyebrow { font-size: 11px; max-width: 540px; line-height: 1.7; }
   body.registration-page .webinar-hero h1 { font-size: clamp(36px, 7.1vw, 54px); line-height: 1.15; letter-spacing: -.048em; }
   body.registration-page .webinar-hero .hero-intro { font-size: 17px; line-height: 1.7; margin-block: 22px 25px; }
+  body.registration-page .webinar-hero .hero-price { font-size: 17px; line-height: 1.7; margin-bottom: 25px; }
   body.registration-page .webinar-hero .hero-cta { width: min(100%, 450px); min-width: 0; min-height: 78px; padding: 17px 21px; gap: 18px; }
   body.registration-page .button .cta-copy { font-size: 20px; }
   body.registration-page .hero-details { padding-block: 21px; margin-top: 31px; }
@@ -372,8 +368,9 @@ body.registration-page .review-dialog p { margin: 15px auto 0; max-width: 620px;
   body.registration-page .shift-grid { grid-template-columns: minmax(0, 1fr); max-width: none; margin-inline: auto; gap: 18px; }
   body.registration-page .shift-grid article { padding: 27px; }
   body.registration-page .ticket-panel { padding: 30px 26px; border-radius: 24px; }
-  body.registration-page .ticket-panel h3 { font-size: 26px; }
-  body.registration-page .ticket-list h3 { font-size: 21px; }
+  body.registration-page .ticket-list li { gap: 19px; padding-block: 25px; }
+  body.registration-page .ticket-list h3 { font-size: 23px; }
+  body.registration-page .ticket-list p { font-size: 16px; }
   body.registration-page .reviews-track { display: flex; gap: 18px; padding-bottom: 17px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; }
   body.registration-page .reviews-track .review-card { flex: 0 0 min(84%, 340px); height: auto; width: min(84%, 340px); scroll-snap-align: center; }
   body.registration-page .reviews-track::-webkit-scrollbar-track { background: #6322600c; }
@@ -396,6 +393,7 @@ body.registration-page .review-dialog p { margin: 15px auto 0; max-width: 620px;
   body.registration-page .hero-kicker { font-size: 21px; }
   body.registration-page .hero-availability { font-size: 16px; }
   body.registration-page .webinar-hero .hero-intro { font-size: 16px; }
+  body.registration-page .webinar-hero .hero-price { font-size: 16px; }
   body.registration-page .button { width: min(100%, 430px); min-height: 64px; padding-inline: 19px; gap: 15px; font-size: 18px; }
   body.registration-page .button .cta-copy { font-size: 19px; }
   body.registration-page .button .cta-copy small { font-size: 11px; }
@@ -412,10 +410,10 @@ body.registration-page .review-dialog p { margin: 15px auto 0; max-width: 620px;
   body.registration-page .shift-grid article { padding: 25px 22px; }
   body.registration-page .shift-grid h3 { font-size: 22px; }
   body.registration-page .ticket-panel { padding: 29px 21px; }
-  body.registration-page .ticket-panel h3 { font-size: 24px; }
+  body.registration-page .ticket-list li { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 25px; }
+  body.registration-page .ticket-item-number { width: 44px; height: 44px; border-radius: 12px; font-size: 18px; }
   body.registration-page .ticket-list h3 { font-size: 20px; }
-  body.registration-page .ticket-list p { font-size: 14px; }
-  body.registration-page .ticket-panel .price-line { font-size: 27px; }
+  body.registration-page .ticket-list p { font-size: 15px; }
   body.registration-page .reviews-track { gap: 15px; }
   body.registration-page .reviews-track .review-card { flex-basis: 87%; width: 87%; padding: 8px; }
   body.registration-page .reviews-track .caption { font-size: 12px; }
@@ -440,6 +438,7 @@ body.registration-page .review-dialog p { margin: 15px auto 0; max-width: 620px;
 }
 
 @media (forced-colors: active) {
+  body.registration-page .shift-grid li::before { border: 1px solid CanvasText; background: Canvas; color: CanvasText; }
   body.registration-page,
   body.registration-page h1,
   body.registration-page h2,
@@ -453,10 +452,11 @@ body.registration-page .review-dialog p { margin: 15px auto 0; max-width: 620px;
   body.registration-page .registration-event-strip,
   body.registration-page .event-countdown,
   body.registration-page .review-dialog { background: Canvas; color: CanvasText; border: 1px solid CanvasText; box-shadow: none; }
-  body.registration-page .ticket-panel h3,
+  body.registration-page .ticket-panel h2,
+  body.registration-page .ticket-panel .eyebrow,
+  body.registration-page .ticket-list h3,
   body.registration-page .ticket-list p,
-  body.registration-page .ticket-panel .price-line,
-  body.registration-page .ticket-panel .price-line strong,
+  body.registration-page .ticket-item-number,
   body.registration-page .event-countdown .countdown-unit span,
   body.registration-page .registration-event-strip p strong,
   body.registration-page .registration-event-strip p span { color: CanvasText; }
