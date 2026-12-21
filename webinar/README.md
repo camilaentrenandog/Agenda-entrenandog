@@ -11,6 +11,8 @@ La portada usa fondo crema con una cuadrícula tenue y sin el tinte morado; las 
 
 Las tres capturas del registro son las mismas usadas en la página de comunidad: comprensión y cafetería, tutores de Rex y cambios aplicados. Se ven completas en tres columnas en escritorio y una tira desplazable en móvil, sin rótulos «Ampliar mensaje» ni botones con flechas. Al tocar una captura se abre un diálogo con cierre por botón, Escape o fondo. Sin JavaScript abre la imagen original. Los CTA conservan su texto y destino sin flechas decorativas. La confirmación conserva su carrusel anterior. La fecha de inicio es `2027-01-09T15:00:00Z`: 12:00 Chile continental, 16:00 España peninsular y 09:00 Ciudad de México. Duración prevista: 90 minutos.
 
+Justo debajo del CTA principal aparecen nueve retratos circulares de perros, a partir de los JPEG originales que Cristian añadió el 21-dic a `fotos-perros/`. Los encuadres se hacen con CSS y los originales se conservan sin cambios. El texto «Más de 100 tutores acompañados en LATAM» recoge la experiencia profesional que Cristian declaró el 21-nov. La fila adapta su tamaño al ancho móvil. La foto de playa de la historia se sirve desde `../assets/camila-kala/camila-kala-playa.jpeg`, ruta compartida con la vista de `LANDINGS`.
+
 Los enlaces a CSS y al módulo principal del registro incluyen una versión derivada del contenido. Al modificar esos archivos, actualizar su `?v=` en `index.html` para evitar reutilizar una copia antigua del navegador. Las capturas con todas las secciones crema, textos alineados a la izquierda y pie Entrenandog/Instagram corresponden a la revisión 3789388, anterior a la restauración de colores y limpieza del pie.
 
 ## Vista previa

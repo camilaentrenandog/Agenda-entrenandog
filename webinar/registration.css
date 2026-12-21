@@ -186,6 +186,14 @@ body.registration-page .button > span[aria-hidden='true'] { display: inline-grid
 body.registration-page .webinar-hero .hero-cta { width: min(100%, 470px); min-width: 0; min-height: 81px; gap: 25px; padding: 18px 26px; margin-top: 0; text-align: center; }
 body.registration-page .button .cta-copy { display: grid; gap: 6px; min-width: 0; font-size: 21px; line-height: 1.3; }
 body.registration-page .button .cta-copy small { font-size: 12px; font-weight: 500; line-height: 1.5; color: var(--reg-paper); }
+body.registration-page .hero-social-proof { margin: 27px auto 0; text-align: center; }
+body.registration-page .hero-dog-portraits { --portrait-size: 72px; --portrait-overlap: 14px; display: flex; align-items: center; justify-content: center; padding-inline: 2px; }
+body.registration-page .hero-dog-portrait { display: block; flex: 0 0 var(--portrait-size); width: var(--portrait-size); height: var(--portrait-size); border: 3px solid var(--reg-paper); border-radius: 50%; background: var(--reg-lavender); overflow: hidden; box-shadow: 0 0 0 1px #63226030, 0 4px 10px #63226010; }
+body.registration-page .hero-dog-portrait + .hero-dog-portrait { margin-inline-start: calc(-1 * var(--portrait-overlap)); }
+body.registration-page .hero-dog-portrait img { display: block; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover; object-position: var(--portrait-position, 50% 35%); transform: translateX(var(--portrait-shift-x, 0)) scale(var(--portrait-zoom, 1)); }
+body.registration-page .hero-social-proof p { margin: 14px auto 0; color: var(--reg-muted); font-size: 14px; line-height: 1.5; }
+body.registration-page .hero-social-proof strong { display: block; color: var(--reg-ink); font-size: 21px; font-weight: 800; }
+body.registration-page .hero-social-proof p span { display: block; margin-top: 2px; }
 body.registration-page .cta-note { margin-top: 14px; color: var(--reg-muted); font-size: 12px; }
 body.registration-page .hero-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; max-width: 1120px; margin: 37px auto 0; padding: 24px 10px; border: 0; border-top: 1px solid #63226025; border-bottom: 1px solid #63226025; border-radius: 0; background: transparent; box-shadow: none; }
 body.registration-page .hero-details > div { display: flex; align-items: center; justify-content: center; gap: 15px; padding-inline: 8px; text-align: left; }
@@ -354,6 +362,7 @@ body.registration-page .review-dialog p { margin: 15px auto 0; max-width: 620px;
   body.registration-page .webinar-hero .hero-intro { font-size: 17px; line-height: 1.7; margin-block: 22px 25px; }
   body.registration-page .webinar-hero .hero-price { font-size: 17px; line-height: 1.7; margin-bottom: 25px; }
   body.registration-page .webinar-hero .hero-cta { width: min(100%, 450px); min-width: 0; min-height: 78px; padding: 17px 21px; gap: 18px; }
+  body.registration-page .hero-dog-portraits { --portrait-size: 58px; --portrait-overlap: 17px; }
   body.registration-page .button .cta-copy { font-size: 20px; }
   body.registration-page .hero-details { padding-block: 21px; margin-top: 31px; }
   body.registration-page .hero-details > div { gap: 10px; }
@@ -408,6 +417,11 @@ body.registration-page .review-dialog p { margin: 15px auto 0; max-width: 620px;
   body.registration-page .button { width: min(100%, 430px); min-height: 64px; padding-inline: 19px; gap: 15px; font-size: 18px; }
   body.registration-page .button .cta-copy { font-size: 19px; }
   body.registration-page .button .cta-copy small { font-size: 11px; }
+  body.registration-page .hero-social-proof { margin-top: 24px; }
+  body.registration-page .hero-dog-portraits { --portrait-size: clamp(42px, 12vw, 58px); --portrait-overlap: 15px; }
+  body.registration-page .hero-dog-portrait { border-width: 2px; }
+  body.registration-page .hero-social-proof strong { font-size: 19px; }
+  body.registration-page .hero-social-proof p { font-size: 13px; }
   body.registration-page .hero-details { padding: 18px 0; gap: 0; }
   body.registration-page .hero-details > div { flex-direction: column; align-items: center; justify-content: flex-start; gap: 9px; padding-inline: 5px; text-align: center; }
   body.registration-page .hero-details strong { font-size: 12px; }
