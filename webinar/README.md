@@ -91,4 +91,4 @@ Las pruebas locales no crean leads. Las pruebas verifican la configuración de p
 
 Los seis CTA de inscripción abren un diálogo nativo con el mismo formulario, sin duplicar campos ni manejadores. Cierra con X, Escape o fondo; devuelve el foco al CTA. También admite el enlace #inscripcion. Si el navegador no tiene showModal, conserva el formulario original al final como respaldo. La confirmación retira el bloque de cierre solicitado, simplifica fecha y horarios y limita el video a 760px, con reproducción central visible. El encabezado de bonuses reproduce el texto solicitado por Cristian.
 
-El rótulo «Para quienes quieren conocer mejor a su perro» fue retirado únicamente del hero por la última indicación de Cristian.
+Del hero se retiraron «Para quienes quieren conocer mejor a su perro» y el apoyo «Una clase para conocer y comprender mejor a los perros» debajo de la prueba social, según las últimas indicaciones de Cristian. Las fotos, 9.4/10 y «Cientos de tutores acompañados en Latam.» se conservan.
