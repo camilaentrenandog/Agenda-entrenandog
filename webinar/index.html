@@ -9,8 +9,8 @@
     <link rel="preload" href="../assets/fonts/ManropeVariable.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="../assets/fonts/LoraVariable.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="./styles.css?v=9b8181b5357d">
-    <link rel="stylesheet" href="./registration.css?v=9eae6cd5b756">
-    <script type="module" src="./app.js?v=bf55d1568f22"></script>
+    <link rel="stylesheet" href="./registration.css?v=ae6710c555cc">
+    <script type="module" src="./app.js?v=417949846220"></script>
   </head>
   <body class="registration-page">
     <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -136,7 +136,7 @@
       <section class="registration section-space" id="inscripcion" aria-labelledby="registration-title"><div class="shell registration-layout">
         <div class="registration-copy"><p class="eyebrow">Reserva tu lugar</p><h2 id="registration-title">Empieza por conocer al perro que tienes delante.</h2><p>Nos vemos el sábado 9 de enero. Completa tus datos y ven con tus preguntas.</p><dl class="event-details"><div><dt>Cuándo</dt><dd>Sábado 9 de enero de 2027</dd></div><div><dt>A qué hora</dt><dd>12:00 Chile continental<br>16:00 España peninsular<br>09:00 Ciudad de México</dd></div><div><dt>Dónde</dt><dd>Google Meet · ≈90 minutos</dd></div></dl><p class="handwritten">Un primer paso para conocer y comprender mejor a tu perro.</p></div>
           <form class="registration-form" id="webinar-form" method="post">
-            <div class="form-heading"><p class="eyebrow">Tu inscripción</p><h3>Guarda tu lugar aquí</h3></div>
+            <div class="form-heading"><p class="eyebrow">Tu inscripción</p><h3 id="registration-form-title">Guarda tu lugar aquí</h3></div>
             <div class="field"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" type="text" autocomplete="given-name" maxlength="100" required></div>
             <div class="field"><label for="telefono">Tu WhatsApp</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" aria-describedby="phone-help" placeholder="+56 9 1234 5678" required><p class="field-help" id="phone-help">Incluye el código de tu país. Entre 7 y 15 dígitos en total.</p></div>
             <div class="field"><label for="email">Tu correo</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
@@ -158,6 +158,10 @@
       </div></div></section>
     </main>
     <dialog class="review-dialog" id="review-dialog" aria-labelledby="review-dialog-title"><form method="dialog"><h2 id="review-dialog-title">Mensaje de una familia acompañada por Camila</h2><button class="review-dialog-close" type="submit" aria-label="Cerrar mensaje ampliado">Cerrar <span aria-hidden="true">×</span></button></form><img id="review-dialog-image" alt=""><p id="review-dialog-caption"></p></dialog>
+    <dialog id="registration-dialog" class="registration-dialog" aria-labelledby="registration-form-title">
+      <button id="registration-dialog-close" class="registration-dialog-close" type="button" aria-label="Cerrar formulario"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+      <div id="registration-dialog-body"></div>
+    </dialog>
     <div class="page-feedback" id="page-feedback" role="status" hidden></div>
   </body>
 </html>

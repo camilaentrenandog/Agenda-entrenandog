@@ -1,8 +1,8 @@
-import { WEBINAR } from './content.mjs?v=ca93e0251f62';
+import { WEBINAR } from './content.mjs?v=fd734192a10a';
 import { REGISTRATION_OPTIONS, validateRegistration, createSubmissionSession,
   getCountdown, calendarIcs, googleCalendarUrl, googleCalendarTemplateUrl, googleMeetUrl, youtubeEmbedUrl } from './core.mjs?v=70317629b987';
 import { publicationIssues, saveRegistration, whatsappGroupUrl } from './transport.mjs?v=4c4161e5d61b';
-import { createWebinarTracker } from './tracking.mjs?v=1234d38a7b97';
+import { createWebinarTracker } from './tracking.mjs?v=f55d91c57e3e';
 
 const $ = selector => document.querySelector(selector);
 const preview = WEBINAR.mode === 'preview';
@@ -73,7 +73,14 @@ function setupVideos() {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'video-play';
-    button.textContent = 'Ver el mensaje de Camila';
+    const icon = document.createElement('span');
+    icon.className = 'video-play-icon';
+    icon.textContent = '▶';
+    icon.setAttribute('aria-hidden', 'true');
+    const label = document.createElement('span');
+    label.className = 'video-play-label';
+    label.textContent = 'Reproducir video de bienvenida';
+    button.append(icon, label);
     button.addEventListener('click', () => {
       const iframe = document.createElement('iframe');
       iframe.src = `${source}?autoplay=1&rel=0`;
@@ -218,6 +225,46 @@ function setupRegistration() {
   if (preview || (ready && !getCountdown(WEBINAR.startIso).expired)) button.disabled = false;
 }
 
+function setupRegistrationDialog() {
+  if (!form) return;
+  const dialog = $('#registration-dialog');
+  const mount = $('#registration-dialog-body');
+  const source = $('#inscripcion');
+  if (!dialog || !mount || !source || typeof dialog.showModal !== 'function') return;
+  let opener;
+  mount.append(form);
+  source.hidden = true;
+  const open = element => {
+    if (dialog.open) return;
+    opener = element || null;
+    dialog.showModal();
+    document.body.classList.add('registration-modal-open');
+    form.elements.namedItem('nombre')?.focus({ preventScroll: true });
+  };
+  for (const link of document.querySelectorAll('a[href="#inscripcion"]')) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.setAttribute('aria-controls', 'registration-dialog');
+    link.addEventListener('click', event => {
+      if (event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      open(link);
+    });
+  }
+  $('#registration-dialog-close')?.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    document.body.classList.remove('registration-modal-open');
+    opener?.focus({ preventScroll: true });
+  });
+  dialog.addEventListener('click', event => {
+    const bounds = dialog.getBoundingClientRect();
+    if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();
+  });
+  const openFragment = () => { if (window.location.hash === '#inscripcion') open(); };
+  window.addEventListener('hashchange', openFragment);
+  openFragment();
+}
+
 // Horizontal review carousel. Without scripting the track still scrolls and swipes natively.
 function setupCarousels() {
   for (const carousel of document.querySelectorAll('.reviews-carousel')) {
@@ -290,8 +337,8 @@ function setupConfirmation() {
   if (!title) return;
   const confirmation = readConfirmation();
   if (confirmation?.mode === 'live' && ready) {
-    title.textContent = '¡Listo! Prepara tu entrenamiento.';
-    $('#registration-status').textContent = '✓ Tu lugar está reservado. Sigue los pasos de abajo.';
+    title.textContent = '¡Te has registrado con éxito!';
+    $('#registration-status').textContent = '✓ Tu puesto ha sido reservado. Sigue estos pasos:';
     $('.registration-fallback').hidden = true;
     document.title = 'Inscripción confirmada · Entrenandog';
     tracker.confirmation(confirmation);
@@ -305,7 +352,7 @@ function setupConfirmation() {
           : 'Tu inscripción quedó guardada. Guarda la fecha y revisa los pasos de abajo.';
     }
   } else if (preview) {
-    title.textContent = 'Así se verá tu confirmación';
+    title.textContent = 'Prepara tu entrenamiento.';
     $('#registration-status').textContent = 'Vista previa del recorrido después de inscribirte';
   }
   const actionOptions = { pageType: 'confirmation',
@@ -340,7 +387,6 @@ function setupConfirmation() {
     tracker.action('instagram', actionOptions);
     void copyKeyword();
   });
-  $('#copy-instagram-keyword')?.addEventListener('click', copyKeyword);
   const meetingUrl = confirmation?.mode === 'live' && ready ? googleMeetUrl(confirmation.meeting_url) : null;
   const calendarDescription = 'Entrenamiento gratuito en vivo por Google Meet con Camila y Kala. 12:00 Chile continental y Argentina / 09:00 CDMX / 10:00 Colombia / 16:00 España peninsular.';
   const calendarLink = $('#google-calendar-link');
@@ -377,6 +423,7 @@ tracker.pageView(form ? 'registration' : 'confirmation');
 setupPreview();
 setupVideos();
 setupRegistration();
+setupRegistrationDialog();
 setupCountdown();
 setupCarousels();
 setupReviewPreview();

@@ -11,7 +11,9 @@ test('publication requires the confirmation video and a group invitation distinc
   assert.equal(WEBINAR.mode, 'preview');
   assert.equal(WEBINAR.trackingEnabled, false);
   assert.equal(Object.hasOwn(WEBINAR, 'registrationVideo'), false);
-  assert.deepEqual(publicationIssues(WEBINAR), ['video de confirmación', 'grupo de WhatsApp']);
+  assert.deepEqual(publicationIssues(WEBINAR), []);
+  assert.deepEqual(publicationIssues({ ...WEBINAR, confirmationVideo: '', whatsappGroupUrl: '' }),
+    ['video de confirmación', 'grupo de WhatsApp']);
   assert.deepEqual(publicationIssues({ ...WEBINAR, confirmationVideo: 'aB1_cD2-eF3',
     whatsappGroupUrl: 'https://chat.whatsapp.com/abcdefghijklmnopqrstuv' }), []);
   assert.deepEqual(publicationIssues({ ...WEBINAR, confirmationVideo: 'aB1_cD2-eF3',
