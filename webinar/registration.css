@@ -96,8 +96,15 @@ body.registration-page .webinar-hero {
   text-align: center;
 }
 body.registration-page .webinar-hero::before {
-  content: none;
-  display: none;
+  content: '';
+  display: block;
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: linear-gradient(#3024360c 1px, transparent 1px), linear-gradient(90deg, #3024360c 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: radial-gradient(ellipse at center, #000 15%, transparent 75%);
+  pointer-events: none;
 }
 body.registration-page .hero-copy { padding: 0; }
 body.registration-page .hero-kicker {
@@ -167,7 +174,6 @@ body.registration-page .button > span[aria-hidden='true'] { display: inline-grid
 body.registration-page .webinar-hero .hero-cta { width: min(100%, 470px); min-width: 0; min-height: 81px; gap: 25px; padding: 18px 26px; margin-top: 0; text-align: center; }
 body.registration-page .button .cta-copy { display: grid; gap: 6px; min-width: 0; font-size: 21px; line-height: 1.3; }
 body.registration-page .button .cta-copy small { font-size: 12px; font-weight: 500; line-height: 1.5; color: var(--reg-paper); }
-body.registration-page .hero-cta > .button-arrow { width: 30px; height: 30px; flex-basis: 30px; font-size: 28px; }
 body.registration-page .cta-note { margin-top: 14px; color: var(--reg-muted); font-size: 12px; }
 body.registration-page .hero-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; max-width: 1120px; margin: 37px auto 0; padding: 24px 10px; border: 0; border-top: 1px solid #63226025; border-bottom: 1px solid #63226025; border-radius: 0; background: transparent; box-shadow: none; }
 body.registration-page .hero-details > div { display: flex; align-items: center; justify-content: center; gap: 15px; padding-inline: 8px; text-align: left; }
@@ -206,9 +212,8 @@ body.registration-page .module li::before { color: var(--reg-plum); }
 
 body.registration-page .about {  background: #f6edf2; border-block: 1px solid #63226016; }
 body.registration-page .about-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 64px; }
-body.registration-page .about-photo { width: 100%; max-width: 460px; margin: 0 auto; padding: 9px 9px 15px; border: 1px solid #63226021; border-radius: 24px; background: var(--reg-paper); box-shadow: 0 12px 35px #6322600d; transform: rotate(-1deg); }
-body.registration-page .about-photo img { border-radius: 17px; aspect-ratio: 4/5; object-fit: cover; }
-body.registration-page .about-photo figcaption { padding-top: 13px; color: var(--reg-plum); font-size: 25px; }
+body.registration-page .about-photo { width: 100%; max-width: 460px; margin: 0 auto; padding: 9px; border: 1px solid #63226021; border-radius: 24px; background: var(--reg-paper); box-shadow: 0 12px 35px #6322600d; transform: rotate(-1deg); }
+body.registration-page .about-photo img { border-radius: 17px; aspect-ratio: 3/4; object-fit: contain; }
 body.registration-page .about-copy { width: 100%; max-width: 820px; text-align: center; }
 body.registration-page .about-copy h2 { margin: 13px auto 22px; }
 body.registration-page .about-copy > p:not(.eyebrow) { color: var(--reg-muted); font-size: 16px; line-height: 1.8;  }
@@ -256,13 +261,8 @@ body.registration-page .reviews-track { display: grid; grid-template-columns: re
 body.registration-page .reviews-track .review-card { min-width: 0; width: auto; height: auto; padding: 10px; border: 1px solid #63226030; border-radius: 22px; background: var(--reg-paper); box-shadow: 0 9px 28px #63226009; }
 body.registration-page .review-open { display: block; width: 100%; padding: 0; border: 0; border-radius: 14px; background: var(--reg-lavender); color: var(--reg-plum); text-decoration: none; cursor: zoom-in; overflow: hidden; }
 body.registration-page .reviews-track .review-open img { display: block; width: 100%; height: auto; max-width: 100%; aspect-ratio: 4 / 5; object-fit: contain; border-radius: 0; }
-body.registration-page .review-zoom { display: flex; align-items: center; justify-content: center; gap: 9px; padding: 10px; border-top: 1px solid #6322601a; background: #f8f0f6; color: var(--reg-plum); font-size: 12px; font-weight: 800; line-height: 1.5; }
-body.registration-page .review-open:hover .review-zoom { background: #e8d8ee; }
 body.registration-page .reviews-track .caption,
 body.registration-page .reviews-track figcaption { display: block; padding: 15px 7px 7px; color: var(--reg-muted); font-size: 13px; line-height: 1.65; text-align: center; }
-body.registration-page .carousel-arrow { border-color: var(--reg-line); background: var(--reg-paper); color: var(--reg-plum); box-shadow: 0 5px 16px #6322600f; }
-body.registration-page .carousel-arrow:hover { background: var(--reg-plum); color: var(--reg-paper); }
-body.registration-page .carousel-arrow:disabled { background: var(--reg-paper); color: var(--reg-muted); }
 body.registration-page .carousel-hint { color: var(--reg-muted); font-size: 11px; }
 body.registration-page .audience {  background: var(--reg-lavender); border-block: 1px solid #63226017; }
 body.registration-page .audience-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
@@ -310,9 +310,6 @@ body.registration-page .faq-list details:first-child { border-top-color: #632260
 body.registration-page .faq-list details[open] { border-color: #63226055; background: #fffaf1; }
 body.registration-page .faq-list summary { color: var(--reg-ink); font-size: 16px; font-weight: 800; }
 body.registration-page .faq-list details p { color: var(--reg-muted); font-size: 15px; line-height: 1.8; }
-body.registration-page .site-footer { min-height: 120px; color: var(--reg-muted); }
-body.registration-page .footer-brand { color: var(--forest); }
-body.registration-page .site-footer > a:last-child { color: var(--reg-plum); border-color: #63226040; font-size: 12px; }
 
 /* Original-message lightbox, still usable as a direct image link without JS. */
 body.registration-page .review-dialog { position: fixed; width: min(760px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 18px; overflow: auto; border: 1px solid #d7c5e1; border-radius: 22px; background: var(--reg-paper); color: var(--reg-ink); box-shadow: 0 25px 80px #1e092447; }
@@ -388,7 +385,6 @@ body.registration-page .review-dialog p { margin: 15px auto 0; max-width: 620px;
   body.registration-page .registration-copy h2 { max-width: 560px; font-size: clamp(31px, 5.5vw, 40px); }
   body.registration-page .registration-form { padding: 31px; }
   body.registration-page .faq-list details { padding: 19px; }
-  body.registration-page .site-footer { padding-block: 30px; min-height: 0; }
 }
 
 @media (max-width: 520px) {
@@ -423,17 +419,12 @@ body.registration-page .review-dialog p { margin: 15px auto 0; max-width: 620px;
   body.registration-page .reviews-track { gap: 15px; }
   body.registration-page .reviews-track .review-card { flex-basis: 87%; width: 87%; padding: 8px; }
   body.registration-page .reviews-track .caption { font-size: 12px; }
-  body.registration-page .carousel-arrow { width: 42px; height: 42px; }
-  body.registration-page .carousel-prev { left: -5px; }
-  body.registration-page .carousel-next { right: -5px; }
   body.registration-page .registration-form { padding: 27px 22px; }
   body.registration-page .form-heading h3 { font-size: 26px; }
   body.registration-page .registration-form .button { font-size: 18px; gap: 12px; }
   body.registration-page .event-details > div { grid-template-columns: 78px minmax(0, 1fr); }
   body.registration-page .faq-list summary { font-size: 15px; }
   body.registration-page .faq-list details p { font-size: 14px; }
-  body.registration-page .site-footer { flex-direction: column; gap: 14px; text-align: center; }
-  body.registration-page .site-footer p { font-size: 11px; }
   body.registration-page .review-dialog { padding: 14px 10px; width: calc(100% - 20px); max-height: calc(100dvh - 20px); }
   body.registration-page .review-dialog form { gap: 12px; margin-bottom: 14px; }
   body.registration-page .review-dialog form h2 { font-size: 15px; }
