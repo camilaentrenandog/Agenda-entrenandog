@@ -1,12 +1,11 @@
 /** Public webinar settings. Never put API keys or CRM credentials in this file. */
 export const WEBINAR = Object.freeze({
-  // Keep preview until the videos and registration automation are ready.
+  // Registration has no video. Keep preview until confirmation and automation are ready.
   mode: 'preview',
   activityId: 'webinar-9-enero',
-  title: 'Lo que hay debajo de la reacción de tu perro',
+  title: 'Lo que hay detrás de la reacción de tu perro',
   startIso: '2027-01-09T15:00:00Z',
   durationMinutes: 90,
-  registrationVideo: '',
   confirmationVideo: '',
   platform: 'Google Meet',
   whatsappUrl: 'https://wa.me/56982091817?text=Hola%2C%20quiero%20recibir%20la%20informaci%C3%B3n%20de%20la%20clase%20de%20Entrenandog%20del%209%20de%20enero.',

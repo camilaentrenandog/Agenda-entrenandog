@@ -2,12 +2,14 @@
 
 Dos páginas nuevas, independientes de la agenda y la comunidad existentes:
 
-- `/webinar/`: invitación, video y formulario de registro.
+- `/webinar/`: invitación y formulario de registro, sin video.
 - `/webinar/confirmacion.html`: video de preparación, Google Calendar, WhatsApp e Instagram.
 
-La propuesta usa crema, bosque, coral, Lora, Manrope, Caveat y fotografías reales de Camila y Kala. El orden de secciones sigue la jerarquía de la referencia de registro/confirmación indicada por Cristian, con el contenido propio de la clase: franja de fecha, invitación con video y CTA, contador, casos de Coki/Kayla/Emma, beneficios, temario numerado, Camila y Kala, antes/después, qué incluye el lugar, mensajes de tutores, perfil de asistentes, preguntas frecuentes y formulario. Todos los CTA llevan al mismo formulario. La confirmación destaca el acuse de registro, el video de ~4 minutos, WhatsApp, Instagram Listo!, calendario, mensajes de tutores y preguntas frecuentes en ese orden. Los mensajes de tutores usan el mismo carrusel horizontal en las dos páginas: sin JavaScript la tira sigue desplazándose con el dedo o con la rueda, y las flechas solo aparecen cuando hay algo fuera de la vista. La fecha de inicio es `2027-01-09T15:00:00Z`: 12:00 Chile continental, 16:00 España peninsular y 09:00 Ciudad de México. Duración prevista: 90 minutos.
+La propuesta usa crema, bosque, coral, Lora, Manrope, Caveat y fotografías reales de Camila y Kala. El orden de secciones sigue la jerarquía de la referencia de registro/confirmación indicada por Cristian, con el contenido propio de la clase: franja de fecha, invitación y CTA, contador, casos de Coki/Kayla/Emma, beneficios, temario numerado, Camila y Kala, antes/después, qué incluye el lugar, mensajes de tutores, perfil de asistentes, preguntas frecuentes y formulario. El registro no incluye video. Todos los CTA llevan al mismo formulario. La confirmación conserva el acuse de registro y el video de ~4 minutos, WhatsApp, Instagram Listo!, calendario, mensajes de tutores y preguntas frecuentes en ese orden. Los mensajes de tutores usan el mismo carrusel horizontal en las dos páginas: sin JavaScript la tira sigue desplazándose con el dedo o con la rueda, y las flechas solo aparecen cuando hay algo fuera de la vista. La fecha de inicio es `2027-01-09T15:00:00Z`: 12:00 Chile continental, 16:00 España peninsular y 09:00 Ciudad de México. Duración prevista: 90 minutos.
 
 ## Vista previa
+
+El título vigente es **Lo que hay detrás de la reacción de tu perro**. El registro toma de la referencia de Axis una cabecera con fecha y CTA, un titular centrado sin video y la información del encuentro en tres bloques. Mantiene la identidad de Entrenandog y comparte con la agenda las fuentes locales Lora y Manrope: degradado verde en el titular, botones coral con relieve y superficies redondeadas. Los estilos se adaptan al ancho móvil y respetan la preferencia de movimiento reducido.
 
 `content.mjs` mantiene `mode: 'preview'`. La barra superior lo indica. El formulario permite probar el recorrido sin escribir en Google ni enviar eventos a Meta. No se necesita introducir datos personales para revisar el diseño: la barra también enlaza directamente con la confirmación.
 
@@ -21,7 +23,7 @@ Abrir <http://localhost:4177/webinar/>. Los módulos requieren HTTP; no abrir lo
 
 ## Completar y publicar
 
-En `content.mjs`, incorporar los enlaces reales de YouTube en `registrationVideo` y `confirmationVideo`; `whatsappUrl` ya abre el chat de `+56 9 8209 1817` con un mensaje de consulta. No se ha reutilizado el video de la agenda. Después de revisar el contenido y autorizar la automatización de registro, cambiar `mode` a `'live'`. La aplicación rechaza el envío si falta alguno de esos elementos. El seguimiento de Meta tiene su propio interruptor `trackingEnabled`; permanece apagado en esta propuesta.
+En `content.mjs`, incorporar el enlace real de YouTube en `confirmationVideo`; el registro no necesita ni configura un video. `whatsappUrl` ya abre el chat de `+56 9 8209 1817` con un mensaje de consulta. No se ha reutilizado el video de la agenda. Después de revisar el contenido y autorizar la automatización de registro, cambiar `mode` a `'live'`. La aplicación rechaza el envío si faltan el video de confirmación, el chat de WhatsApp o el endpoint de formulario. El seguimiento de Meta tiene su propio interruptor `trackingEnabled`; permanece apagado en esta propuesta.
 
 El formulario requiere nombre, WhatsApp con código de país, correo y situación del perro. Solo confirma cuando Apps Script responde que guardó el mismo identificador de registro. Los reintentos del mismo formulario conservan ID y fecha. La confirmación no incluye datos personales en la URL.
 

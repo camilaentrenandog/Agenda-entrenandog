@@ -67,18 +67,17 @@ function setupPreview() {
 }
 
 function setupVideos() {
-  for (const container of document.querySelectorAll('[data-video]')) {
-    const kind = container.dataset.video;
-    const source = youtubeEmbedUrl(kind === 'confirmation' ? WEBINAR.confirmationVideo : WEBINAR.registrationVideo);
+  for (const container of document.querySelectorAll('[data-video="confirmation"]')) {
+    const source = youtubeEmbedUrl(WEBINAR.confirmationVideo);
     if (!source) continue;
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'video-play';
-    button.textContent = kind === 'confirmation' ? 'Ver el mensaje de Camila' : 'Ver la invitación de Camila';
+    button.textContent = 'Ver el mensaje de Camila';
     button.addEventListener('click', () => {
       const iframe = document.createElement('iframe');
       iframe.src = `${source}?autoplay=1&rel=0`;
-      iframe.title = kind === 'confirmation' ? 'Camila: prepara tu clase' : 'Camila: invitación a la clase';
+      iframe.title = 'Camila: prepara tu clase';
       iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
       iframe.allowFullscreen = true;
       iframe.referrerPolicy = 'strict-origin-when-cross-origin';

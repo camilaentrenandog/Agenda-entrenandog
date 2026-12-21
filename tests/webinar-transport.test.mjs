@@ -7,11 +7,12 @@ const endpoint = 'https://script.google.com/macros/s/test-script-id/exec';
 const payload = { submission_id: 'submission-123', email: 'person@example.com' };
 const ok = result => ({ ok: true, json: async () => result });
 
-test('draft configuration stays preview and explicitly lists missing launch assets', () => {
+test('registration has no video requirement and draft lists only the missing confirmation video', () => {
   assert.equal(WEBINAR.mode, 'preview');
   assert.equal(WEBINAR.trackingEnabled, false);
-  assert.deepEqual(publicationIssues(WEBINAR), ['video de registro', 'video de confirmación']);
-  assert.deepEqual(publicationIssues({ ...WEBINAR, registrationVideo: 'aB1_cD2-eF3', confirmationVideo: 'aB1_cD2-eF3',
+  assert.equal(Object.hasOwn(WEBINAR, 'registrationVideo'), false);
+  assert.deepEqual(publicationIssues(WEBINAR), ['video de confirmación']);
+  assert.deepEqual(publicationIssues({ ...WEBINAR, confirmationVideo: 'aB1_cD2-eF3',
     whatsappUrl: 'https://wa.me/56982091817' }), []);
 });
 
