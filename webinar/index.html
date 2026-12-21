@@ -3,258 +3,140 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#173A2A">
-    <meta name="description" content="Clase gratis en vivo con Camila y Kala: por qué tu perro reacciona aunque parezca de la nada, por qué lo que te recomendaron no funcionó con el tuyo y lo que pasa antes del ladrido. Sábado 9 de enero de 2027, por Google Meet.">
+    <meta name="theme-color" content="#632260">
+    <meta name="description" content="Conoce mejor a tu perro: su comunicación, sus necesidades y lo que influye en su comportamiento. Clase gratis en vivo con Camila López Bennett, médica veterinaria. Sábado 9 de enero de 2027, por Google Meet.">
     <title>Lo que hay detrás de la reacción de tu perro · Entrenandog</title>
-    <link rel="preload" href="../assets/fonts/LoraVariable.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="../assets/fonts/ManropeVariable.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="../assets/fonts/LoraVariable.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./registration.css">
     <script type="module" src="./app.js"></script>
   </head>
   <body class="registration-page">
     <a class="skip-link" href="#contenido">Ir al contenido</a>
+    <svg class="icon-sprite" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="icon-heart" viewBox="0 0 24 24"><path d="m12 20-8-8a5 5 0 0 1 8-6 5 5 0 0 1 8 6Z"/></symbol>
+      <symbol id="icon-map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16M15 5v16"/></symbol>
+      <symbol id="icon-spark" viewBox="0 0 24 24"><path d="m12 3 2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6ZM20 3v4M18 5h4"/></symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 11h18M8 15h2M14 15h2"/></symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="icon-video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-3v10l-6-3"/></symbol>
+      <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M21 11a8 8 0 0 1-8 8H8l-5 3V8a5 5 0 0 1 5-5h5a8 8 0 0 1 8 8Z"/><path d="M7 9h10M7 13h6"/></symbol>
+      <symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 5C8 2 3 4 3 4v15s5-2 9 1c4-3 9-1 9-1V4s-5-2-9 1Zm0 0v15"/></symbol>
+      <symbol id="icon-paw" viewBox="0 0 24 24"><ellipse cx="5" cy="8" rx="2" ry="3"/><ellipse cx="10" cy="5" rx="2" ry="3"/><ellipse cx="16" cy="5" rx="2" ry="3"/><ellipse cx="21" cy="9" rx="2" ry="3"/><path d="M7 15c2-5 7-5 10 0 5 8-3 7-5 5-3 2-10 3-5-5Z"/></symbol>
+    </svg>
     <div class="preview-banner" id="preview-banner" hidden>Vista previa · Tu inscripción no se enviará desde esta versión.</div>
     <div class="event-strip registration-event-strip">
-      <p><strong>Sábado 9 de enero</strong><span>12:00 Chile · 16:00 España · 09:00 CDMX</span></p>
-      <a class="event-strip-cta" href="#inscripcion">Reserva tu lugar gratis <span aria-hidden="true">→</span></a>
+      <p><strong>Sábado 9 de enero de 2027</strong><span>12:00 Chile · 16:00 España · 09:00 CDMX</span></p>
+      <a class="event-strip-cta" href="#inscripcion">Reservar mi lugar gratis <span aria-hidden="true">→</span></a>
     </div>
-    <header class="site-header shell">
-      <a class="brand" href="../" aria-label="Entrenandog, inicio">Entrenandog<span>Camila + Kala</span></a>
-      <a class="header-link" href="#inscripcion">Reserva tu lugar <span aria-hidden="true">↗</span></a>
-    </header>
-
+    <header class="site-header shell"><a class="brand" href="../" aria-label="Entrenandog, inicio">Entrenandog<span>Camila + Kala</span></a><span class="header-note">Conocerlo cambia tu forma de acompañarlo.</span></header>
     <main id="contenido">
       <section class="webinar-hero shell" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="hero-kicker"><span aria-hidden="true"></span>Clase gratis · En vivo con Camila y Kala</p>
-          <p class="eyebrow">Para tutores cuyo perro ladra, tira de la correa o se pone nervioso en la calle</p>
+          <p class="hero-kicker"><span aria-hidden="true"></span>Clase gratis en vivo</p>
+          <p class="eyebrow">Para quienes quieren conocer mejor a su perro</p>
           <h1 id="hero-title">Lo que hay <span class="hero-emphasis">detrás</span><br>de la reacción de tu perro</h1>
-          <p class="hero-intro">En 90 minutos te muestro por qué tu perro reacciona, por qué algunos consejos no funcionan con el tuyo y qué señales aparecen <strong>antes del ladrido</strong>.</p>
-          <a class="button button-primary hero-cta" href="#inscripcion"><span class="cta-copy">Quiero mi lugar gratis<small>Nos vemos el sábado 9 de enero</small></span><span class="button-arrow" aria-hidden="true">→</span></a>
-          <p class="cta-note">Sin costo · Desde donde estés · Con preguntas en vivo</p>
+          <p class="hero-intro">Te mostraré cómo relacionar <strong>sus señales, sus necesidades y su vida cotidiana</strong> para comprender mejor lo que hace y acompañarlo con más criterio.</p>
+          <p class="hero-host">Soy Camila López Bennett, médica veterinaria y educadora canina.</p>
+          <a class="button button-primary hero-cta" href="#inscripcion"><span class="cta-copy">Reservar mi lugar gratis<small>Nos vemos el sábado 9 de enero</small></span><span class="button-arrow" aria-hidden="true">→</span></a>
+          <p class="cta-note">Una clase para empezar a comprender su mundo.</p>
           <div class="hero-details" role="list" aria-label="Detalles de la clase">
-            <div role="listitem"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 11h18M8 15h2M14 15h2"/></svg><span><strong>9 de enero</strong><small>Sábado · 2027</small></span></div>
-            <div role="listitem"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>90 minutos</strong><small>Clase + preguntas</small></span></div>
-            <div role="listitem"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-3v10l-6-3"/></svg><span><strong>Google Meet</strong><small>Online y en vivo</small></span></div>
+            <div role="listitem"><svg class="icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><use href="#icon-calendar"></use></svg><span><strong>9 de enero</strong><small>Sábado de 2027</small></span></div>
+            <div role="listitem"><svg class="icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><use href="#icon-clock"></use></svg><span><strong>90 minutos</strong><small>Clase y preguntas</small></span></div>
+            <div role="listitem"><svg class="icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><use href="#icon-video"></use></svg><span><strong>Google Meet</strong><small>Online y en vivo</small></span></div>
           </div>
-          <ul class="trust-line" aria-label="Sobre esta clase"><li>Con Camila, médica veterinaria y educadora canina</li><li>Más de 100 tutores acompañados</li><li>Preguntas en vivo sobre tu perro</li></ul>
         </div>
       </section>
 
-      <section class="event-countdown" aria-label="Fecha del encuentro">
-        <div class="shell countdown-layout">
-          <div><p class="eyebrow">Sábado 9 de enero de 2027</p><p>12:00 Chile continental · 16:00 España peninsular · 09:00 CDMX</p></div>
-          <div class="countdown-block"><p class="countdown-label">La clase comienza en</p><div class="countdown" id="countdown" aria-label="Tiempo hasta el inicio de la clase">Sábado 9 de enero · 12:00 Chile</div></div>
+      <section class="benefits section-space" aria-labelledby="benefits-title"><div class="shell">
+        <div class="section-heading"><p class="eyebrow">Por qué venir</p><h2 id="benefits-title">Conocer a tu perro va más allá de saber qué le gusta.</h2><p class="section-lead">Quiero enseñarte qué observo y qué me pregunto para comprender al perro que tengo delante.</p></div>
+        <div class="benefit-grid">
+          <article><span class="feature-icon"><svg class="icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><use href="#icon-eye"></use></svg></span><h3>Reconoce lo que te comunica.</h3><p>Su cuerpo y sus respuestas te dan información. Aprenderemos a mirarlos junto a lo que ocurre alrededor.</p></article>
+          <article><span class="feature-icon"><svg class="icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><use href="#icon-paw"></use></svg></span><h3>Descubre qué lo hace único.</h3><p>Su historia, sus experiencias y su salud influyen en cómo vive una misma situación.</p></article>
+          <article><span class="feature-icon"><svg class="icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><use href="#icon-map"></use></svg></span><h3>Conecta las piezas de su día.</h3><p>El descanso, el juego, las relaciones y las rutinas también forman parte de su comportamiento.</p></article>
+          <article><span class="feature-icon"><svg class="icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><use href="#icon-heart"></use></svg></span><h3>Acompáñalo con más criterio.</h3><p>Te mostraré qué preguntas hacerte antes de elegir una respuesta y cuándo conviene buscar orientación.</p></article>
         </div>
-      </section>
+        <div class="section-cta"><a class="button button-primary" href="#inscripcion"><span class="cta-copy">Reservar mi lugar gratis</span><span class="button-arrow" aria-hidden="true">→</span></a><p>Con o sin una dificultad concreta, hay mucho que puedes aprender de él.</p></div>
+      </div></section>
 
-      <section class="proof section-space shell" aria-labelledby="proof-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Perros con los que ya trabajé</p>
-            <h2 id="proof-title">Casi todos llegan diciendo lo mismo: ya probé de todo.</h2>
-          </div>
-          <p class="handwritten">Y después pasa esto.</p>
-        </div>
-        <div class="case-grid">
-          <article><h3>Coki</h3><p><strong>Antes:</strong> hace dos años reaccionaba a la mayoría de los perros, y desde varios metros de distancia.</p><p><strong>Hoy:</strong> el Coki está muy bien. Ese perro que reaccionaba a casi todos ya no es el mismo.</p></article>
-          <article><h3>Kayla</h3><p><strong>Antes:</strong> no lograba regularse, ni en la casa ni afuera.</p><p><strong>Hoy:</strong> empezamos hace un mes y medio y ya es capaz de regularse mucho más rápido.</p></article>
-          <article><h3>Emma</h3><p><strong>Antes:</strong> llegó muy desconfiada e insegura, le ladraba a todos los estímulos.</p><p><strong>Hoy:</strong> Emma está mucho más segura y tranquila.</p></article>
-        </div>
-        <p class="proof-note">Cada perro es distinto. Estas son sus historias, no una promesa para el tuyo: por eso la clase empieza por entender qué le pasa al tuyo.</p>
-        <div class="section-cta"><a class="button button-primary" href="#inscripcion">Quiero mi lugar <span aria-hidden="true">↗</span></a><p>Esta clase es gratis.</p></div>
-      </section>
-
-      <section class="benefits section-space" aria-labelledby="benefits-title">
-        <div class="shell">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">Sin gritarle · sin tirones · sin empezar de cero</p>
-              <h2 id="benefits-title">Vas a salir mirando a tu perro distinto.</h2>
-            </div>
-          </div>
-          <ul class="benefit-list">
-            <li>Entender por qué reacciona, en vez de buscar solo cómo frenarlo.</li>
-            <li>Reconocer las señales que aparecen antes del ladrido.</li>
-            <li>Saber por qué el consejo que le sirvió a otro perro no le sirvió al tuyo.</li>
-            <li>Mirar su día completo, no solo el momento de la reacción.</li>
-            <li>Distinguir un perro cansado de un perro tranquilo.</li>
-            <li>Tres preguntas que cambian tu forma de intervenir.</li>
-          </ul>
-          <div class="section-cta"><a class="button button-primary" href="#inscripcion">Quiero mi lugar <span aria-hidden="true">↗</span></a><p>Gratis, en vivo, con preguntas al final.</p></div>
-        </div>
-      </section>
+      <section class="event-countdown" aria-label="Cuenta regresiva del encuentro"><div class="shell countdown-layout"><div><p class="eyebrow">Nuestra próxima clase</p><p>Sábado 9 de enero · 12:00 Chile · 16:00 España · 09:00 CDMX</p></div><div class="countdown-block"><p class="countdown-label">Nos encontramos en</p><div class="countdown" id="countdown" aria-label="Tiempo hasta el inicio de la clase">Sábado 9 de enero de 2027</div></div></div></section>
 
       <section class="syllabus section-space shell" aria-labelledby="syllabus-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">El temario</p>
-            <h2 id="syllabus-title">Lo que vamos a ver en esta clase en vivo</h2>
-          </div>
-          <p class="handwritten">Trae papel y lápiz.</p>
-        </div>
+        <div class="section-heading"><p class="eyebrow">Lo que aprenderás</p><h2 id="syllabus-title">Tres claves para conocerlo mejor.</h2><p class="section-lead">Una introducción a mi forma de observar y comprender a cada perro, con ejemplos de la vida que comparten.</p></div>
         <div class="module-grid">
-          <article class="module"><span class="module-number" aria-hidden="true">01</span><h3>Lo que no se ve</h3><ul><li>Qué hay debajo de la conducta: emociones, necesidades, salud, experiencias.</li><li>Por qué el gruñido casi nunca es la primera señal.</li><li>Cómo cambia tu forma de intervenir cuando cambias la pregunta.</li></ul></article>
-          <article class="module"><span class="module-number" aria-hidden="true">02</span><h3>Las creencias que nos frenan</h3><ul><li>«Reacciona de la nada».</li><li>«Tiene un problema con los otros perros».</li><li>«Lo que necesita es cansarse más».</li><li>«No me hace caso porque es porfiado».</li></ul></article>
-          <article class="module"><span class="module-number" aria-hidden="true">03</span><h3>Antes del ladrido</h3><ul><li>Lo que tu perro te muestra antes de reaccionar y casi nadie mira.</li><li>Dos perros que ladran igual: uno siente miedo, el otro frustración.</li><li>Cinco preguntas para mirar a tu perro de otra forma.</li></ul></article>
-          <article class="module module-extra"><span class="module-number" aria-hidden="true">+</span><h3>Además, en vivo</h3><ul><li>Casos reales de familias que ya trabajaron conmigo.</li><li>Tus preguntas sobre tu perro: me quedo el tiempo que haga falta.</li><li>Al final te cuento cómo trabajo con las familias, por si quieres que veamos el caso del tuyo. Te lo digo desde ya para no sorprenderte.</li></ul></article>
+          <article class="module"><span class="module-number" aria-hidden="true">01</span><h3>Qué te comunica tu perro.</h3><ul><li>Mirar su cuerpo completo y la situación.</li><li>Reconocer cambios en sus señales y respuestas.</li><li>Entender por qué un gesto aislado no cuenta toda la historia.</li></ul></article>
+          <article class="module"><span class="module-number" aria-hidden="true">02</span><h3>Qué hay detrás de lo que hace.</h3><ul><li>Relacionar necesidades, emociones, salud y experiencias.</li><li>Mirar cómo su entorno influye en su día.</li><li>Comprender por qué conductas parecidas pueden tener motivos distintos.</li></ul></article>
+          <article class="module"><span class="module-number" aria-hidden="true">03</span><h3>Cómo llevarlo a la convivencia.</h3><ul><li>Hacerte mejores preguntas sobre tu perro.</li><li>Revisar rutinas y la forma en que respondes.</li><li>Reconocer qué necesita una mirada individual.</li></ul></article>
         </div>
-        <div class="section-cta"><a class="button button-primary" href="#inscripcion">Quiero mi lugar <span aria-hidden="true">↗</span></a><p>Después de inscribirte puedes guardar la fecha y escribirnos por WhatsApp.</p></div>
+        <div class="section-cta"><a class="button button-primary" href="#inscripcion"><span class="cta-copy">Reservar mi lugar gratis</span><span class="button-arrow" aria-hidden="true">→</span></a><p>Trae tus preguntas y algo donde tomar notas.</p></div>
       </section>
 
-      <section class="about section-space" aria-labelledby="about-title">
-        <div class="shell about-layout">
-          <figure class="about-photo photo-paper">
-            <img src="../assets/webinar/camila-kala-abrazo.jpeg" width="720" height="1280" alt="Camila y Kala compartiendo un abrazo" loading="lazy">
-            <figcaption class="handwritten">Camila + Kala, mi compañera.</figcaption>
-          </figure>
-          <div class="about-copy">
-            <p class="eyebrow">Si todavía no me conoces…</p>
-            <h2 id="about-title">Soy Camila.<br>Y ella es Kala.</h2>
-            <p>Soy médica veterinaria y educadora canina. He acompañado a más de 100 tutores, y casi todos llegaron diciendo lo mismo: ya probé de todo.</p>
-            <p>Kala es mi border collie. Es miedosa con las cosas nuevas y muy de rutinas, y cuando ve a otro perro se queda quieta. Mucha gente cree que está siendo porfiada; en realidad necesita tiempo para decidir qué hacer.</p>
-            <p>Además le duele la espalda. Con el tiempo entendí que hasta su forma de pasear cambia por eso: olfatea todo el suelo porque eso la ayuda a sentirse mejor. Si yo solo hubiera mirado lo que hace, me habría perdido lo que le pasa.</p>
-            <p>Por eso <strong>no parto corrigiendo lo que hace un perro: parto entendiendo por qué lo hace</strong>. Eso es lo que te quiero mostrar el sábado 9.</p>
-            <p class="handwritten signature">Un abrazo, nos vemos en la clase. Camila</p>
-            <a class="text-link" href="#inscripcion">Quiero estar en la clase <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
+      <section class="method-note shell" aria-labelledby="method-title">
+        <figure class="method-visual"><svg viewBox="0 0 520 350" role="img" aria-labelledby="iceberg-title iceberg-description" xmlns="http://www.w3.org/2000/svg"><title id="iceberg-title">La conducta como un iceberg</title><desc id="iceberg-description">Lo que hace tu perro es la parte visible. Para comprenderlo también consideramos su salud, sus necesidades, emociones, experiencias, aprendizaje y entorno.</desc><path d="M205 150 266 49 321 150" fill="#fffdf7" stroke="#632260" stroke-width="2.5" stroke-linejoin="round"/><path d="m205 150-48 34 61 128 53-47 38 48 59-130-47-33" fill="#e9dbea" stroke="#632260" stroke-width="2.5" stroke-linejoin="round"/><path d="m205 150 66 115 50-115M266 49l5 216" fill="none" stroke="#632260" stroke-width="1.5" opacity=".35"/><path d="M34 154q23-14 46 0t46 0t46 0t46 0t46 0t46 0t46 0t46 0t46 0t46 0" fill="none" stroke="#b696bb" stroke-width="3"/><g fill="#632260" font-family="Manrope,Arial,sans-serif" font-weight="700" text-anchor="middle"><text x="265" y="27" font-size="22">Lo que hace</text><text x="265" y="222" font-size="20">Todo lo que vive</text></g></svg><ul class="factor-list" aria-label="Factores que se relacionan con su conducta"><li>Salud</li><li>Necesidades</li><li>Emociones</li><li>Experiencias</li><li>Aprendizaje</li><li>Entorno</li></ul><figcaption>El iceberg es una forma de conectar estas piezas.</figcaption></figure>
+        <div class="method-copy"><p class="eyebrow">La mirada que conecta todo</p><h2 id="method-title">Lo que hace es el punto de partida.</h2><p>Para comprenderlo, también miro sus necesidades, su historia y lo que está viviendo.</p><p>Durante la clase te mostraré cómo relaciono esas piezas. Así empezamos a preguntar qué puede necesitar el perro que vive contigo.</p></div>
       </section>
+
+      <section class="about section-space" aria-labelledby="about-title"><div class="shell about-layout">
+        <figure class="about-photo photo-paper"><img src="../assets/webinar/camila-kala-abrazo.jpeg" width="720" height="1280" alt="Camila abraza a Kala, su border collie" loading="lazy" decoding="async"><figcaption>Camila + Kala, mi compañera.</figcaption></figure>
+        <div class="about-copy"><p class="eyebrow">Quién te acompaña</p><h2 id="about-title">Soy Camila.<br>Y ella es Kala.</h2><p>Soy médica veterinaria y educadora canina, con formación en modificación de conducta y reactividad.</p><p>Mi trabajo empieza por conocer la vida de cada perro y de su familia: sus necesidades, sus relaciones y el contexto en que aprende.</p><p>Con Kala sigo aprendiendo cada día. En esta clase quiero compartirte esa manera de observar para que conozcas mejor al perro que tienes delante.</p><p class="handwritten signature">Te espero para conocer mejor su mundo.</p></div>
+      </div></section>
 
       <section class="shift section-space shell" aria-labelledby="shift-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Antes y después</p>
-            <h2 id="shift-title">¿Qué cambia después de la clase?</h2>
-          </div>
-        </div>
-        <div class="shift-grid">
-          <article class="shift-before">
-            <p class="eyebrow">Cómo lo miras hoy</p>
-            <ul>
-              <li>Te sorprende cuando reacciona, porque parece que fue de la nada.</li>
-              <li>Probaste consejos que le sirvieron a otro perro y con el tuyo no pasó nada.</li>
-              <li>Intentas que se canse más y sigue sin poder calmarse.</li>
-              <li>Mides si va bien por cuánto te obedece.</li>
-              <li>Te quedaste con la idea de que es su personalidad y no va a cambiar.</li>
-            </ul>
-          </article>
-          <article class="shift-after">
-            <p class="eyebrow">Cómo lo vas a mirar</p>
-            <ul>
-              <li>Sabes qué buscar debajo de esa reacción.</li>
-              <li>Entiendes por qué ese consejo no era para tu perro.</li>
-              <li>Distingues un perro cansado de un perro emocionalmente tranquilo.</li>
-              <li>Te fijas también en cómo se siente mientras obedece.</li>
-              <li>Ves lo que hace hoy como un punto de partida, no como su límite.</li>
-            </ul>
-          </article>
-        </div>
-        <p class="proof-note">La clase cambia tu forma de mirar. El cambio de tu perro viene después, a su ritmo y con trabajo.</p>
-        <div class="section-cta"><a class="button button-primary" href="#inscripcion">Quiero mi lugar <span aria-hidden="true">↗</span></a></div>
+        <div class="section-heading"><p class="eyebrow">Lo que te llevas</p><h2 id="shift-title">Más contexto para comprenderlo.<br>Más criterio para acompañarlo.</h2></div>
+        <div class="shift-grid"><article class="shift-before"><span class="feature-icon"><svg class="icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><use href="#icon-eye"></use></svg></span><h3>Cuando miras una conducta aislada</h3><ul><li>Un gesto parece contar toda la historia.</li><li>Buscas consejos que sirvan para cualquier perro.</li><li>Te cuesta saber qué observar primero.</li></ul></article><article class="shift-after"><span class="feature-icon"><svg class="icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><use href="#icon-spark"></use></svg></span><h3>Cuando conectas las piezas</h3><ul><li>Relacionas sus señales con el contexto.</li><li>Consideras su historia y sus necesidades.</li><li>Reconoces qué revisar y qué consultar.</li></ul></article></div>
+        <div class="section-cta"><a class="button button-primary" href="#inscripcion"><span class="cta-copy">Reservar mi lugar gratis</span><span class="button-arrow" aria-hidden="true">→</span></a><p>Una base para comprender; cada perro y cada familia tienen su propio proceso.</p></div>
       </section>
 
-      <section class="ticket section-space" aria-labelledby="ticket-title">
-        <div class="shell">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">Tu lugar en la clase incluye</p>
-              <h2 id="ticket-title">Todo esto, sin pagar nada.</h2>
-            </div>
-          </div>
-          <ul class="ticket-list">
-            <li><h3>La clase en vivo</h3><p>Unos 90 minutos por Google Meet con Camila y Kala, con láminas y ejemplos reales.</p></li>
-            <li><h3>Tus preguntas al final</h3><p>Camila se queda el tiempo que haga falta para responder dudas sobre tu perro.</p></li>
-            <li><h3>WhatsApp para la información de la clase</h3><p>Puedes escribirnos para pedir la información de la clase y resolver dudas.</p></li>
-            <li><h3>Una clase corta antes del sábado</h3><p>Te la mando cuando me escribas <strong>Listo!</strong> por Instagram, después de inscribirte.</p></li>
-          </ul>
-          <p class="price-line">Precio de la clase: <strong>gratis</strong>.</p>
-          <div class="section-cta"><a class="button button-primary" href="#inscripcion">Quiero mi lugar <span aria-hidden="true">↗</span></a><p>No te vamos a pedir datos de pago.</p></div>
-        </div>
+      <section class="ticket section-space" aria-labelledby="ticket-title"><div class="shell"><div class="ticket-panel">
+        <span class="ticket-icon"><svg class="icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><use href="#icon-book"></use></svg></span><div class="section-heading"><p class="eyebrow">Tu lugar incluye</p><h2 id="ticket-title">Un encuentro para empezar a mirar distinto.</h2></div>
+        <ul class="ticket-list"><li><svg class="icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><use href="#icon-video"></use></svg><h3>La clase en vivo</h3><p>Unos 90 minutos para conocer el enfoque, con láminas y ejemplos.</p></li><li><svg class="icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><use href="#icon-map"></use></svg><h3>Una forma de observar</h3><p>Preguntas para relacionar lo que ves con la vida de tu perro.</p></li><li><svg class="icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><use href="#icon-chat"></use></svg><h3>Preguntas en directo</h3><p>Un espacio para conversar sobre el contenido y aclarar tus dudas.</p></li></ul>
+        <p class="price-line">Esta clase es <strong>gratis.</strong></p><a class="button button-primary" href="#inscripcion"><span class="cta-copy">Reservar mi lugar gratis</span><span class="button-arrow" aria-hidden="true">→</span></a><p class="ticket-note">Al final te contaré cómo trabajo con quienes quieren profundizar en su caso.</p>
+      </div></div></section>
+
+      <section class="reviews section-space shell" aria-labelledby="reviews-title"><div class="section-heading"><p class="eyebrow">Experiencias de otras familias</p><h2 id="reviews-title">Lo que me escriben los tutores.</h2><p class="section-lead">Mensajes de personas a quienes he acompañado en clases y asesorías con sus perros.</p></div>
+        <div class="reviews-carousel"><button class="carousel-arrow carousel-prev" id="reviews-prev" type="button" aria-controls="reviews-track" aria-label="Ver el mensaje anterior" hidden><span aria-hidden="true">←</span></button>
+          <div class="reviews-track" id="reviews-track" tabindex="0" role="group" aria-label="Tres mensajes de tutores; puedes ampliar cada captura">
+            <figure class="review-card"><a class="review-open" href="../assets/webinar/resenas/tutor-comprension-y-cafeteria.png" target="_blank" rel="noopener noreferrer" aria-label="Ampliar el mensaje sobre comprender mejor a su perro"><img src="../assets/webinar/resenas/tutor-comprension-y-cafeteria.png" width="998" height="1258" loading="lazy" decoding="async" alt="Un tutor agradece comprender mejor a su perro y cuenta que ahora pueden compartir actividades, como ir a una cafetería."><span class="review-zoom">Ampliar mensaje <span aria-hidden="true">↗</span></span></a><figcaption>Comprender mejor a su perro.</figcaption></figure>
+            <figure class="review-card"><a class="review-open" href="../assets/webinar/resenas/tutores-rex.png" target="_blank" rel="noopener noreferrer" aria-label="Ampliar el mensaje de los tutores de Rex"><img src="../assets/webinar/resenas/tutores-rex.png" width="1204" height="1370" loading="lazy" decoding="async" alt="Los tutores de Rex agradecen la clase y el cariño de Camila, y expresan su intención de practicar y volver a agendar."><span class="review-zoom">Ampliar mensaje <span aria-hidden="true">↗</span></span></a><figcaption>Aprender y llevarlo a la práctica.</figcaption></figure>
+            <figure class="review-card"><a class="review-open" href="../assets/webinar/resenas/cambios-aplicados.png" target="_blank" rel="noopener noreferrer" aria-label="Ampliar el mensaje sobre cambios en el día a día"><img src="../assets/webinar/resenas/cambios-aplicados.png" width="1114" height="1382" loading="lazy" decoding="async" alt="Una tutora cuenta que ha notado diferencias después de aplicar cambios y que envía videos a Camila."><span class="review-zoom">Ampliar mensaje <span aria-hidden="true">↗</span></span></a><figcaption>Cambios en el día a día.</figcaption></figure>
+          </div><button class="carousel-arrow carousel-next" id="reviews-next" type="button" aria-controls="reviews-track" aria-label="Ver el mensaje siguiente" hidden><span aria-hidden="true">→</span></button>
+        </div><p class="carousel-hint">Toca una captura para leer el mensaje completo.</p>
       </section>
 
-      <section class="reviews section-space shell" aria-labelledby="reviews-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Lo que me escriben las familias</p>
-            <h2 id="reviews-title">Mensajes de tutores que ya miraron debajo.</h2>
-          </div>
-          <p class="handwritten">Tal como llegaron.</p>
-        </div>
-        <div class="reviews-carousel">
-          <button class="carousel-arrow carousel-prev" id="reviews-prev" type="button" aria-controls="reviews-track" aria-label="Ver el mensaje anterior" hidden><span aria-hidden="true">←</span></button>
-          <div class="reviews-track" id="reviews-track" tabindex="0" role="group" aria-label="Mensajes de tutores: desliza para verlos todos">
-            <figure><img src="../assets/webinar/resenas/tutor-comprension-y-cafeteria.png" width="998" height="1258" loading="lazy" decoding="async" alt="Mensaje de un tutor: agradece que Camila lo guiara a entender mejor a su perro y cuenta que ahora pueden ir a una cafetería, incluso cuando pasa otro perro."></figure>
-            <figure><img src="../assets/webinar/resenas/tutores-rex.png" width="1204" height="1370" loading="lazy" decoding="async" alt="Los tutores de Rex agradecen la clase, el cariño de Camila hacia los animales y expresan su intención de practicar lo trabajado y volver a agendar."></figure>
-            <figure><img src="../assets/webinar/resenas/cambios-aplicados.png" width="1114" height="1382" loading="lazy" decoding="async" alt="Una tutora envía videos y cuenta que han notado muchísimas diferencias después de aplicar cambios."></figure>
-            <figure><img src="../assets/webinar/resenas/nezuko-acompanamiento.png" width="834" height="1352" loading="lazy" decoding="async" alt="Historia de la tutora de Nezuko: agradece el apoyo de Camila y relata que una recomendación para ayudarla a relajarse le sirvió en casa."></figure>
-          </div>
-          <button class="carousel-arrow carousel-next" id="reviews-next" type="button" aria-controls="reviews-track" aria-label="Ver el mensaje siguiente" hidden><span aria-hidden="true">→</span></button>
-        </div>
-        <p class="carousel-hint" id="reviews-hint">Desliza para ver los cuatro mensajes <span aria-hidden="true">→</span></p>
-        <p class="proof-note">Son mensajes reales de familias acompañadas por Camila. Cada perro responde distinto y ninguno de estos mensajes es una garantía de resultado.</p>
-      </section>
+      <section class="audience section-space" aria-labelledby="audience-title"><div class="shell"><div class="section-heading"><p class="eyebrow">Esta clase es para ti</p><h2 id="audience-title">No necesitas llegar con un problema.</h2><p class="section-lead">Puedes venir por curiosidad, por una duda o por las ganas de empezar con más información.</p></div><div class="audience-grid">
+        <article><span class="feature-icon"><svg class="icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><use href="#icon-heart"></use></svg></span><h3>Ya comparten la vida.</h3><p>Quieres entender mejor sus señales y necesidades, tenga la edad o historia que tenga.</p></article>
+        <article><span class="feature-icon"><svg class="icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><use href="#icon-chat"></use></svg></span><h3>Hay algo que te preguntas.</h3><p>Te gustaría comprender una conducta o revisar cómo lo estás acompañando.</p></article>
+        <article><span class="feature-icon"><svg class="icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><use href="#icon-paw"></use></svg></span><h3>Te preparas para recibirlo.</h3><p>Quieres conocer más sobre los perros antes de comenzar a convivir con uno.</p></article>
+      </div></div></section>
 
-      <section class="for-you section-space" aria-labelledby="for-you-title">
-        <div class="shell for-you-layout">
-          <div><p class="eyebrow">Perfil de quienes vienen</p><h2 id="for-you-title">Esta clase es para ti si…</h2><p class="handwritten">Sin culpas. Con más contexto.</p></div>
-          <ul class="check-list">
-            <li>Tu perro ladra, tira de la correa o se pone nervioso en la calle y no sabes por qué.</li>
-            <li>Ya probaste consejos, arneses o alguna clase, y seguiste igual.</li>
-            <li>Te dijeron que es su personalidad y que a esta altura no va a cambiar.</li>
-            <li>Quieres aprender a observarlo mejor, aunque no tengas un problema puntual.</li>
-            <li>Puedes conectarte en vivo el sábado 9 y quedarte hasta el final.</li>
-          </ul>
-          <div class="section-cta"><a class="button button-primary" href="#inscripcion">Quiero mi lugar <span aria-hidden="true">↗</span></a><p>Cuando completes el formulario te mostramos los dos pasos que siguen.</p></div>
-        </div>
-      </section>
-
-      <section class="faq-section section-space" aria-labelledby="faq-title">
-        <div class="shell faq-layout">
-          <div><p class="eyebrow">Antes de inscribirte</p><h2 id="faq-title">Quizás te lo estás preguntando.</h2></div>
-          <div class="faq-list">
-            <details><summary>¿De qué se trata esta clase?</summary><p>Es una clase en vivo donde Camila te muestra qué puede haber debajo de la reacción de tu perro: emociones, necesidades, salud, experiencias y señales previas. Al final hay un espacio de preguntas.</p></details>
-            <details><summary>¿Para quién es?</summary><p>Para cualquier tutor que quiera comprender mejor a su perro: tanto si hay algo que te preocupa como si solo quieres aprender a observarlo. También puedes venir si todavía no tienes perro.</p></details>
-            <details><summary>¿Cuánto cuesta?</summary><p>La clase del sábado 9 de enero es gratis. Solo completas el formulario para registrar tu lugar.</p></details>
-            <details><summary>¿Dónde es y cuánto dura?</summary><p>En vivo por Google Meet, desde donde estés. La duración prevista es de unos 90 minutos, incluido el espacio de preguntas.</p></details>
-            <details><summary>¿Queda grabada?</summary><p>La clase se graba, pero el espacio de preguntas solo ocurre en vivo. Si quieres que veamos el caso de tu perro, conéctate en vivo.</p></details>
-            <details><summary>¿Me sirve si ya busqué ayuda antes?</summary><p>Sí. Muchas familias llegan diciendo «ya probé de todo». La clase parte justamente por ahí: por qué lo que le sirvió a otro perro muchas veces no le sirve al tuyo.</p></details>
-            <details><summary>¿Vamos a revisar el caso particular de mi perro?</summary><p>La clase es contenido educativo general más preguntas en vivo. No sustituye una evaluación veterinaria ni un acompañamiento individual.</p></details>
-            <details><summary>¿Me van a vender algo?</summary><p>Al final Camila cuenta cómo trabaja con las familias, por si quieres que vean juntas el caso de tu perro. Te lo decimos desde ya para no sorprenderte: quedarte a esa parte es decisión tuya.</p></details>
-          </div>
-        </div>
-      </section>
-
-      <section class="registration section-space" id="inscripcion" aria-labelledby="registration-title">
-        <div class="shell registration-layout">
-          <div class="registration-copy">
-            <p class="eyebrow">Clase gratis en vivo por Google Meet</p>
-            <h2 id="registration-title">Guarda tu lugar.<br>Nos vemos el sábado 9.</h2>
-            <p>Completa tus datos y te mostramos los dos pasos que siguen para asegurar tu lugar.</p>
-            <dl class="event-details">
-              <div><dt>Cuándo</dt><dd>Sábado 9 de enero de 2027</dd></div>
-              <div><dt>A qué hora</dt><dd>12:00 Chile continental<br>16:00 España peninsular<br>09:00 Ciudad de México</dd></div>
-              <div><dt>Dónde</dt><dd>En vivo por Google Meet · ≈90 minutos</dd></div>
-            </dl>
-            <p class="handwritten">Nos vemos con calma y curiosidad.</p>
-          </div>
+      <section class="registration section-space" id="inscripcion" aria-labelledby="registration-title"><div class="shell registration-layout">
+        <div class="registration-copy"><p class="eyebrow">Reserva tu lugar</p><h2 id="registration-title">Empieza por conocer al perro que tienes delante.</h2><p>Nos vemos el sábado 9 de enero. Completa tus datos y ven con tus preguntas.</p><dl class="event-details"><div><dt>Cuándo</dt><dd>Sábado 9 de enero de 2027</dd></div><div><dt>A qué hora</dt><dd>12:00 Chile continental<br>16:00 España peninsular<br>09:00 Ciudad de México</dd></div><div><dt>Dónde</dt><dd>Google Meet · ≈90 minutos</dd></div></dl><p class="handwritten">Un primer paso para comprender su mundo.</p></div>
           <form class="registration-form" id="webinar-form" method="post">
             <div class="form-heading"><p class="eyebrow">Tu inscripción</p><h3>Guarda tu lugar aquí</h3></div>
             <div class="field"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" type="text" autocomplete="given-name" maxlength="100" required></div>
-            <div class="field"><label for="telefono">Tu teléfono</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" aria-describedby="phone-help" placeholder="+56 9 1234 5678" required><p class="field-help" id="phone-help">Incluye el código de tu país. Entre 7 y 15 dígitos en total.</p></div>
+            <div class="field"><label for="telefono">Tu WhatsApp</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" aria-describedby="phone-help" placeholder="+56 9 1234 5678" required><p class="field-help" id="phone-help">Incluye el código de tu país. Entre 7 y 15 dígitos en total.</p></div>
             <div class="field"><label for="email">Tu correo</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
             <div class="field"><label for="etapa-perro">¿En qué momento estás con tu perro?</label><select id="etapa-perro" name="etapa_perro" required><option value="" disabled selected>Elige la opción que más se acerque</option><option value="concern_with_help">Tiene algo que me preocupa y ya busqué ayuda antes</option><option value="concern_no_help">Tiene algo que me preocupa y todavía no busco ayuda</option><option value="learning">Quiero aprender a entenderlo mejor, no tengo un problema puntual</option><option value="no_dog">Todavía no tengo perro</option></select></div>
             <div class="honeypot" hidden aria-hidden="true"><label for="website">Sitio web</label><input id="website" name="website" type="text" autocomplete="off" tabindex="-1"></div>
             <p class="form-error" id="form-error" role="alert" hidden></p>
-            <button class="button button-primary" id="register-submit" type="submit" disabled>Quiero mi lugar <span aria-hidden="true">↗</span></button>
+            <button class="button button-primary" id="register-submit" type="submit" disabled>Reservar mi lugar gratis <span aria-hidden="true">↗</span></button>
             <noscript><p class="form-error">Activa JavaScript para completar tu inscripción.</p></noscript>
             <p class="privacy-note">Usaremos estos datos para gestionar tu inscripción y enviarte información de esta clase.</p>
           </form>
-        </div>
-      </section>
-    </main>
+      </div></section>
 
-    <footer class="site-footer shell"><a class="footer-brand" href="../">Entrenandog</a><p>Comprender a tu perro empieza por mirar un poco más allá.</p><a href="https://www.instagram.com/entre.nandog/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a></footer>
+      <section class="faq-section section-space" aria-labelledby="faq-title"><div class="shell faq-layout"><div class="section-heading"><p class="eyebrow">Antes de encontrarnos</p><h2 id="faq-title">Tus preguntas, por aquí.</h2></div><div class="faq-list">
+        <details><summary>¿Necesito tener un problema con mi perro?</summary><p>No. Puedes venir para conocerlo mejor, aclarar una duda o prepararte para recibir uno. No hace falta haber tomado clases antes.</p></details>
+        <details><summary>¿Qué voy a aprender?</summary><p>Te mostraré cómo relaciono las señales, las necesidades y el contexto de cada perro para comprender su comportamiento, con ejemplos de mi forma de trabajar.</p></details>
+        <details><summary>¿Cuánto cuesta y dónde es?</summary><p>Es gratis y en vivo por Google Meet, el sábado 9 de enero de 2027. La duración prevista es de unos 90 minutos, incluido el espacio de preguntas.</p></details>
+        <details><summary>¿Cómo recibo el acceso?</summary><p>Completa el formulario. Cuando tu registro quede confirmado, verás los pasos de preparación y los accesos disponibles en la página de confirmación.</p></details>
+        <details><summary>¿Es una asesoría individual?</summary><p>Es una clase grupal educativa. Para orientar cambios específicos necesitamos conocer a tu perro y su situación. Al final te contaré cómo es mi acompañamiento.</p></details>
+      </div></div></section>
+    </main>
+    <footer class="site-footer shell"><a class="footer-brand" href="../">Entrenandog</a><p>Conocerlo cambia tu forma de acompañarlo.</p><a href="https://www.instagram.com/entre.nandog/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a></footer>
+    <dialog class="review-dialog" id="review-dialog" aria-labelledby="review-dialog-title"><form method="dialog"><h2 id="review-dialog-title">Mensaje de una familia acompañada por Camila</h2><button class="review-dialog-close" type="submit" aria-label="Cerrar mensaje ampliado">Cerrar <span aria-hidden="true">×</span></button></form><img id="review-dialog-image" alt=""><p id="review-dialog-caption"></p></dialog>
     <div class="page-feedback" id="page-feedback" role="status" hidden></div>
   </body>
 </html>

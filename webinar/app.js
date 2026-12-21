@@ -254,6 +254,38 @@ function setupCarousels() {
   }
 }
 
+function setupReviewPreview() {
+  const dialog = $('#review-dialog');
+  const image = $('#review-dialog-image');
+  const caption = $('#review-dialog-caption');
+  if (!dialog || !image || typeof dialog.showModal !== 'function') return;
+  let opener;
+  for (const link of document.querySelectorAll('.review-open')) {
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const thumbnail = link.querySelector('img');
+      if (!thumbnail) return;
+      event.preventDefault();
+      opener = link;
+      image.src = thumbnail.currentSrc || thumbnail.src;
+      image.alt = thumbnail.alt;
+      if (caption) caption.textContent = link.closest('figure')?.querySelector('figcaption')?.textContent || '';
+      dialog.showModal();
+    });
+  }
+  dialog.addEventListener('close', () => {
+    image.removeAttribute('src');
+    image.alt = '';
+    if (caption) caption.textContent = '';
+    opener?.focus({ preventScroll: true });
+  });
+  dialog.addEventListener('click', event => {
+    const box = dialog.getBoundingClientRect();
+    if (event.target === dialog && (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom)) dialog.close();
+  });
+}
+
 function setupConfirmation() {
   const title = $('#confirmation-title');
   if (!title) return;
@@ -339,4 +371,5 @@ setupVideos();
 setupRegistration();
 setupCountdown();
 setupCarousels();
+setupReviewPreview();
 setupConfirmation();

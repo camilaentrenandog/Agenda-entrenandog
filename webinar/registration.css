@@ -1,0 +1,501 @@
+/* Registration-only art direction: lavender, plum and warm cream.
+ * Confirmation retains styles.css. The page has no registration video.
+ */
+body.registration-page {
+  --reg-plum: #632260;
+  --reg-plum-dark: #42183f;
+  --reg-ink: #302436;
+  --reg-muted: #67556c;
+  --reg-cream: #fff7e6;
+  --reg-paper: #fffdf7;
+  --reg-lavender: #eee4f3;
+  --reg-lavender-deep: #d7c5e1;
+  --reg-amber: #feb350;
+  --reg-line: #dacbdc;
+  background: var(--reg-cream);
+  color: var(--reg-ink);
+  font-family: var(--sans);
+  line-height: 1.65;
+}
+
+body.registration-page ::selection { background: var(--reg-lavender-deep); color: var(--reg-plum-dark); }
+body.registration-page :focus-visible { outline: 3px solid var(--reg-plum); outline-offset: 5px; }
+body.registration-page .shell { width: min(1160px, calc(100% - 64px)); }
+body.registration-page .section-space { padding-block: clamp(66px, 7vw, 102px); }
+body.registration-page h1,
+body.registration-page h2,
+body.registration-page h3 {
+  color: var(--reg-ink);
+  font-family: var(--sans);
+  font-weight: 800;
+  text-align: center;
+  margin-inline: auto;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+body.registration-page h2 { font-size: clamp(31px, 3.6vw, 46px); line-height: 1.17; }
+body.registration-page h3 { font-size: 23px; line-height: 1.3; letter-spacing: -.035em; }
+body.registration-page .eyebrow { color: var(--reg-plum); font-size: 12px; letter-spacing: .1em; }
+body.registration-page .section-heading { display: block; max-width: 890px; margin: 0 auto 38px; text-align: center; }
+body.registration-page .section-heading h2 { max-width: 850px; margin-top: 13px; }
+body.registration-page .section-lead { max-width: 750px; margin: 20px auto 0; color: var(--reg-muted); font-size: 17px; line-height: 1.75; text-wrap: pretty; }
+body.registration-page .section-cta { margin-top: 36px; text-align: center; }
+body.registration-page .section-cta p,
+body.registration-page .proof-note { color: var(--reg-muted); font-size: 13px; }
+body.registration-page .proof-note { max-width: 720px; margin-top: 25px; }
+body.registration-page .icon { display: block; width: 29px; height: 29px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+body.registration-page .icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+body.registration-page .handwritten { color: var(--reg-plum); }
+
+/* One date bar and one visual invitation. */
+body.registration-page .registration-event-strip {
+  width: min(1160px, calc(100% - 48px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 16px auto 0;
+  padding: 15px 22px;
+  border: 1px solid #ffffff28;
+  border-radius: 20px;
+  background: linear-gradient(115deg, #632260, #42183f);
+  color: var(--reg-paper);
+  box-shadow: 0 8px 25px #6322600e;
+  text-align: left;
+}
+body.registration-page .registration-event-strip p { margin: 0; max-width: none; font-size: 13px; line-height: 1.6; }
+body.registration-page .registration-event-strip p strong { display: block; color: var(--reg-paper); font-size: 16px; }
+body.registration-page .registration-event-strip p span { display: block; color: #f5e7f3; }
+body.registration-page .event-strip-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 17px;
+  min-height: 46px;
+  padding: 12px 20px;
+  border: 1px solid #fff8;
+  border-radius: 13px;
+  background: var(--reg-paper);
+  color: var(--reg-plum-dark);
+  box-shadow: 0 5px 15px #1a071729;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+body.registration-page .event-strip-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 22px #1a071738; }
+body.registration-page .registration-event-strip :focus-visible { outline-color: var(--reg-amber); }
+body.registration-page .site-header { min-height: 96px; gap: 20px; }
+body.registration-page .brand { color: var(--forest); }
+body.registration-page .brand > span { color: var(--reg-muted); }
+body.registration-page .header-note { color: var(--reg-plum); font-size: 22px; text-align: right; }
+body.registration-page .webinar-hero {
+  position: relative;
+  isolation: isolate;
+  max-width: 1200px;
+  padding-block: 22px 63px;
+  background: radial-gradient(ellipse at 50% 35%, #e4cdec9c, transparent 68%);
+  text-align: center;
+}
+body.registration-page .webinar-hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: linear-gradient(#63226009 1px, transparent 1px), linear-gradient(90deg, #63226009 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: radial-gradient(ellipse at center, #000 10%, transparent 73%);
+  pointer-events: none;
+}
+body.registration-page .hero-copy { padding: 0; }
+body.registration-page .hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 8px 17px;
+  margin: 0 auto 21px;
+  border: 1px solid #6322602b;
+  border-radius: 999px;
+  background: #fffdf7bf;
+  box-shadow: none;
+  color: var(--reg-plum);
+  font-size: 12px;
+  font-weight: 800;
+}
+body.registration-page .hero-kicker > span { background: var(--reg-plum); box-shadow: 0 0 0 4px #6322600e; }
+body.registration-page .webinar-hero .eyebrow { max-width: 750px; margin: 0 auto 16px; color: var(--reg-muted); font-size: 12px; line-height: 1.6; letter-spacing: .06em; }
+body.registration-page .webinar-hero h1 {
+  max-width: 1090px;
+  padding: 0;
+  margin: 0 auto;
+  background: none;
+  color: var(--reg-ink);
+  -webkit-text-fill-color: currentColor;
+  filter: none;
+  font-family: var(--sans);
+  font-size: clamp(40px, 5.2vw, 68px);
+  line-height: 1.12;
+  letter-spacing: -.052em;
+}
+body.registration-page .hero-emphasis { color: var(--reg-plum); white-space: normal; }
+body.registration-page .hero-emphasis::after { background: #feb35069; bottom: -.015em; height: .12em; border-radius: 3px; }
+body.registration-page .webinar-hero .hero-intro { max-width: 790px; margin: 24px auto 29px; color: var(--reg-muted); font-size: clamp(17px, 1.55vw, 20px); line-height: 1.75; text-wrap: balance; }
+body.registration-page .webinar-hero .hero-intro strong { color: var(--reg-plum-dark); }
+body.registration-page .hero-host { max-width: 720px; margin: -10px auto 18px; color: var(--reg-muted); font-size: 14px; line-height: 1.7; }
+
+/* Wide, uncomplicated CTAs with a soft light edge, never a moving shine. */
+body.registration-page .button {
+  max-width: 100%;
+  min-width: 0;
+  min-height: 68px;
+  justify-content: center;
+  gap: 23px;
+  padding: 18px 27px;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  font-family: var(--sans);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+body.registration-page .button-primary {
+  background: linear-gradient(130deg, #752970, #592057);
+  border-color: #ffffff38;
+  color: var(--reg-paper);
+  box-shadow: inset 0 1px 0 #ffffff2e, 0 7px 24px #63226025, 0 2px 3px #42183f17;
+}
+body.registration-page .button-primary:hover { transform: translateY(-2px); background: linear-gradient(130deg, #632260, #461a43); box-shadow: inset 0 1px 0 #ffffff2e, 0 11px 28px #63226033; }
+body.registration-page .button-primary:active { transform: translateY(0); box-shadow: inset 0 1px 0 #ffffff20, 0 3px 12px #63226025; }
+body.registration-page .button > span[aria-hidden='true'] { display: inline-grid; place-items: center; width: 28px; height: 28px; flex: 0 0 28px; background: none; border-radius: 0; font-size: 25px; }
+body.registration-page .webinar-hero .hero-cta { width: min(100%, 470px); min-width: 0; min-height: 81px; gap: 25px; padding: 18px 26px; margin-top: 0; text-align: center; }
+body.registration-page .button .cta-copy { display: grid; gap: 6px; min-width: 0; font-size: 21px; line-height: 1.3; }
+body.registration-page .button .cta-copy small { font-size: 12px; font-weight: 500; line-height: 1.5; color: var(--reg-paper); }
+body.registration-page .hero-cta > .button-arrow { width: 30px; height: 30px; flex-basis: 30px; font-size: 28px; }
+body.registration-page .cta-note { margin-top: 14px; color: var(--reg-muted); font-size: 12px; }
+body.registration-page .hero-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; max-width: 900px; margin: 37px auto 0; padding: 24px 10px; border: 0; border-top: 1px solid #63226025; border-bottom: 1px solid #63226025; border-radius: 0; background: transparent; box-shadow: none; }
+body.registration-page .hero-details > div { display: flex; align-items: center; justify-content: center; gap: 15px; padding-inline: 8px; text-align: left; }
+body.registration-page .hero-details > div + div { border-left: 1px solid #63226025; }
+body.registration-page .hero-details svg { width: 30px; height: 30px; color: var(--reg-plum); }
+body.registration-page .hero-details strong { font-size: 16px; line-height: 1.4; }
+body.registration-page .hero-details small { margin-top: 4px; color: var(--reg-muted); font-size: 12px; }
+body.registration-page .webinar-hero .trust-line { max-width: 950px; display: flex; flex-wrap: wrap; justify-content: center; margin: 24px auto 0; gap: 9px 23px; color: var(--reg-muted); font-size: 12px; text-align: center; }
+body.registration-page .trust-line li::before { color: var(--reg-plum); }
+
+/* Four reasons to attend, followed by three concrete learning blocks. */
+body.registration-page .benefits { border-block: 1px solid #63226014; background: radial-gradient(ellipse at 15% 0, #fff7e6c2, transparent 60%), var(--reg-lavender); }
+body.registration-page .benefit-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+body.registration-page .benefit-grid article { min-width: 0; padding: 27px 23px 29px; border: 1px solid #63226032; border-radius: 24px; background: #fffdf78c; box-shadow: 0 5px 20px #63226004; }
+body.registration-page .feature-icon { display: grid; place-items: center; width: 55px; height: 55px; margin: 0 auto 19px; border: 1px solid #63226038; border-radius: 50%; background: #fffdf7a6; color: var(--reg-plum); }
+body.registration-page .benefit-grid h3 { font-size: 21px; line-height: 1.35; }
+body.registration-page .benefit-grid p { margin-top: 15px; color: var(--reg-muted); font-size: 15px; line-height: 1.7; text-align: center; }
+body.registration-page .event-countdown { padding-block: 25px; border: 0; background: var(--reg-plum-dark); color: var(--reg-paper); box-shadow: none; }
+body.registration-page .countdown-layout { display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 45px; }
+body.registration-page .event-countdown .eyebrow { color: var(--reg-amber); font-size: 14px; text-transform: none; letter-spacing: 0; }
+body.registration-page .event-countdown .countdown-layout > div:first-child > p:last-child { margin-top: 7px; color: #f5e7f3; font-size: 13px; }
+body.registration-page .event-countdown .countdown-block { margin: 0; padding: 0; border: 0; }
+body.registration-page .event-countdown .countdown-label { color: #f5e7f3; font-size: 11px; letter-spacing: .05em; text-align: center; }
+body.registration-page .event-countdown .countdown-grid { display: flex; justify-content: center; flex-wrap: nowrap; gap: 18px; }
+body.registration-page .event-countdown .countdown-unit { min-width: 42px; padding: 0; gap: 3px; border: 0; border-radius: 0; background: transparent; }
+body.registration-page .event-countdown .countdown-unit strong { font: 800 31px/1.1 var(--sans); font-variant-numeric: tabular-nums; }
+body.registration-page .event-countdown .countdown-unit span { color: #f5e7f3; font-size: 11px; }
+body.registration-page .module-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+body.registration-page .module { min-width: 0; padding: 30px 25px 28px; border: 1px solid #6322604a; border-radius: 25px; background: radial-gradient(ellipse at 50% 0, #eee4f37d, transparent 75%), var(--reg-paper); box-shadow: 0 7px 24px #63226004; }
+body.registration-page .module-number { display: block; width: auto; height: auto; margin: 0 auto 21px; padding: 0; background: none; border-radius: 0; color: var(--reg-plum); font: 800 56px/1 var(--sans); letter-spacing: -.06em; text-align: center; }
+body.registration-page .module h3 { max-width: 310px; margin: 0 auto; font-size: 24px; line-height: 1.3; text-align: center; }
+body.registration-page .module ul { margin-top: 21px; }
+body.registration-page .module li { padding: 10px 0 10px 23px; color: var(--reg-muted); font-size: 15px; line-height: 1.7; }
+body.registration-page .module li + li { border-color: #63226016; }
+body.registration-page .module li::before { color: var(--reg-plum); }
+
+/* The method is presented as an illustrated relationship, not a diagnosis. */
+body.registration-page .method-note { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 25px; max-width: 1000px; margin: 8px auto 0; padding: 30px 34px 36px; border: 1px solid #63226026; border-radius: 24px; background: var(--reg-lavender); }
+body.registration-page .method-visual { min-width: 0; display: grid; place-items: center; }
+body.registration-page .method-visual svg { display: block; width: 100%; max-width: 520px; height: auto; color: var(--reg-plum); }
+body.registration-page .method-visual figcaption { margin-top: 6px; color: var(--reg-muted); font-size: 12px; text-align: center; }
+body.registration-page .factor-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; width: min(100%, 580px); margin: 16px auto 12px; padding: 0; list-style: none; }
+body.registration-page .factor-list li { min-width: 0; padding: 9px 11px; border: 1px solid #63226040; border-radius: 999px; background: var(--reg-paper); color: var(--reg-plum); font-size: 14px; font-weight: 700; line-height: 1.5; text-align: center; }
+body.registration-page .method-copy { min-width: 0; max-width: 730px; margin-inline: auto; text-align: center; }
+body.registration-page .method-copy h3 { max-width: 500px; font-size: 24px; }
+body.registration-page .method-copy h2 { margin-top: 13px; font-size: 32px; }
+body.registration-page .method-copy p { margin-top: 14px; color: var(--reg-muted); font-size: 15px; line-height: 1.75; text-align: center; }
+body.registration-page .method-copy .eyebrow { margin-top: 0; color: var(--reg-plum); font-size: 12px; }
+body.registration-page .about { border-block: 1px solid #63226016; background: #f6edf2; }
+body.registration-page .about-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: 60px; }
+body.registration-page .about-photo { width: 100%; max-width: 390px; margin: 0 auto; padding: 9px 9px 15px; border: 1px solid #63226021; border-radius: 24px; background: var(--reg-paper); box-shadow: 0 12px 35px #6322600d; transform: rotate(-2deg); }
+body.registration-page .about-photo img { border-radius: 17px; aspect-ratio: 4/5; object-fit: cover; }
+body.registration-page .about-photo figcaption { padding-top: 13px; color: var(--reg-plum); font-size: 25px; }
+body.registration-page .about-copy { width: 100%; max-width: 640px; text-align: center; }
+body.registration-page .about-copy h2 { margin: 13px auto 22px; }
+body.registration-page .about-copy > p:not(.eyebrow) { color: var(--reg-muted); font-size: 16px; line-height: 1.8; }
+body.registration-page .about-copy strong { color: var(--reg-plum-dark); }
+body.registration-page .about-copy .signature { color: var(--reg-plum); font-size: 29px; }
+body.registration-page .text-link { color: var(--reg-plum); }
+body.registration-page .text-link:hover { color: var(--reg-plum-dark); }
+body.registration-page .shift-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+body.registration-page .shift-grid article { min-width: 0; padding: 31px; border: 1px solid #63226030; border-radius: 24px; box-shadow: none; }
+body.registration-page .shift-before { background: #f8f2ee; }
+body.registration-page .shift-after { background: var(--reg-lavender); }
+body.registration-page .shift-grid h3 { font-size: 24px; margin-bottom: 20px; }
+body.registration-page .shift-grid li { padding-block: 14px; padding-left: 29px; color: var(--reg-muted); font-size: 15px; }
+body.registration-page .shift-grid li + li { border-color: #6322601c; }
+body.registration-page .shift-before li::before { color: #8a5276; }
+body.registration-page .shift-after li::before { color: var(--reg-plum); }
+
+/* A single ticket panel makes the free class tangible. */
+body.registration-page .ticket { border-block: 1px solid #63226012; background: radial-gradient(ellipse at 50% 0, #d7c5e14a, transparent 75%), var(--reg-cream); }
+body.registration-page .ticket-panel { max-width: 970px; margin: 0 auto; padding: clamp(28px, 4.5vw, 54px); border: 1px solid #b98bc2; border-radius: 29px; background: radial-gradient(ellipse at 15% 0, #863c7d7d, transparent 65%), var(--reg-plum-dark); box-shadow: 0 0 0 5px #d7c5e14a, 0 17px 45px #63226014; color: var(--reg-paper); text-align: center; }
+body.registration-page .ticket-panel .ticket-icon { display: grid; place-items: center; width: 60px; height: 60px; margin: 0 auto 20px; border: 1px solid #feb35077; border-radius: 18px; background: #feb35014; color: var(--reg-amber); }
+body.registration-page .ticket-panel h3 { color: var(--reg-paper); font-size: 29px; }
+body.registration-page .ticket-panel h2 { color: var(--reg-paper); font-size: clamp(29px, 3.5vw, 42px); }
+body.registration-page .ticket-panel .eyebrow { color: var(--reg-amber); }
+body.registration-page .ticket-panel .section-heading { margin-bottom: 19px; }
+body.registration-page .ticket-note { max-width: 620px; margin: 20px auto 0; color: #f1e2ee; font-size: 13px; line-height: 1.7; }
+body.registration-page .ticket-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; max-width: none; margin: 25px auto 0; padding: 0; list-style: none; }
+body.registration-page .ticket-list li { display: block; min-width: 0; padding: 24px 0; border: 0; border-top: 1px solid #eee4f333; border-radius: 0; background: transparent; box-shadow: none; text-align: center; }
+body.registration-page .ticket-list li:nth-child(even) { border-top-color: #eee4f333; }
+body.registration-page .ticket-list li > .icon { width: 25px; height: 25px; margin: 0 auto 12px; color: var(--reg-amber); }
+body.registration-page .ticket-list h3 { color: var(--reg-paper); font-size: 21px; }
+body.registration-page .ticket-list p { max-width: 690px; margin: 11px auto 0; color: #f1e2ee; font-size: 15px; line-height: 1.75; }
+body.registration-page .ticket-panel .price-line { margin: 13px auto 24px; color: var(--reg-paper); font: 800 29px/1.3 var(--sans); }
+body.registration-page .ticket-panel .price-line strong { padding: 0; border-radius: 0; background: none; color: var(--reg-amber); }
+body.registration-page .ticket-panel .button-primary { width: min(100%, 460px); background: var(--reg-paper); border-color: #fff; color: var(--reg-plum-dark); box-shadow: 0 0 24px #d7c5e125; }
+body.registration-page .ticket-panel .button-primary:hover { background: var(--reg-lavender); color: var(--reg-plum-dark); box-shadow: 0 0 30px #d7c5e13b; }
+body.registration-page .ticket-panel .button .cta-copy small { color: var(--reg-plum-dark); }
+body.registration-page .ticket-panel :focus-visible { outline-color: var(--reg-amber); }
+
+/* Three original message captures; no stars or video affordances. */
+body.registration-page .reviews-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 23px; padding: 4px 2px 20px; overflow: visible; scroll-snap-type: none; }
+body.registration-page .reviews-track .review-card { min-width: 0; width: auto; height: auto; padding: 10px; border: 1px solid #63226030; border-radius: 22px; background: var(--reg-paper); box-shadow: 0 9px 28px #63226009; }
+body.registration-page .review-open { display: block; width: 100%; padding: 0; border: 0; border-radius: 14px; background: var(--reg-lavender); color: var(--reg-plum); text-decoration: none; cursor: zoom-in; overflow: hidden; }
+body.registration-page .reviews-track .review-open img { display: block; width: 100%; height: auto; max-width: 100%; aspect-ratio: 4 / 5; object-fit: contain; border-radius: 0; }
+body.registration-page .review-zoom { display: flex; align-items: center; justify-content: center; gap: 9px; padding: 10px; border-top: 1px solid #6322601a; background: #f8f0f6; color: var(--reg-plum); font-size: 12px; font-weight: 800; line-height: 1.5; }
+body.registration-page .review-open:hover .review-zoom { background: #e8d8ee; }
+body.registration-page .reviews-track .caption,
+body.registration-page .reviews-track figcaption { display: block; padding: 15px 7px 7px; color: var(--reg-muted); font-size: 13px; line-height: 1.65; text-align: center; }
+body.registration-page .carousel-arrow { border-color: var(--reg-line); background: var(--reg-paper); color: var(--reg-plum); box-shadow: 0 5px 16px #6322600f; }
+body.registration-page .carousel-arrow:hover { background: var(--reg-plum); color: var(--reg-paper); }
+body.registration-page .carousel-arrow:disabled { background: var(--reg-paper); color: var(--reg-muted); }
+body.registration-page .carousel-hint { color: var(--reg-muted); font-size: 11px; }
+body.registration-page .audience { border-block: 1px solid #63226017; background: var(--reg-lavender); }
+body.registration-page .audience-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+body.registration-page .audience-grid article { min-width: 0; text-align: center; }
+body.registration-page .audience-grid .feature-icon { border-color: #6322602d; background: var(--reg-paper); }
+body.registration-page .audience-grid article > .icon { width: 36px; height: 36px; margin: 0 auto 18px; color: var(--reg-plum); }
+body.registration-page .audience-grid h3 { font-size: 22px; }
+body.registration-page .audience-grid p { max-width: 320px; margin: 13px auto 0; color: var(--reg-muted); font-size: 15px; line-height: 1.75; }
+
+/* A compact form next to the date and access information. */
+body.registration-page .registration { scroll-margin-top: 24px; background: radial-gradient(ellipse at 5% 0, #e4cdec7d, transparent 62%), var(--reg-cream); color: var(--reg-ink); }
+body.registration-page .registration-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; max-width: 1070px; gap: 56px; }
+body.registration-page .registration-copy { padding-top: 27px; text-align: center; }
+body.registration-page .registration-copy h2 { margin: 15px auto 0; font-size: clamp(32px, 3.6vw, 43px); }
+body.registration-page .registration-copy > p:not(.eyebrow):not(.handwritten) { max-width: 420px; margin: 23px auto 0; color: var(--reg-muted); font-size: 16px; line-height: 1.75; }
+body.registration-page .event-details { width: 100%; max-width: 390px; margin: 27px auto 0; border-color: #63226024; }
+body.registration-page .event-details > div { grid-template-columns: 85px minmax(0, 1fr); gap: 15px; border-color: #63226024; padding-block: 16px; text-align: left; }
+body.registration-page .event-details dt { color: var(--reg-plum); font-size: 11px; }
+body.registration-page .event-details dd { color: var(--reg-ink); font-size: 14px; }
+body.registration-page .registration-copy .handwritten { margin-top: 29px; color: var(--reg-plum); font-size: 28px; }
+body.registration-page .registration-form { min-width: 0; padding: 35px; border: 1px solid #63226035; border-radius: 24px; background: var(--reg-paper); color: var(--reg-ink); box-shadow: 0 15px 40px #6322600e; }
+body.registration-page .form-heading { padding-bottom: 25px; }
+body.registration-page .form-heading h3 { margin-top: 9px; font-size: 28px; }
+body.registration-page .field + .field { margin-top: 19px; }
+body.registration-page .field label { font-size: 13px; font-weight: 800; }
+body.registration-page .field input,
+body.registration-page .field select { min-width: 0; min-height: 53px; border: 1px solid #bba9c0; border-radius: 10px; background: #fffefa; color: var(--reg-ink); font: 400 16px/1.5 var(--sans); }
+body.registration-page .field select:invalid,
+body.registration-page .field input::placeholder { color: var(--reg-muted); }
+body.registration-page .field input:focus,
+body.registration-page .field select:focus { border-color: var(--reg-plum); box-shadow: 0 0 0 4px #6322600d; }
+body.registration-page .field-help { color: var(--reg-muted); font-size: 12px; }
+body.registration-page .registration-form .button { width: 100%; min-height: 64px; margin-block: 25px 0; padding-inline: 16px; font-size: 19px; }
+body.registration-page .registration-form .privacy-note { color: var(--reg-muted); font-size: 11px; }
+body.registration-page .form-error { border-color: #902e30; background: #fbe9e3; color: #76212c; }
+body.registration-page .button:disabled,
+body.registration-page .button[aria-disabled='true'] { background: #e6dce8; border-color: #d7c5e1; color: #6c5c71; box-shadow: none; transform: none; opacity: .8; }
+
+body.registration-page .faq-section { background: #f3eaf6; border-top: 1px solid #63226017; }
+body.registration-page .faq-layout { display: block; max-width: 960px; }
+body.registration-page .faq-layout h2 { max-width: 850px; margin-top: 13px; }
+body.registration-page .faq-list { width: 100%; max-width: 880px; margin: 30px auto 0; text-align: left; }
+body.registration-page .faq-list details { padding: 19px 23px; margin-bottom: 12px; border: 1px solid #63226028; border-radius: 14px; background: var(--reg-paper); }
+body.registration-page .faq-list details:first-child { border-top-color: #63226028; }
+body.registration-page .faq-list details[open] { border-color: #63226055; background: #fffaf1; }
+body.registration-page .faq-list summary { color: var(--reg-ink); font-size: 16px; font-weight: 800; }
+body.registration-page .faq-list details p { color: var(--reg-muted); font-size: 15px; line-height: 1.8; }
+body.registration-page .site-footer { min-height: 120px; color: var(--reg-muted); }
+body.registration-page .footer-brand { color: var(--forest); }
+body.registration-page .site-footer > a:last-child { color: var(--reg-plum); border-color: #63226040; font-size: 12px; }
+
+/* Original-message lightbox, still usable as a direct image link without JS. */
+body.registration-page .review-dialog { position: fixed; width: min(760px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 18px; overflow: auto; border: 1px solid #d7c5e1; border-radius: 22px; background: var(--reg-paper); color: var(--reg-ink); box-shadow: 0 25px 80px #1e092447; }
+body.registration-page .review-dialog::backdrop { background: #241225b8; backdrop-filter: blur(4px); }
+body.registration-page .review-dialog form { position: static; display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 0 0 18px; }
+body.registration-page .review-dialog form h2 { flex: 1; max-width: 510px; margin: 0 auto; font-size: 18px; line-height: 1.45; }
+body.registration-page .review-dialog form button,
+body.registration-page .review-dialog .review-close { display: inline-grid; place-items: center; min-width: 40px; min-height: 40px; padding: 6px 12px; border: 1px solid #63226030; border-radius: 11px; background: var(--reg-lavender); color: var(--reg-plum-dark); font: 800 14px/1.4 var(--sans); cursor: pointer; }
+body.registration-page .review-dialog img { width: auto; max-width: 100%; max-height: calc(100dvh - 195px); margin: 0 auto; object-fit: contain; border-radius: 12px; }
+body.registration-page .review-dialog .caption,
+body.registration-page .review-dialog p { margin: 15px auto 0; max-width: 620px; color: var(--reg-muted); font-size: 13px; text-align: center; }
+
+@media (max-width: 1000px) {
+  body.registration-page .benefit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.registration-page .benefit-grid article { padding: 28px; }
+  body.registration-page .about-layout { gap: 34px; }
+  body.registration-page .registration-layout { gap: 32px; }
+  body.registration-page .module { padding-inline: 22px; }
+  body.registration-page .module h3 { font-size: 22px; }
+  body.registration-page .reviews-track { gap: 17px; }
+}
+
+@media (max-width: 760px) {
+  body.registration-page .shell { width: calc(100% - 40px); }
+  body.registration-page .section-space { padding-block: 63px; }
+  body.registration-page h2 { font-size: clamp(29px, 5.3vw, 38px); }
+  body.registration-page .section-heading { margin-bottom: 29px; }
+  body.registration-page .section-lead { margin-top: 17px; font-size: 16px; line-height: 1.7; }
+  body.registration-page .registration-event-strip { width: calc(100% - 32px); padding: 15px 16px; margin-top: 12px; gap: 16px; border-radius: 17px; }
+  body.registration-page .registration-event-strip p { font-size: 12px; }
+  body.registration-page .registration-event-strip p strong { font-size: 15px; }
+  body.registration-page .event-strip-cta { padding: 12px 16px; gap: 10px; font-size: 13px; }
+  body.registration-page .site-header { min-height: 86px; }
+  body.registration-page .brand { font-size: 27px; }
+  body.registration-page .header-note { max-width: 180px; font-size: 20px; line-height: 1.2; }
+  body.registration-page .webinar-hero { padding-block: 16px 47px; }
+  body.registration-page .hero-kicker { font-size: 11px; margin-bottom: 18px; padding: 8px 13px; }
+  body.registration-page .webinar-hero .eyebrow { font-size: 11px; max-width: 540px; line-height: 1.7; }
+  body.registration-page .webinar-hero h1 { font-size: clamp(36px, 7.1vw, 54px); line-height: 1.15; letter-spacing: -.048em; }
+  body.registration-page .webinar-hero .hero-intro { font-size: 17px; line-height: 1.7; margin-block: 22px 25px; }
+  body.registration-page .webinar-hero .hero-cta { width: min(100%, 450px); min-width: 0; min-height: 78px; padding: 17px 21px; gap: 18px; }
+  body.registration-page .button .cta-copy { font-size: 20px; }
+  body.registration-page .hero-details { padding-block: 21px; margin-top: 31px; }
+  body.registration-page .hero-details > div { gap: 10px; }
+  body.registration-page .hero-details strong { font-size: 14px; }
+  body.registration-page .hero-details small { font-size: 11px; }
+  body.registration-page .hero-details svg { width: 25px; height: 25px; }
+  body.registration-page .webinar-hero .trust-line { font-size: 11px; gap: 8px 17px; }
+  body.registration-page .benefit-grid { gap: 17px; }
+  body.registration-page .benefit-grid article { padding: 25px 21px; }
+  body.registration-page .benefit-grid h3 { font-size: 21px; }
+  body.registration-page .event-countdown { padding-block: 26px; }
+  body.registration-page .countdown-layout { flex-direction: column; gap: 18px; text-align: center; }
+  body.registration-page .event-countdown .countdown-grid { gap: 20px; }
+  body.registration-page .module-grid { grid-template-columns: minmax(0, 1fr); max-width: 570px; margin-inline: auto; gap: 19px; }
+  body.registration-page .module { padding: 29px 26px; }
+  body.registration-page .module h3 { max-width: 420px; font-size: 24px; }
+  body.registration-page .module-number { font-size: 48px; margin-bottom: 17px; }
+  body.registration-page .module ul { max-width: 430px; margin: 20px auto 0; }
+  body.registration-page .method-note { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 30px; padding: 27px; }
+  body.registration-page .method-visual svg { max-width: 500px; }
+  body.registration-page .about-layout { display: flex; flex-direction: column; gap: 30px; }
+  body.registration-page .about-photo { max-width: 320px; }
+  body.registration-page .about-copy { max-width: 620px; }
+  body.registration-page .shift-grid { grid-template-columns: minmax(0, 1fr); max-width: 620px; margin-inline: auto; gap: 18px; }
+  body.registration-page .shift-grid article { padding: 27px; }
+  body.registration-page .ticket-panel { padding: 30px 26px; border-radius: 24px; }
+  body.registration-page .ticket-panel h3 { font-size: 26px; }
+  body.registration-page .ticket-list h3 { font-size: 21px; }
+  body.registration-page .reviews-track { display: flex; gap: 18px; padding-bottom: 17px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; }
+  body.registration-page .reviews-track .review-card { flex: 0 0 min(84%, 340px); height: auto; width: min(84%, 340px); scroll-snap-align: center; }
+  body.registration-page .reviews-track::-webkit-scrollbar-track { background: #6322600c; }
+  body.registration-page .reviews-track::-webkit-scrollbar-thumb { background: #63226052; }
+  body.registration-page .audience-grid { grid-template-columns: minmax(0, 1fr); gap: 29px; max-width: 520px; margin-inline: auto; }
+  body.registration-page .audience-grid p { max-width: 440px; }
+  body.registration-page .registration-layout { grid-template-columns: minmax(0, 1fr); gap: 29px; max-width: 640px; }
+  body.registration-page .registration-copy { padding-top: 0; }
+  body.registration-page .registration-copy h2 { max-width: 560px; font-size: clamp(31px, 5.5vw, 40px); }
+  body.registration-page .registration-form { padding: 31px; }
+  body.registration-page .faq-list details { padding: 19px; }
+  body.registration-page .site-footer { padding-block: 30px; min-height: 0; }
+}
+
+@media (max-width: 520px) {
+  body.registration-page .shell { width: calc(100% - 32px); }
+  body.registration-page .registration-event-strip { flex-direction: column; gap: 12px; text-align: center; padding: 15px; }
+  body.registration-page .event-strip-cta { width: 100%; min-height: 44px; padding-block: 11px; }
+  body.registration-page .site-header { min-height: 80px; }
+  body.registration-page .brand { font-size: 25px; }
+  body.registration-page .brand > span { font-size: 9px; letter-spacing: .08em; }
+  body.registration-page .header-note { max-width: 135px; font-size: 18px; }
+  body.registration-page .webinar-hero h1 { font-size: clamp(34px, 8.6vw, 42px); }
+  body.registration-page .webinar-hero .hero-intro { font-size: 16px; }
+  body.registration-page .button { width: min(100%, 430px); min-height: 64px; padding-inline: 19px; gap: 15px; font-size: 18px; }
+  body.registration-page .button .cta-copy { font-size: 19px; }
+  body.registration-page .button .cta-copy small { font-size: 11px; }
+  body.registration-page .hero-details { padding: 18px 0; gap: 0; }
+  body.registration-page .hero-details > div { flex-direction: column; align-items: center; justify-content: flex-start; gap: 9px; padding-inline: 5px; text-align: center; }
+  body.registration-page .hero-details strong { font-size: 12px; }
+  body.registration-page .hero-details small { font-size: 10px; line-height: 1.5; }
+  body.registration-page .webinar-hero .trust-line { display: grid; max-width: 310px; margin-top: 21px; font-size: 11px; text-align: center; }
+  body.registration-page .benefit-grid { grid-template-columns: minmax(0, 1fr); gap: 17px; }
+  body.registration-page .benefit-grid article { padding: 26px 24px; }
+  body.registration-page .benefit-grid p { max-width: 390px; margin-inline: auto; }
+  body.registration-page .section-lead { font-size: 15px; }
+  body.registration-page .method-note { padding: 25px 21px; }
+  body.registration-page .method-visual { margin-inline: -21px; }
+  body.registration-page .factor-list { grid-template-columns: repeat(2, minmax(0, 1fr)); width: calc(100% - 30px); max-width: 380px; gap: 8px; margin-top: 13px; }
+  body.registration-page .factor-list li { font-size: 13px; padding-block: 8px; }
+  body.registration-page .method-visual figcaption { padding-inline: 18px; }
+  body.registration-page .method-copy h3 { font-size: 22px; }
+  body.registration-page .method-copy h2 { font-size: 29px; }
+  body.registration-page .about-copy > p:not(.eyebrow) { font-size: 15px; }
+  body.registration-page .shift-grid article { padding: 25px 22px; }
+  body.registration-page .shift-grid h3 { font-size: 22px; }
+  body.registration-page .ticket-panel { padding: 29px 21px; }
+  body.registration-page .ticket-panel h3 { font-size: 24px; }
+  body.registration-page .ticket-list h3 { font-size: 20px; }
+  body.registration-page .ticket-list p { font-size: 14px; }
+  body.registration-page .ticket-panel .price-line { font-size: 27px; }
+  body.registration-page .reviews-track { gap: 15px; }
+  body.registration-page .reviews-track .review-card { flex-basis: 87%; width: 87%; padding: 8px; }
+  body.registration-page .reviews-track .caption { font-size: 12px; }
+  body.registration-page .carousel-arrow { width: 42px; height: 42px; }
+  body.registration-page .carousel-prev { left: -5px; }
+  body.registration-page .carousel-next { right: -5px; }
+  body.registration-page .registration-form { padding: 27px 22px; }
+  body.registration-page .form-heading h3 { font-size: 26px; }
+  body.registration-page .registration-form .button { font-size: 18px; gap: 12px; }
+  body.registration-page .event-details > div { grid-template-columns: 78px minmax(0, 1fr); }
+  body.registration-page .faq-list summary { font-size: 15px; }
+  body.registration-page .faq-list details p { font-size: 14px; }
+  body.registration-page .site-footer { flex-direction: column; gap: 14px; text-align: center; }
+  body.registration-page .site-footer p { font-size: 11px; }
+  body.registration-page .review-dialog { padding: 14px 10px; width: calc(100% - 20px); max-height: calc(100dvh - 20px); }
+  body.registration-page .review-dialog form { gap: 12px; margin-bottom: 14px; }
+  body.registration-page .review-dialog form h2 { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.registration-page .button,
+  body.registration-page .event-strip-cta,
+  body.registration-page .reviews-track { transition: none; scroll-behavior: auto; }
+  body.registration-page .button:hover,
+  body.registration-page .button:active,
+  body.registration-page .event-strip-cta:hover { transform: none; }
+}
+
+@media (forced-colors: active) {
+  body.registration-page,
+  body.registration-page h1,
+  body.registration-page h2,
+  body.registration-page h3,
+  body.registration-page .hero-emphasis { background: Canvas; color: CanvasText; -webkit-text-fill-color: CanvasText; }
+  body.registration-page .webinar-hero::before,
+  body.registration-page .hero-emphasis::after { display: none; }
+  body.registration-page .button,
+  body.registration-page .event-strip-cta { background: ButtonFace; color: ButtonText; border: 2px solid ButtonText; box-shadow: none; }
+  body.registration-page .ticket-panel,
+  body.registration-page .registration-event-strip,
+  body.registration-page .event-countdown,
+  body.registration-page .review-dialog { background: Canvas; color: CanvasText; border: 1px solid CanvasText; box-shadow: none; }
+  body.registration-page .ticket-panel h3,
+  body.registration-page .ticket-list p,
+  body.registration-page .ticket-panel .price-line,
+  body.registration-page .ticket-panel .price-line strong,
+  body.registration-page .event-countdown .countdown-unit span,
+  body.registration-page .registration-event-strip p strong,
+  body.registration-page .registration-event-strip p span { color: CanvasText; }
+}
