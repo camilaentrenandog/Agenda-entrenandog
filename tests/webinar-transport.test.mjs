@@ -7,13 +7,15 @@ const endpoint = 'https://script.google.com/macros/s/test-script-id/exec';
 const payload = { submission_id: 'submission-123', email: 'person@example.com' };
 const ok = result => ({ ok: true, json: async () => result });
 
-test('registration has no video requirement and draft lists only the missing confirmation video', () => {
+test('publication requires the confirmation video and a group invitation distinct from the contact chat', () => {
   assert.equal(WEBINAR.mode, 'preview');
   assert.equal(WEBINAR.trackingEnabled, false);
   assert.equal(Object.hasOwn(WEBINAR, 'registrationVideo'), false);
-  assert.deepEqual(publicationIssues(WEBINAR), ['video de confirmación']);
+  assert.deepEqual(publicationIssues(WEBINAR), ['video de confirmación', 'grupo de WhatsApp']);
   assert.deepEqual(publicationIssues({ ...WEBINAR, confirmationVideo: 'aB1_cD2-eF3',
-    whatsappUrl: 'https://wa.me/56982091817' }), []);
+    whatsappGroupUrl: 'https://chat.whatsapp.com/abcdefghijklmnopqrstuv' }), []);
+  assert.deepEqual(publicationIssues({ ...WEBINAR, confirmationVideo: 'aB1_cD2-eF3',
+    whatsappGroupUrl: WEBINAR.whatsappUrl }), ['grupo de WhatsApp']);
 });
 
 test('WhatsApp group addresses accept only a real HTTPS group link shape', () => {
@@ -28,7 +30,7 @@ test('WhatsApp group addresses accept only a real HTTPS group link shape', () =>
   }
 });
 
-test('the configured WhatsApp button targets the business number with a neutral draft', () => {
+test('the business contact remains separate from the group invitation with a neutral draft', () => {
   const parsed = new URL(whatsappChatUrl(WEBINAR.whatsappUrl));
   assert.equal(parsed.hostname, 'wa.me');
   assert.equal(parsed.pathname, '/56982091817');

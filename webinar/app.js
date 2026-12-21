@@ -1,8 +1,8 @@
-import { WEBINAR } from './content.mjs';
+import { WEBINAR } from './content.mjs?v=ca93e0251f62';
 import { REGISTRATION_OPTIONS, validateRegistration, createSubmissionSession,
-  getCountdown, calendarIcs, googleCalendarUrl, googleCalendarTemplateUrl, googleMeetUrl, youtubeEmbedUrl } from './core.mjs';
-import { publicationIssues, saveRegistration, whatsappChatUrl } from './transport.mjs';
-import { createWebinarTracker } from './tracking.mjs';
+  getCountdown, calendarIcs, googleCalendarUrl, googleCalendarTemplateUrl, googleMeetUrl, youtubeEmbedUrl } from './core.mjs?v=70317629b987';
+import { publicationIssues, saveRegistration, whatsappGroupUrl } from './transport.mjs?v=4c4161e5d61b';
+import { createWebinarTracker } from './tracking.mjs?v=1234d38a7b97';
 
 const $ = selector => document.querySelector(selector);
 const preview = WEBINAR.mode === 'preview';
@@ -290,8 +290,8 @@ function setupConfirmation() {
   if (!title) return;
   const confirmation = readConfirmation();
   if (confirmation?.mode === 'live' && ready) {
-    title.textContent = '¡Listo, tu inscripción quedó guardada!';
-    $('#registration-status').textContent = '✓ Tu inscripción quedó guardada. Nos vemos en la clase.';
+    title.textContent = '¡Listo! Prepara tu entrenamiento.';
+    $('#registration-status').textContent = '✓ Tu lugar está reservado. Sigue los pasos de abajo.';
     $('.registration-fallback').hidden = true;
     document.title = 'Inscripción confirmada · Entrenandog';
     tracker.confirmation(confirmation);
@@ -302,7 +302,7 @@ function setupConfirmation() {
         ? 'Te enviamos la confirmación por correo con los detalles de la clase.'
         : ['queued', 'pending', 'processing'].includes(confirmation.email_status)
           ? 'Tu inscripción quedó guardada. Recibirás un correo con los detalles de la clase.'
-          : 'Tu inscripción quedó guardada. Guarda la fecha y escríbenos por WhatsApp si necesitas los detalles.';
+          : 'Tu inscripción quedó guardada. Guarda la fecha y revisa los pasos de abajo.';
     }
   } else if (preview) {
     title.textContent = 'Así se verá tu confirmación';
@@ -310,22 +310,31 @@ function setupConfirmation() {
   }
   const actionOptions = { pageType: 'confirmation',
     registro: confirmation?.mode === 'live' && ready ? confirmation.registro : null };
-  const whatsapp = whatsappChatUrl(WEBINAR.whatsappUrl);
+  const whatsapp = whatsappGroupUrl(WEBINAR.whatsappGroupUrl);
   const link = $('#whatsapp-link');
-  if (whatsapp) {
+  if (link && whatsapp) {
     link.href = whatsapp; link.target = '_blank'; link.rel = 'noopener noreferrer';
     link.removeAttribute('aria-disabled');
-    $('#whatsapp-status').textContent = 'Se abrirá el chat con +56 9 8209 1817. Revisa el mensaje y pulsa Enviar.';
-    const description = link.closest('article').querySelector('h3 + p');
-    if (description) description.textContent = 'Escríbenos por WhatsApp para recibir la información del encuentro.';
+    $('#whatsapp-status').textContent = 'Se abrirá la invitación del grupo. Pulsa «Unirme al grupo» en WhatsApp para entrar.';
     link.addEventListener('click', () => tracker.action('whatsapp', actionOptions));
+  } else if (link) {
+    link.removeAttribute('href');
+    link.setAttribute('aria-disabled', 'true');
+    $('#whatsapp-status').textContent = 'El enlace del grupo estará disponible aquí.';
   }
   const keyword = WEBINAR.instagramKeyword;
+  const instagramStatus = $('#instagram-status');
   const copyKeyword = async () => {
     try {
       await navigator.clipboard.writeText(keyword);
-      feedback(`${keyword} copiado. Abre el chat de Instagram, pega la palabra y envíala.`);
-    } catch { feedback(`Escribe ${keyword} en el chat de Instagram y pulsa enviar.`); }
+      const message = `Mensaje copiado: ${keyword} Abre el chat de Instagram, pégalo y pulsa Enviar.`;
+      if (instagramStatus) instagramStatus.textContent = message;
+      feedback(message);
+    } catch {
+      const message = `En el chat de @entre.nandog, escribe ${keyword} y pulsa Enviar.`;
+      if (instagramStatus) instagramStatus.textContent = message;
+      feedback(message);
+    }
   };
   $('#instagram-link')?.addEventListener('click', () => {
     tracker.action('instagram', actionOptions);
@@ -333,7 +342,7 @@ function setupConfirmation() {
   });
   $('#copy-instagram-keyword')?.addEventListener('click', copyKeyword);
   const meetingUrl = confirmation?.mode === 'live' && ready ? googleMeetUrl(confirmation.meeting_url) : null;
-  const calendarDescription = 'Clase gratis en vivo por Google Meet con Camila y Kala. 12:00 Chile continental / 16:00 España peninsular / 09:00 CDMX.';
+  const calendarDescription = 'Entrenamiento gratuito en vivo por Google Meet con Camila y Kala. 12:00 Chile continental y Argentina / 09:00 CDMX / 10:00 Colombia / 16:00 España peninsular.';
   const calendarLink = $('#google-calendar-link');
   if (calendarLink) {
     calendarLink.href = googleCalendarTemplateUrl(confirmation?.mode === 'live' && ready ? confirmation.google_calendar_url : '')

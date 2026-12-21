@@ -124,7 +124,7 @@ test('button events use fixed action properties; arbitrary input and personal da
     keyword: 'SECRET', utm_campaign: 'untrusted' };
   for (const kind of ['whatsapp', 'instagram', 'calendar']) instance.action(kind, options);
   assert.deepEqual(calls.map(call => call[1]), ['WebinarWhatsAppClick', 'WebinarInstagramClick', 'WebinarCalendarDownload']);
-  assert.deepEqual(calls.map(call => call[2].destination), ['whatsapp_chat', 'instagram_dm', 'calendar']);
+  assert.deepEqual(calls.map(call => call[2].destination), ['whatsapp_group', 'instagram_dm', 'calendar']);
   assert.deepEqual(calls.map(call => call[2].keyword), [undefined, 'Listo!', undefined]);
   assert.deepEqual(calls.map(call => call[2].step), ['whatsapp_click', 'instagram_click', 'calendar_download']);
   assert.equal(calls.every(call => call[0] === 'trackCustom'), true);

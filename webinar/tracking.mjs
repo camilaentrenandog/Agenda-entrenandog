@@ -3,7 +3,7 @@ const REGISTRATION_ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{7,199}$/;
 const ACTIVITY_ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$/;
 const PAGE_TYPES = new Set(['registration', 'confirmation']);
 const ACTIONS = Object.freeze({
-  whatsapp: { event: 'WebinarWhatsAppClick', step: 'whatsapp_click', destination: 'whatsapp_chat' },
+  whatsapp: { event: 'WebinarWhatsAppClick', step: 'whatsapp_click', destination: 'whatsapp_group' },
   instagram: { event: 'WebinarInstagramClick', step: 'instagram_click', destination: 'instagram_dm' },
   calendar: { event: 'WebinarCalendarDownload', step: 'calendar_download', destination: 'calendar' },
   google_calendar: { event: 'WebinarGoogleCalendarClick', step: 'google_calendar_click', destination: 'google_calendar' },

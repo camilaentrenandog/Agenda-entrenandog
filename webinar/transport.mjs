@@ -25,7 +25,7 @@ export function whatsappGroupUrl(value) {
 export function publicationIssues(config) {
   const issues = [];
   if (!youtubeEmbedUrl(config.confirmationVideo)) issues.push('video de confirmación');
-  if (!whatsappChatUrl(config.whatsappUrl)) issues.push('chat de WhatsApp');
+  if (!whatsappGroupUrl(config.whatsappGroupUrl)) issues.push('grupo de WhatsApp');
   if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(config.crmUrl || '')) issues.push('formulario');
   return issues;
 }

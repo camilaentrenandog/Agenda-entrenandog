@@ -3,59 +3,67 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#173A2A">
+    <meta name="theme-color" content="#632260">
     <meta name="robots" content="noindex, follow">
-    <meta name="description" content="Prepara tu clase en vivo con Camila y Kala, de Entrenandog. Sábado 9 de enero de 2027, por Google Meet.">
-    <title>Prepara tu clase con Camila y Kala · Entrenandog</title>
-    <link rel="preload" href="../assets/fonts/LoraVariable.ttf" as="font" type="font/ttf" crossorigin>
+    <meta name="description" content="Prepara tu entrenamiento en vivo con Camila y Kala para conocer y comprender mejor a los perros. Sábado 9 de enero de 2027, por Google Meet.">
+    <title>Prepara tu entrenamiento con Camila y Kala · Entrenandog</title>
     <link rel="preload" href="../assets/fonts/ManropeVariable.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="stylesheet" href="./styles.css">
-    <script type="module" src="./app.js"></script>
+    <link rel="stylesheet" href="./styles.css?v=9b8181b5357d">
+    <link rel="stylesheet" href="./confirmation.css?v=1fe5d36df225">
+    <script type="module" src="./app.js?v=bf55d1568f22"></script>
   </head>
   <body class="confirmation-page">
     <a class="skip-link" href="#contenido">Ir al contenido</a>
-    <div class="preview-banner" id="preview-banner" hidden>Vista previa · Los accesos de la clase se mostrarán cuando estén disponibles.</div>
-    <div class="event-strip"><p><strong>Clase gratis en vivo por Google Meet</strong><span aria-hidden="true"> · </span><span>Sábado 9 enero 2027</span><span aria-hidden="true"> · </span><span>12:00 Chile continental / 16:00 España peninsular / 09:00 CDMX</span><span aria-hidden="true"> · </span><span>≈90 min</span></p></div>
-    <header class="site-header shell"><a class="brand" href="../" aria-label="Entrenandog, inicio">Entrenandog<span>Camila + Kala</span></a><span class="header-note">Camila + Kala + tú</span></header>
-
+    <div class="preview-banner" id="preview-banner" hidden>Vista previa · Los accesos del entrenamiento se mostrarán cuando estén disponibles.</div>
     <main id="contenido">
       <section class="confirmation-hero shell" aria-labelledby="confirmation-title">
-        <p class="confirmation-status" id="registration-status">Tu encuentro con Camila y Kala</p>
+        <p class="confirmation-status" id="registration-status" role="status">Tu encuentro con Camila y Kala</p>
         <p class="email-status" id="email-status" role="status" hidden></p>
         <p class="eyebrow">Lo que hay detrás de la reacción de tu perro</p>
-        <h1 id="confirmation-title">Prepara tu clase con Camila y Kala</h1>
-        <p class="confirmation-intro">Mira el video de Camila, guarda la fecha y escríbenos si necesitas la información de la clase.</p>
-        <p class="confirmation-date">Sábado 9 de enero · 12:00 Chile · 16:00 España · 09:00 CDMX</p>
-        <p class="scroll-cue" aria-hidden="true">Sigue los pasos de aquí abajo ↓</p>
+        <h1 id="confirmation-title">Prepara tu entrenamiento con Camila y Kala</h1>
+        <p class="confirmation-intro">Una clase para conocer y comprender mejor a los perros. Mira el mensaje de Camila y sigue los pasos de abajo para preparar nuestro encuentro.</p>
+        <div class="confirmation-event" aria-label="Fecha, horarios y modalidad del entrenamiento">
+          <p class="confirmation-date">Sábado 9 de enero de 2027</p>
+          <ul class="confirmation-times" aria-label="Horarios por país">
+            <li><span aria-hidden="true">🇨🇱</span> 12:00 Chile continental</li>
+            <li><span aria-hidden="true">🇦🇷</span> 12:00 Argentina</li>
+            <li><span aria-hidden="true">🇲🇽</span> 09:00 México (CDMX)</li>
+            <li><span aria-hidden="true">🇨🇴</span> 10:00 Colombia</li>
+            <li><span aria-hidden="true">🇪🇸</span> 16:00 España peninsular</li>
+          </ul>
+          <p class="confirmation-format">Google Meet · Online y en vivo · Aproximadamente 90 minutos</p>
+        </div>
       </section>
 
       <section class="confirmation-video shell" aria-labelledby="welcome-video-title">
-        <div class="step-heading"><div><p class="eyebrow">Mira este video primero</p><h2 id="welcome-video-title">Un mensaje de Camila y Kala para ti.</h2><p>Son unos 4 minutos: te cuenta de qué se trata la clase, por qué conviene estar en vivo y qué traer.</p></div></div>
-        <figure class="video-figure">
-          <div class="video-frame" data-video="confirmation" aria-label="Video de preparación para la clase">
-            <img class="video-poster" src="../assets/camila-kala/portada-video-agenda.jpg" width="1280" height="720" alt="Camila y Kala en un parque" fetchpriority="high">
-            <div class="video-placeholder"><p>Camila y Kala</p><span>El video de preparación estará disponible aquí.</span></div>
-          </div>
-          <figcaption>Un momento para preparar lo que viene.</figcaption>
-        </figure>
+        <div class="step-heading"><div><p class="eyebrow">Mira este mensaje primero</p><h2 id="welcome-video-title">Camila y Kala te dan la bienvenida.</h2><p>Un mensaje para preparar el encuentro y llegar con tus preguntas.</p></div></div>
+        <div class="video-frame" data-video="confirmation" aria-label="Video de preparación para el entrenamiento">
+          <img class="video-poster" src="../assets/camila-kala/portada-video-agenda.jpg" width="1280" height="720" alt="Camila y Kala en un parque" fetchpriority="high">
+          <div class="video-placeholder"><p>Camila y Kala</p><span>El video de preparación estará disponible aquí.</span></div>
+        </div>
       </section>
 
       <section class="class-preparation section-space shell" aria-labelledby="preparation-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Después del video</p>
-            <h2 id="preparation-title">Ten a mano nuestros canales.</h2>
-            <p class="steps-intro">Guarda la fecha y ten a mano nuestros canales de contacto para preparar la clase.</p>
-          </div>
-          <p class="handwritten">Que no se te pase.</p>
-        </div>
+        <div class="section-heading"><p class="eyebrow">Prepara tu encuentro</p><h2 id="preparation-title">Completa estos dos pasos.</h2><p class="steps-intro">Únete al grupo del entrenamiento y escríbeme por Instagram para contarme que vienes.</p></div>
         <div class="preparation-list">
-          <article class="preparation-item next-step-primary"><span class="step-number" aria-hidden="true">01</span><div><h3>Escríbenos por WhatsApp.</h3><p>Escríbenos por WhatsApp para recibir la información del encuentro.</p><p class="step-why">El botón abre un chat con Camila y un mensaje listo para revisar y enviar.</p><a class="button button-primary" id="whatsapp-link" href="https://wa.me/56982091817?text=Hola%2C%20quiero%20recibir%20la%20informaci%C3%B3n%20de%20la%20clase%20de%20Entrenandog%20del%209%20de%20enero." target="_blank" rel="noopener noreferrer" aria-describedby="whatsapp-status">Enviar mensaje por WhatsApp <span aria-hidden="true">↗</span></a><p class="field-help" id="whatsapp-status">Se abrirá el chat con +56 9 8209 1817. Revisa el mensaje y pulsa Enviar.</p></div></article>
-          <article class="preparation-item"><span class="step-number" aria-hidden="true">02</span><div><h3>Escríbeme Listo! por Instagram.</h3><p>Abre nuestro chat en <strong>@entre.nandog</strong>, escribe la palabra <strong>Listo!</strong> y envíala.</p><p class="step-why">Así puedes contarme que vienes y qué te gustaría comprender mejor de tu perro.</p><div class="instagram-actions"><a class="button button-outline" id="instagram-link" href="https://ig.me/m/entre.nandog" target="_blank" rel="noopener noreferrer">Enviar «Listo!» por Instagram <span aria-hidden="true">↗</span></a><button class="copy-keyword" id="copy-instagram-keyword" type="button">Copiar Listo!</button></div><p class="field-help">Cuando se abra el chat, pega o escribe Listo! y pulsa enviar.</p></div></article>
+          <article class="preparation-item next-step-primary">
+            <span class="step-number" aria-hidden="true">Paso 01</span>
+            <div class="preparation-copy"><h3>Únete al grupo de WhatsApp.</h3><p>Ten a mano el grupo del entrenamiento para recibir la información del encuentro.</p><p class="step-why">El botón te llevará al grupo de WhatsApp del webinar.</p></div>
+            <div class="preparation-actions"><a class="button button-primary" id="whatsapp-link" aria-disabled="true" aria-describedby="whatsapp-status">Unirme al grupo de WhatsApp</a><p class="field-help" id="whatsapp-status">El enlace del grupo estará disponible aquí.</p></div>
+          </article>
+          <article class="preparation-item">
+            <span class="step-number" aria-hidden="true">Paso 02</span>
+            <div class="preparation-copy"><h3>Escríbeme por Instagram.</h3><p>Abre mi chat en <strong>@entre.nandog</strong> y envíame este mensaje:</p><p class="instagram-message" aria-label="Mensaje para Instagram">Listo!</p><p class="step-why">Así puedes contarme que vienes y qué te gustaría comprender mejor de tu perro.</p></div>
+            <div class="preparation-actions"><div class="instagram-actions"><a class="button button-primary" id="instagram-link" href="https://ig.me/m/entre.nandog" target="_blank" rel="noopener noreferrer" aria-describedby="instagram-status">Copiar mensaje y abrir Instagram</a><button class="copy-keyword" id="copy-instagram-keyword" type="button">Copiar Listo!</button></div><p class="field-help" id="instagram-status">Cuando se abra el chat, pega o escribe Listo! y pulsa Enviar.</p></div>
+          </article>
         </div>
       </section>
 
-      <section class="calendar-section shell" aria-labelledby="calendar-title"><p class="eyebrow">Y guarda la fecha</p><h2 id="calendar-title">Hazle un espacio en tu calendario.</h2><p>Sábado 9 de enero de 2027. Nos encontramos por Google Meet durante aproximadamente 90 minutos.</p><p class="time-line">12:00 Chile continental · 16:00 España peninsular · 09:00 CDMX</p><div class="calendar-actions"><a class="button button-primary" id="google-calendar-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Entrenandog%20%C2%B7%20Lo%20que%20hay%20detr%C3%A1s%20de%20la%20reacci%C3%B3n%20de%20tu%20perro&amp;dates=20270109T150000Z%2F20270109T163000Z&amp;location=Google%20Meet&amp;details=https%3A%2F%2Fentrenandog.cl%2Fwebinar%2Fconfirmacion.html" target="_blank" rel="noopener noreferrer">Guardar en Google Calendar <span aria-hidden="true">↗</span></a><button class="button button-outline" id="calendar-download" type="button">Descargar archivo de calendario <span aria-hidden="true">↗</span></button><a class="button button-outline" id="meet-link" target="_blank" rel="noopener noreferrer" hidden>Abrir Google Meet <span aria-hidden="true">↗</span></a></div><p class="field-help">Google Calendar abrirá un evento para que lo revises y pulses Guardar. También puedes descargar la fecha para otro calendario.</p></section>
+      <section class="calendar-section shell" aria-labelledby="calendar-title">
+        <p class="eyebrow">Guarda la fecha</p><h2 id="calendar-title">Hazle un espacio en tu calendario.</h2><p>Nos vemos el sábado 9 de enero de 2027, por Google Meet.</p><p class="time-line">12:00 Chile y Argentina · 09:00 CDMX · 10:00 Colombia · 16:00 España peninsular</p>
+        <div class="calendar-actions"><a class="button button-primary" id="google-calendar-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Entrenandog%20%C2%B7%20Lo%20que%20hay%20detr%C3%A1s%20de%20la%20reacci%C3%B3n%20de%20tu%20perro&amp;dates=20270109T150000Z%2F20270109T163000Z&amp;location=Google%20Meet&amp;details=https%3A%2F%2Fentrenandog.cl%2Fwebinar%2Fconfirmacion.html" target="_blank" rel="noopener noreferrer">Guardar en Google Calendar</a><button class="button button-outline" id="calendar-download" type="button">Descargar para otro calendario</button><a class="button button-outline" id="meet-link" target="_blank" rel="noopener noreferrer" hidden>Abrir Google Meet</a></div>
+        <p class="field-help">Revisa el evento y pulsa Guardar. También puedes descargar el archivo para añadirlo a otro calendario.</p>
+      </section>
 
       <section class="reviews section-space shell" aria-labelledby="reviews-confirm-title">
         <div class="section-heading">
@@ -66,26 +74,24 @@
           <p class="handwritten">Tal como llegaron.</p>
         </div>
         <div class="reviews-carousel">
-          <button class="carousel-arrow carousel-prev" type="button" aria-controls="reviews-track-confirmacion" aria-label="Ver el mensaje anterior" hidden><span aria-hidden="true">←</span></button>
           <div class="reviews-track" id="reviews-track-confirmacion" tabindex="0" role="group" aria-label="Mensajes de tutores: desliza para verlos todos">
             <figure><img src="../assets/webinar/resenas/tutor-comprension-y-cafeteria.png" width="998" height="1258" loading="lazy" decoding="async" alt="Mensaje de un tutor: agradece que Camila lo guiara a entender mejor a su perro y cuenta que ahora pueden ir a una cafetería, incluso cuando pasa otro perro."></figure>
             <figure><img src="../assets/webinar/resenas/tutores-rex.png" width="1204" height="1370" loading="lazy" decoding="async" alt="Los tutores de Rex agradecen la clase, el cariño de Camila hacia los animales y expresan su intención de practicar lo trabajado y volver a agendar."></figure>
             <figure><img src="../assets/webinar/resenas/cambios-aplicados.png" width="1114" height="1382" loading="lazy" decoding="async" alt="Una tutora envía videos y cuenta que han notado muchísimas diferencias después de aplicar cambios."></figure>
             <figure><img src="../assets/webinar/resenas/nezuko-acompanamiento.png" width="834" height="1352" loading="lazy" decoding="async" alt="Historia de la tutora de Nezuko: agradece el apoyo de Camila y relata que una recomendación para ayudarla a relajarse le sirvió en casa."></figure>
           </div>
-          <button class="carousel-arrow carousel-next" type="button" aria-controls="reviews-track-confirmacion" aria-label="Ver el mensaje siguiente" hidden><span aria-hidden="true">→</span></button>
         </div>
-        <p class="carousel-hint">Desliza para ver los cuatro mensajes <span aria-hidden="true">→</span></p>
+        <p class="carousel-hint">Desliza para ver los cuatro mensajes.</p>
         <p class="proof-note">Son mensajes reales de familias acompañadas por Camila. Cada perro responde distinto y ninguno de estos mensajes es una garantía de resultado.</p>
       </section>
 
       <section class="faq-section section-space" aria-labelledby="faq-confirm-title">
         <div class="shell faq-layout">
-          <div><p class="eyebrow">Mientras llega el sábado</p><h2 id="faq-confirm-title">Lo que suelen preguntarme.</h2></div>
+          <div><p class="eyebrow">Mientras llega el sábado</p><h2 id="faq-confirm-title">Tus preguntas, por aquí.</h2></div>
           <div class="faq-list">
-            <details><summary>¿De qué se trata la clase?</summary><p>De cómo relacionar sus señales, sus necesidades y su vida cotidiana para comprender mejor lo que hace. Veremos ejemplos de mi enfoque y tendremos un espacio de preguntas.</p></details>
-            <details><summary>¿Cuánto dura y dónde es?</summary><p>En vivo por Google Meet, unos 90 minutos incluido el espacio de preguntas. Cuando completes el registro recibirás la confirmación por correo.</p></details>
-            <details><summary>¿Por qué conviene estar en vivo?</summary><p>Para seguir los ejemplos conmigo, tomar notas y participar en el espacio de preguntas de la clase.</p></details>
+            <details><summary>¿De qué se trata el entrenamiento?</summary><p>De conocer y comprender mejor a los perros: interpretar lo que comunican con su cuerpo, identificar sus necesidades y entender qué influye en sus reacciones. Veremos casos reales y tendremos un espacio de preguntas.</p></details>
+            <details><summary>¿Cuánto dura y dónde es?</summary><p>Es online y en vivo por Google Meet. Durará aproximadamente 90 minutos, incluido el espacio de preguntas.</p></details>
+            <details><summary>¿Por qué conviene estar en vivo?</summary><p>Para seguir los ejemplos conmigo, tomar notas y participar en el espacio de preguntas sobre las situaciones que vives con tu perro.</p></details>
             <details><summary>¿Qué llevo?</summary><p>Algo donde tomar notas y una situación cotidiana que te gustaría comprender mejor de tu perro.</p></details>
             <details><summary>¿Necesito llegar con un problema?</summary><p>No. Puedes venir para conocer mejor a tu perro, aclarar una duda o prepararte para recibir uno.</p></details>
           </div>
@@ -93,13 +99,11 @@
       </section>
 
       <section class="closing-note">
-        <div class="shell closing-layout"><div><p class="eyebrow">Nos vemos pronto</p><h2>Trae tus preguntas.<br>Y un poquito de curiosidad.</h2><p>No necesitas llegar con todas las respuestas. Este será un espacio para empezar a mirar qué puede estar pasando debajo de la reacción de tu perro.</p><p class="handwritten">Un abrazo, Camila y Kala.</p></div><figure class="closing-photo photo-paper"><img src="../assets/webinar/kala-bosque.jpeg" width="1200" height="1600" alt="Kala sentada en el bosque" loading="lazy"></figure></div>
+        <div class="shell closing-layout"><div><p class="eyebrow">Nos vemos pronto</p><h2>Trae tus preguntas.<br>Y un poquito de curiosidad.</h2><p>No necesitas llegar con todas las respuestas. Este será un espacio para conocer y comprender mejor a los perros: sus señales, sus necesidades y lo que influye en sus reacciones.</p><p class="handwritten">Un abrazo, Camila y Kala.</p></div><figure class="closing-photo photo-paper"><img src="../assets/webinar/kala-bosque.jpeg" width="1200" height="1600" alt="Kala sentada en el bosque" loading="lazy"></figure></div>
       </section>
 
-      <aside class="registration-fallback shell"><p>¿Llegaste a esta página sin completar tu inscripción?</p><a class="text-link" id="registration-link" href="./index.html#inscripcion">Inscríbete a la clase aquí <span aria-hidden="true">↗</span></a></aside>
+      <aside class="registration-fallback shell"><p>¿Llegaste a esta página sin completar tu inscripción?</p><a class="text-link" id="registration-link" href="./index.html#inscripcion">Inscríbete al entrenamiento aquí</a></aside>
     </main>
-
-    <footer class="site-footer shell"><a class="footer-brand" href="../">Entrenandog</a><p>Comprender a tu perro empieza por mirar un poco más allá.</p><a href="https://www.instagram.com/entre.nandog/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a></footer>
     <div class="page-feedback" id="page-feedback" role="status" hidden></div>
   </body>
 </html>

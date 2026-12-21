@@ -9,6 +9,8 @@ export const WEBINAR = Object.freeze({
   confirmationVideo: '',
   platform: 'Google Meet',
   whatsappUrl: 'https://wa.me/56982091817?text=Hola%2C%20quiero%20recibir%20la%20informaci%C3%B3n%20de%20la%20clase%20de%20Entrenandog%20del%209%20de%20enero.',
+  // Group invitation is distinct from the business contact above.
+  whatsappGroupUrl: '',
   instagramUrl: 'https://ig.me/m/entre.nandog',
   instagramKeyword: 'Listo!',
   registrationUrl: 'https://entrenandog.cl/webinar/',

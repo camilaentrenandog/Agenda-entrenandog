@@ -1,0 +1,167 @@
+/* Confirmation-only branding. Registration keeps its own art direction. */
+body.confirmation-page {
+  --confirm-plum: #632260;
+  --confirm-plum-dark: #42183f;
+  --confirm-ink: #302436;
+  --confirm-muted: #67556c;
+  --confirm-cream: #fff7e6;
+  --confirm-paper: #fffdf7;
+  --confirm-lavender: #eee4f3;
+  --confirm-line: #dacbdc;
+  --forest: var(--confirm-plum);
+  --cream: var(--confirm-cream);
+  --paper: var(--confirm-paper);
+  --mint: var(--confirm-lavender);
+  --sage: var(--confirm-muted);
+  --line: var(--confirm-line);
+  background: var(--confirm-cream);
+  color: var(--confirm-ink);
+  font-family: var(--sans);
+  line-height: 1.65;
+}
+body.confirmation-page ::selection { background: #d7c5e1; color: var(--confirm-plum-dark); }
+body.confirmation-page :focus-visible { outline: 3px solid var(--confirm-plum); outline-offset: 5px; }
+body.confirmation-page .shell { width: min(1380px, calc(100% - 80px)); }
+body.confirmation-page h1,
+body.confirmation-page h2,
+body.confirmation-page h3 { color: var(--confirm-ink); font-family: var(--sans); font-weight: 800; letter-spacing: -.045em; text-align: center; text-wrap: balance; }
+body.confirmation-page h2 { font-size: clamp(30px, 3.3vw, 44px); line-height: 1.2; }
+body.confirmation-page .eyebrow { color: var(--confirm-plum); font-size: 12px; letter-spacing: .1em; }
+body.confirmation-page .section-space { padding-block: clamp(64px, 7vw, 100px); }
+body.confirmation-page .section-heading { display: block; max-width: 1160px; margin: 0 auto 38px; text-align: center; }
+body.confirmation-page .section-heading h2 { margin: 14px auto 0; }
+body.confirmation-page .section-heading .handwritten { margin: 20px 0 0; color: var(--confirm-plum); }
+body.confirmation-page .confirmation-hero { max-width: 1380px; padding-top: 24px; padding-bottom: 42px; }
+body.confirmation-page .confirmation-status { max-width: 1120px; margin: 0 auto 42px; padding: 20px 28px; border: 1px solid #ffffff40; border-radius: 22px; background: linear-gradient(115deg, #632260, #42183f); color: var(--confirm-paper); font-size: clamp(16px, 1.8vw, 22px); font-weight: 800; line-height: 1.5; box-shadow: 0 9px 26px #63226012; }
+body.confirmation-page .email-status { max-width: 900px; font-size: 15px; color: var(--confirm-muted); }
+body.confirmation-page .confirmation-hero h1 { max-width: 1260px; margin: 16px auto 0; font-size: clamp(36px, 4.6vw, 62px); line-height: 1.14; }
+body.confirmation-page .confirmation-intro { max-width: 1090px; margin: 26px auto 0; font-size: clamp(16px, 1.5vw, 19px); color: var(--confirm-muted); text-wrap: pretty; }
+body.confirmation-page .confirmation-event { max-width: 1260px; margin: 30px auto 0; padding: 23px 28px; border: 1px solid var(--confirm-line); border-radius: 20px; background: var(--confirm-paper); }
+body.confirmation-page .confirmation-date { margin: 0; color: var(--confirm-ink); font-size: 21px; font-weight: 800; }
+body.confirmation-page .confirmation-times { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin: 14px 0 0; padding: 0; list-style: none; }
+body.confirmation-page .confirmation-times li { font-size: 14px; color: var(--confirm-muted); white-space: nowrap; }
+body.confirmation-page .confirmation-times span { margin-right: 3px; }
+body.confirmation-page .confirmation-format { margin-top: 13px; color: var(--confirm-muted); font-size: 13px; }
+body.confirmation-page .confirmation-video { max-width: 1120px; }
+body.confirmation-page .step-heading { display: block; margin-bottom: 24px; }
+body.confirmation-page .step-heading h2 { margin: 12px auto 0; font-size: clamp(28px, 3vw, 38px); }
+body.confirmation-page .step-heading p:not(.eyebrow) { margin: 15px auto 0; color: var(--confirm-muted); font-size: 16px; }
+body.confirmation-page .confirmation-video .video-frame { border: 8px solid var(--confirm-paper); border-radius: 24px; background: var(--confirm-plum-dark); box-shadow: 0 15px 40px #63226014; }
+body.confirmation-page .video-frame::after { background: linear-gradient(transparent, #42183fdb); }
+body.confirmation-page .video-frame .video-play { background: #42183f60; color: var(--confirm-paper); text-shadow: 0 1px 6px #42183f; }
+body.confirmation-page .video-frame .video-play:hover { background: #42183f80; }
+body.confirmation-page .class-preparation { max-width: 1380px; }
+body.confirmation-page .class-preparation .section-heading h2 { font-size: clamp(32px, 3.6vw, 46px); }
+body.confirmation-page .steps-intro { max-width: 1060px; margin: 20px auto 0; font-size: 17px; color: var(--confirm-muted); }
+body.confirmation-page .preparation-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; border: 0; }
+body.confirmation-page .preparation-item { display: flex; flex-direction: column; gap: 0; min-width: 0; padding: 35px 32px 30px; border: 1px solid var(--confirm-line); border-radius: 24px; background: #fff; color: var(--confirm-ink); text-align: center; box-shadow: 0 10px 30px #63226008; }
+body.confirmation-page .preparation-item > .step-number { display: block; margin: 0 0 20px; color: var(--confirm-plum); font: 800 clamp(28px, 3.2vw, 40px)/1.15 var(--sans); letter-spacing: -.04em; }
+body.confirmation-page .preparation-item h3 { font-size: clamp(25px, 2.4vw, 31px); line-height: 1.25; }
+body.confirmation-page .preparation-item p { max-width: none; margin-top: 17px; font-size: 16px; color: var(--confirm-muted); text-wrap: pretty; }
+body.confirmation-page .preparation-item .step-why { margin-top: 15px; font-size: 14px; }
+body.confirmation-page .preparation-actions { margin-top: auto; padding-top: 26px; }
+body.confirmation-page .button { justify-content: center; min-height: 64px; padding: 16px 24px; border: 1px solid transparent; border-radius: 16px; box-shadow: 0 8px 20px #63226012; font-size: 17px; font-weight: 800; line-height: 1.4; text-align: center; text-decoration: none; transition: background-color .18s ease, box-shadow .18s ease; }
+body.confirmation-page .button-primary { background: linear-gradient(115deg, #722b6e, #542153); border-color: #ffffff40; color: #fffdf7; box-shadow: inset 0 1px 0 #ffffff35, 0 8px 22px #63226015; }
+body.confirmation-page .button-primary:hover { transform: none; background: var(--confirm-plum-dark); box-shadow: 0 10px 25px #63226022; }
+body.confirmation-page .button-primary:active { transform: none; }
+body.confirmation-page .button[aria-disabled="true"] { cursor: default; background: #eee4f3; color: #67556c; border-color: var(--confirm-line); box-shadow: none; }
+body.confirmation-page .preparation-item .button { width: 100%; max-width: 520px; margin: 0 auto; }
+body.confirmation-page .preparation-item .field-help { max-width: 520px; margin: 14px auto 0; font-size: 13px; line-height: 1.7; }
+body.confirmation-page .instagram-actions { display: flex; flex-direction: column; gap: 14px; }
+body.confirmation-page .instagram-message { display: inline-block; min-width: 150px; margin: 20px auto 0; padding: 12px 30px; border: 1px solid var(--confirm-line); border-radius: 14px; background: var(--confirm-lavender); color: var(--confirm-plum); font-size: 25px; font-weight: 800; }
+body.confirmation-page .copy-keyword { margin: 0; padding: 5px 2px; border-bottom-color: var(--confirm-plum); color: var(--confirm-plum); font-size: 14px; }
+body.confirmation-page .calendar-section { max-width: 1280px; margin-bottom: 70px; padding: 43px 36px 38px; border: 1px solid #ffffff30; border-radius: 26px; background: linear-gradient(115deg, #632260, #42183f); color: var(--confirm-paper); }
+body.confirmation-page .calendar-section .eyebrow,
+body.confirmation-page .calendar-section h2,
+body.confirmation-page .calendar-section > p:not(.eyebrow),
+body.confirmation-page .calendar-section .time-line { color: var(--confirm-paper) !important; }
+body.confirmation-page .calendar-section h2 { margin-top: 15px; font-size: clamp(29px, 3vw, 40px); }
+body.confirmation-page .calendar-section > p:not(.eyebrow) { margin-top: 18px; font-size: 16px; }
+body.confirmation-page .calendar-section .time-line { font-size: 14px !important; font-weight: 600; }
+body.confirmation-page .calendar-actions { gap: 16px; margin-top: 28px; }
+body.confirmation-page .calendar-section .button { margin: 0; }
+body.confirmation-page .calendar-section .button-primary { border-color: var(--confirm-paper); background: var(--confirm-paper); color: var(--confirm-plum-dark); font-size: 17px; }
+body.confirmation-page .calendar-section .button-primary:hover { background: var(--confirm-lavender); }
+body.confirmation-page .calendar-section .button-outline { border-color: #fffdf780; background: transparent; color: var(--confirm-paper); box-shadow: none; }
+body.confirmation-page .calendar-section .button-outline:hover { background: #ffffff12; }
+body.confirmation-page .calendar-section .field-help { max-width: 1060px; margin-inline: auto; font-size: 12px !important; }
+body.confirmation-page .reviews { padding-top: 20px; }
+body.confirmation-page .reviews-track figure { border-color: var(--confirm-line); background: #fff; box-shadow: 0 10px 28px #6322600a; }
+body.confirmation-page .reviews-track::-webkit-scrollbar-track { background: #6322600c; }
+body.confirmation-page .reviews-track::-webkit-scrollbar-thumb { background: #63226040; }
+body.confirmation-page .carousel-hint { color: var(--confirm-muted); }
+body.confirmation-page .proof-note { max-width: 1050px; margin: 25px auto 0; color: var(--confirm-muted); font-size: 13px; text-align: center; }
+body.confirmation-page .faq-section { background: var(--confirm-lavender); }
+body.confirmation-page .faq-layout { display: block; }
+body.confirmation-page .faq-layout > div:first-child { margin-bottom: 34px; text-align: center; }
+body.confirmation-page .faq-layout h2 { margin-top: 14px; }
+body.confirmation-page .faq-list { max-width: 1180px; margin: 0 auto; }
+body.confirmation-page .faq-list details { border-color: var(--confirm-line); background: #fff; padding: 22px 26px; border-radius: 16px; }
+body.confirmation-page .faq-list details:first-child { border-top-color: var(--confirm-line); }
+body.confirmation-page .faq-list details[open] { border-color: #a78aaa; background: var(--confirm-paper); }
+body.confirmation-page .faq-list summary { color: var(--confirm-ink); font-size: 17px; }
+body.confirmation-page .faq-list p { color: var(--confirm-muted); font-size: 15px; }
+body.confirmation-page .closing-note { background: var(--confirm-paper); }
+body.confirmation-page .closing-layout { max-width: 1280px; margin-inline: auto; }
+body.confirmation-page .closing-layout > div > p:not(.eyebrow):not(.handwritten) { color: var(--confirm-muted); }
+body.confirmation-page .closing-layout .handwritten { color: var(--confirm-plum); }
+body.confirmation-page .registration-fallback { max-width: 1180px; padding-block: 32px; text-align: center; }
+body.confirmation-page .registration-fallback .text-link { color: var(--confirm-plum); }
+body.confirmation-page .page-feedback { background: var(--confirm-plum-dark); color: var(--confirm-paper); }
+
+@media (max-width: 760px) {
+  body.confirmation-page .shell { width: calc(100% - 40px); }
+  body.confirmation-page .confirmation-hero { padding-top: 18px; padding-bottom: 32px; }
+  body.confirmation-page .confirmation-status { padding: 18px 20px; margin-bottom: 30px; border-radius: 18px; }
+  body.confirmation-page .confirmation-event { padding: 22px 18px; }
+  body.confirmation-page .confirmation-times { gap: 8px 17px; }
+  body.confirmation-page .confirmation-times li { font-size: 13px; }
+  body.confirmation-page .confirmation-format { font-size: 12px; }
+  body.confirmation-page .step-heading p:not(.eyebrow) { font-size: 15px; }
+  body.confirmation-page .confirmation-video .video-frame { border-width: 6px; border-radius: 20px; }
+  body.confirmation-page .class-preparation { padding-top: 64px; }
+  body.confirmation-page .steps-intro { font-size: 16px; }
+  body.confirmation-page .preparation-list { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  body.confirmation-page .preparation-item { padding: 30px 26px; }
+  body.confirmation-page .preparation-item p { font-size: 16px; }
+  body.confirmation-page .preparation-item .step-why { font-size: 14px; }
+  body.confirmation-page .preparation-item .field-help { font-size: 13px; }
+  body.confirmation-page .preparation-item .instagram-message { font-size: 24px; }
+  body.confirmation-page .calendar-section { padding: 35px 26px 32px; margin-bottom: 62px; }
+  body.confirmation-page .calendar-actions { flex-direction: column; gap: 14px; }
+  body.confirmation-page .calendar-section .button { width: min(100%, 480px); }
+  body.confirmation-page .faq-list details { padding: 20px; }
+  body.confirmation-page .faq-list summary { font-size: 16px; }
+  body.confirmation-page .closing-photo { max-width: 220px; }
+}
+@media (max-width: 520px) {
+  body.confirmation-page .shell { width: calc(100% - 32px); }
+  body.confirmation-page .confirmation-status { font-size: 15px; padding: 17px 16px; }
+  body.confirmation-page .confirmation-hero .eyebrow { font-size: 10px; }
+  body.confirmation-page .confirmation-hero h1 { font-size: clamp(32px, 8.5vw, 42px); }
+  body.confirmation-page .confirmation-intro { margin-top: 22px; font-size: 16px; }
+  body.confirmation-page .confirmation-date { font-size: 18px; }
+  body.confirmation-page .confirmation-times { display: grid; justify-content: center; gap: 7px; text-align: left; }
+  body.confirmation-page .confirmation-times li { font-size: 13px; white-space: normal; }
+  body.confirmation-page .confirmation-video .video-frame { border-width: 5px; border-radius: 17px; }
+  body.confirmation-page .preparation-item { padding: 28px 22px; border-radius: 20px; }
+  body.confirmation-page .preparation-item h3 { font-size: 26px; }
+  body.confirmation-page .preparation-item .button { font-size: 16px; padding: 16px 18px; }
+  body.confirmation-page .preparation-item .field-help { font-size: 12px; }
+  body.confirmation-page .calendar-section { padding: 32px 22px; border-radius: 22px; }
+  body.confirmation-page .calendar-section > p:not(.eyebrow) { font-size: 15px; }
+  body.confirmation-page .calendar-section .time-line { font-size: 13px !important; }
+  body.confirmation-page .calendar-section .button { font-size: 15px; }
+  body.confirmation-page .faq-list details { padding: 18px; }
+  body.confirmation-page .faq-list summary { font-size: 15px; }
+  body.confirmation-page .faq-list p { font-size: 14px; }
+}
+@media (forced-colors: active) {
+  body.confirmation-page .confirmation-status,
+  body.confirmation-page .calendar-section { background: Canvas; color: CanvasText; border: 2px solid CanvasText; box-shadow: none; }
+  body.confirmation-page .calendar-section h2,
+  body.confirmation-page .calendar-section .eyebrow,
+  body.confirmation-page .calendar-section > p:not(.eyebrow),
+  body.confirmation-page .calendar-section .time-line { color: CanvasText !important; }
+  body.confirmation-page .button { background: ButtonFace; color: ButtonText; border: 2px solid ButtonText; box-shadow: none; }
+}
