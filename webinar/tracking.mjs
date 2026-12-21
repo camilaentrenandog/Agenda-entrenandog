@@ -2,6 +2,8 @@
 const REGISTRATION_ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{7,199}$/;
 const ACTIVITY_ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$/;
 const PAGE_TYPES = new Set(['registration', 'confirmation']);
+// Keep answer codes fixed: labels, arbitrary form values and personal data are never analytics properties.
+const DOG_CONTEXTS = new Set(['concern_with_help', 'concern_no_help', 'learning', 'no_dog']);
 const ACTIONS = Object.freeze({
   whatsapp: { event: 'WebinarWhatsAppClick', step: 'whatsapp_click', destination: 'whatsapp_group' },
   instagram: { event: 'WebinarInstagramClick', step: 'instagram_click', destination: 'instagram_dm' },
@@ -56,15 +58,12 @@ export function createWebinarTracker({
 
   function registration(input = {}, pageType = 'confirmation') {
     const registro = input?.registro;
-    const qualified = input?.qualified;
     if (!active || typeof registro !== 'string' || !REGISTRATION_ID.test(registro) || !PAGE_TYPES.has(pageType)) return false;
     const scope = `registration:${registro}`;
-    const completed = emit({ method: 'track', event: 'CompleteRegistration',
-      params: { ...base(pageType, 'registration_completed'), status: true },
+    const params = { ...base(pageType, 'registration_completed'), status: true };
+    if (DOG_CONTEXTS.has(input?.etapa_perro)) params.etapa_perro = input.etapa_perro;
+    return emit({ method: 'track', event: 'CompleteRegistration', params,
       scope, kind: 'registration' });
-    const lead = qualified === true && emit({ method: 'track', event: 'Lead',
-      params: base(pageType, 'registration_completed'), scope, kind: 'lead' });
-    return completed || lead;
   }
 
   return {
@@ -79,9 +78,8 @@ export function createWebinarTracker({
     registration,
     confirmation(input = {}) {
       const registro = input?.registro;
-      const qualified = input?.qualified;
       if (!active || typeof registro !== 'string' || !REGISTRATION_ID.test(registro)) return false;
-      const registered = registration({ registro, qualified }, 'confirmation');
+      const registered = registration(input, 'confirmation');
       const viewed = emit({ method: 'trackCustom', event: 'WebinarConfirmationViewed',
         params: base('confirmation', 'confirmation_viewed'),
         scope: `registration:${registro}`, kind: 'confirmation' });

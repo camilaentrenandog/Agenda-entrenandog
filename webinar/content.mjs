@@ -1,7 +1,7 @@
 /** Public webinar settings. Never put API keys or CRM credentials in this file. */
 export const WEBINAR = Object.freeze({
-  // Registration has no video. Keep preview until confirmation and automation are ready.
-  mode: 'preview',
+  // Production registration uses the existing CRM acknowledgment.
+  mode: 'live',
   activityId: 'webinar-9-enero',
   title: 'Lo que hay detrás de la reacción de tu perro',
   startIso: '2027-01-09T15:00:00Z',
@@ -16,7 +16,7 @@ export const WEBINAR = Object.freeze({
   registrationUrl: 'https://entrenandog.cl/webinar/',
   confirmationUrl: 'https://entrenandog.cl/webinar/confirmacion.html',
   crmUrl: 'https://script.google.com/macros/s/AKfycbwi3vx0pI7359ygvN1M6Eu9ItIA_Dsi6mbUScy42HDQqw3kbWzsB4wD9F_yYjpnU4CF/exec',
-  // Public Pixel ID; events are disabled throughout preview.
+  // Public Pixel ID. CAPI credentials are never part of the frontend.
   pixelId: '1475128477623266',
-  trackingEnabled: false,
+  trackingEnabled: true,
 });

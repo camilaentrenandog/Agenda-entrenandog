@@ -191,6 +191,9 @@ body.registration-page .hero-dog-portraits { --portrait-size: 72px; --portrait-o
 body.registration-page .hero-dog-portrait { display: block; flex: 0 0 var(--portrait-size); width: var(--portrait-size); height: var(--portrait-size); border: 3px solid var(--reg-paper); border-radius: 50%; background: var(--reg-lavender); overflow: hidden; box-shadow: 0 0 0 1px #63226030, 0 4px 10px #63226010; }
 body.registration-page .hero-dog-portrait + .hero-dog-portrait { margin-inline-start: calc(-1 * var(--portrait-overlap)); }
 body.registration-page .hero-dog-portrait img { display: block; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover; object-position: var(--portrait-position, 50% 35%); transform: translateX(var(--portrait-shift-x, 0)) scale(var(--portrait-zoom, 1)); }
+body.registration-page .hero-rating { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; }
+body.registration-page .hero-rating-score { color: var(--reg-ink); font-size: 24px; line-height: 1.25; font-weight: 900; }
+body.registration-page .hero-rating-stars { display: block; width: 164px; height: 30px; }
 body.registration-page .hero-social-proof p { margin: 14px auto 0; color: var(--reg-muted); font-size: 14px; line-height: 1.5; }
 body.registration-page .hero-social-proof strong { display: block; color: var(--reg-ink); font-size: 21px; font-weight: 800; }
 body.registration-page .hero-social-proof p span { display: block; margin-top: 2px; }
@@ -317,6 +320,9 @@ body.registration-page .field input::placeholder { color: var(--reg-muted); }
 body.registration-page .field input:focus,
 body.registration-page .field select:focus { border-color: var(--reg-plum); box-shadow: 0 0 0 4px #6322600d; }
 body.registration-page .field-help { color: var(--reg-muted); font-size: 12px; }
+body.registration-page .phone-input-row { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 10px; }
+body.registration-page .phone-input-row select { width: 100%; padding-inline: 10px; font-size: 14px; }
+body.registration-page .phone-input-row input { width: 100%; }
 body.registration-page .registration-form .button { width: 100%; min-height: 64px; margin-block: 25px 0; padding-inline: 16px; font-size: 19px; }
 body.registration-page .registration-form .privacy-note { color: var(--reg-muted); font-size: 11px; }
 body.registration-page .form-error { border-color: #902e30; background: #fbe9e3; color: #76212c; }

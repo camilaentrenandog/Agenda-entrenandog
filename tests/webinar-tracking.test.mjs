@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createWebinarTracker } from '../webinar/tracking.mjs';
+import { REGISTRATION_OPTIONS } from '../webinar/core.mjs';
 
 const activityId = 'webinar-9-enero';
 const registro = 'registration-1234';
@@ -48,45 +49,76 @@ test('PageView is once per page instance; reloads remain real page views', () =>
   assert.notEqual(reload.calls[0][3].eventID, first.calls[0][3].eventID);
 });
 
-test('only boolean qualified=true emits Lead, and all acknowledgments emit CompleteRegistration', () => {
+test('all acknowledgments emit only CompleteRegistration regardless of internal qualification', () => {
   const { instance, calls } = tracker();
   for (const [index, qualified] of [true, false, 'true', 1, undefined].entries()) {
     instance.registration({ registro: `${registro}-${index}`, qualified }, 'registration');
   }
   assert.equal(calls.filter(call => call[1] === 'CompleteRegistration').length, 5);
-  assert.equal(calls.filter(call => call[1] === 'Lead').length, 1);
+  assert.equal(calls.length, 5);
+  assert.equal(calls.some(call => call[1] === 'Lead'), false);
   for (const call of calls.filter(call => call[1] === 'CompleteRegistration')) {
     assert.equal(call[2].status, true);
     assert.equal(call[2].page_type, 'registration');
   }
 });
 
-test('confirmed registrations deduplicate across pages and reloads while distinct leads stay separate', () => {
+test('each dog-stage choice becomes a parameter on the same registration event', () => {
+  const { instance, calls } = tracker();
+  for (const [index, option] of REGISTRATION_OPTIONS.entries()) {
+    assert.equal(instance.registration({ registro: `${registro}-${index}`, etapa_perro: option.value,
+      qualified: true }, 'registration'), true);
+  }
+  assert.deepEqual(calls.map(call => call[2].etapa_perro), [
+    'concern_with_help', 'concern_no_help', 'learning', 'no_dog',
+  ]);
+  assert.equal(calls.every(call => call[0] === 'track' && call[1] === 'CompleteRegistration'), true);
+  assert.equal(calls.every(call => !Object.hasOwn(call[2], 'qualified')), true);
+});
+
+test('registration answer parameters reject free text, arbitrary fields and personal data', () => {
+  const { instance, calls } = tracker();
+  const answers = ['private@example.com', 'Tiene algo que me preocupa', { value: 'learning' },
+    ['learning'], ' learning ', '', null, undefined];
+  for (const [index, etapa_perro] of answers.entries()) {
+    instance.registration({ registro: `${registro}-${index}`, etapa_perro, email: 'private@example.com',
+      nombre: 'A Private Name', telefono: '+56912345678', qualification_level: 'needs_help' });
+  }
+  assert.equal(calls.length, answers.length);
+  assert.equal(calls.every(call => !Object.hasOwn(call[2], 'etapa_perro')), true);
+  assert.doesNotMatch(JSON.stringify(calls), /private@example|A Private Name|56912345678|needs_help|Tiene algo/);
+});
+
+test('confirmed registrations deduplicate across pages and reloads while distinct registrations stay separate', () => {
   const storage = makeStorage();
   const first = tracker({ storage });
-  assert.equal(first.instance.registration({ registro, qualified: true }, 'registration'), true);
-  assert.deepEqual(first.calls.map(call => call[1]), ['CompleteRegistration', 'Lead']);
+  assert.equal(first.instance.registration({ registro, etapa_perro: 'concern_with_help', qualified: true }, 'registration'), true);
+  assert.deepEqual(first.calls.map(call => call[1]), ['CompleteRegistration']);
+  assert.equal(first.calls[0][2].etapa_perro, 'concern_with_help');
   const confirmation = tracker({ storage });
-  assert.equal(confirmation.instance.confirmation({ registro, qualified: true }), true);
+  assert.equal(confirmation.instance.confirmation({ registro, etapa_perro: 'concern_with_help', qualified: true }), true);
   assert.deepEqual(confirmation.calls.map(call => call[1]), ['WebinarConfirmationViewed']);
   assert.equal(confirmation.instance.confirmation({ registro, qualified: true }), false);
   const reload = tracker({ storage });
   assert.equal(reload.instance.confirmation({ registro, qualified: true }), false);
   assert.equal(reload.calls.length, 0);
-  assert.equal(reload.instance.confirmation({ registro: 'registration-5678', qualified: true }), true);
-  assert.deepEqual(reload.calls.map(call => call[1]), ['CompleteRegistration', 'Lead', 'WebinarConfirmationViewed']);
+  assert.equal(reload.instance.confirmation({ registro: 'registration-5678', etapa_perro: 'no_dog', qualified: true }), true);
+  assert.deepEqual(reload.calls.map(call => call[1]), ['CompleteRegistration', 'WebinarConfirmationViewed']);
+  assert.equal(reload.calls[0][2].etapa_perro, 'no_dog');
   const ids = [...first.calls, ...confirmation.calls, ...reload.calls].map(call => call[3].eventID);
-  assert.equal(new Set(ids).size, 6);
+  assert.equal(new Set(ids).size, 4);
 });
 
-test('direct confirmed entry sends registration, conditional Lead, then the confirmation custom event', () => {
+test('direct confirmed entry retains the selected answer and sends registration then confirmation', () => {
   const { instance, calls } = tracker();
-  instance.confirmation({ registro, qualified: true });
+  instance.confirmation({ registro, etapa_perro: 'learning', qualified: true });
   assert.deepEqual(calls.map(call => [call[0], call[1]]), [
-    ['track', 'CompleteRegistration'], ['track', 'Lead'], ['trackCustom', 'WebinarConfirmationViewed'],
+    ['track', 'CompleteRegistration'], ['trackCustom', 'WebinarConfirmationViewed'],
   ]);
-  assert.equal(calls[2][2].step, 'confirmation_viewed');
-  assert.equal(calls[2][2].page_type, 'confirmation');
+  assert.equal(calls[0][2].etapa_perro, 'learning');
+  assert.equal(calls[1][2].step, 'confirmation_viewed');
+  assert.equal(calls[1][2].page_type, 'confirmation');
+  assert.equal(Object.hasOwn(calls[1][2], 'etapa_perro'), false);
 });
 
 test('a throwing sink never escapes, never marks the event sent and permits a stable-ID retry', () => {
@@ -114,7 +146,7 @@ test('blocked storage still deduplicates events in memory and never prevents the
   assert.equal(instance.confirmation({ registro, qualified: true }), false);
   assert.equal(instance.action('whatsapp', { registro }), true);
   assert.equal(instance.action('whatsapp', { registro }), false);
-  assert.equal(calls.length, 4);
+  assert.equal(calls.length, 3);
 });
 
 test('button events use fixed action properties; arbitrary input and personal data never reach the sink', () => {
@@ -145,7 +177,7 @@ test('anonymous actions share one lazy instance identity, with one event per kin
   for (const call of calls) assert.match(call[3].eventID, /instance:instance-1-1234/);
 });
 
-test('known lead action markers survive reloads and remain scoped to the event and lead', () => {
+test('known registration action markers survive reloads and remain scoped to the event and registration', () => {
   const storage = makeStorage();
   const first = tracker({ storage });
   first.instance.action('whatsapp', { registro });

@@ -1,14 +1,16 @@
-import { WEBINAR } from './content.mjs?v=fd734192a10a';
+import { WEBINAR } from './content.mjs?v=76458cd8d650';
 import { REGISTRATION_OPTIONS, validateRegistration, createSubmissionSession,
   getCountdown, calendarIcs, googleCalendarUrl, googleCalendarTemplateUrl, googleMeetUrl, youtubeEmbedUrl } from './core.mjs?v=70317629b987';
 import { publicationIssues, saveRegistration, whatsappGroupUrl } from './transport.mjs?v=4c4161e5d61b';
-import { createWebinarTracker } from './tracking.mjs?v=f55d91c57e3e';
+import { createWebinarTracker } from './tracking.mjs?v=91ab1b35e736';
+import { phoneCountryOptions, dialCodeForCountry, buildInternationalPhone } from './phone-countries.mjs?v=3de84a976eaf';
 
 const $ = selector => document.querySelector(selector);
 const preview = WEBINAR.mode === 'preview';
 const ready = WEBINAR.mode === 'live' && publicationIssues(WEBINAR).length === 0;
 const storageKey = `entrenandog-confirmation:${WEBINAR.activityId}`;
 const form = $('#webinar-form');
+const registrationContexts = new Set(REGISTRATION_OPTIONS.map(option => option.value));
 let feedbackTimer;
 
 function automationDetails(value = {}) {
@@ -35,7 +37,8 @@ function feedback(message) {
 function saveConfirmation(value) {
   try {
     sessionStorage.setItem(storageKey, JSON.stringify({ mode: value.mode, registro: value.registro,
-      qualified: value.qualified === true, ...automationDetails(value), savedAt: Date.now() }));
+      etapa_perro: registrationContexts.has(value.etapa_perro) ? value.etapa_perro : undefined,
+      ...automationDetails(value), savedAt: Date.now() }));
     return true;
   } catch { return false; }
 }
@@ -46,7 +49,8 @@ function readConfirmation() {
     if (!value || !['preview', 'live'].includes(value.mode) ||
         typeof value.registro !== 'string' || !Number.isFinite(value.savedAt) ||
         value.savedAt > Date.now() || Date.now() - value.savedAt > 86400000) return null;
-    return { mode: value.mode, registro: value.registro, qualified: value.qualified === true,
+    return { mode: value.mode, registro: value.registro,
+      etapa_perro: registrationContexts.has(value.etapa_perro) ? value.etapa_perro : undefined,
       ...automationDetails(value), savedAt: value.savedAt };
   } catch { return null; }
 }
@@ -154,9 +158,34 @@ function initializePixel() {
     script.async = true; script.src = 'https://connect.facebook.net/en_US/fbevents.js';
     document.head.append(script);
   }
+  // Manual events only: opening a form or clicking a selector is not a conversion.
+  window.fbq('set', 'autoConfig', false, WEBINAR.pixelId);
   window.fbq('init', WEBINAR.pixelId);
   return (...args) => window.fbq(...args);
   } catch { return null; }
+}
+
+function setupPhoneCountry() {
+  const select = $('#phone-country');
+  if (!form || !select) return;
+  const selected = select.value || 'CL';
+  const options = phoneCountryOptions().map(country => {
+    const option = document.createElement('option');
+    option.value = country.iso2;
+    option.textContent = country.label;
+    return option;
+  });
+  const other = document.createElement('option');
+  other.value = '';
+  other.textContent = 'Otro país (número completo con +)';
+  select.replaceChildren(...options, other);
+  select.value = selected;
+  const update = () => {
+    form.elements.namedItem('telefono').placeholder = select.value === 'CL' ? '9 1234 5678'
+      : select.value ? 'Tu número de WhatsApp' : '+ código de país y número';
+  };
+  select.addEventListener('change', update);
+  update();
 }
 
 function setupRegistration() {
@@ -185,7 +214,10 @@ function setupRegistration() {
       return;
     }
     const input = Object.fromEntries(new FormData(form));
+    const phone = buildInternationalPhone(input.telefono, dialCodeForCountry($('#phone-country')?.value ?? 'CL'));
+    input.telefono = phone.telefono;
     const validation = validateRegistration(input);
+    if (phone.error) { validation.valid = false; validation.errors.telefono = phone.error; }
     if (!validation.valid) {
       showFormError(Object.values(validation.errors).join(' '), validation.errors);
       form.elements.namedItem(Object.keys(validation.errors)[0])?.focus();
@@ -201,11 +233,12 @@ function setupRegistration() {
       const payload = session.build(input);
       const result = preview ? { registro: `preview:${payload.submission_id}` }
         : await saveRegistration(payload, { endpoint: WEBINAR.crmUrl });
-      const stored = saveConfirmation({ mode: preview ? 'preview' : 'live', registro: result.registro,
-        qualified: result.qualified === true, ...automationDetails(result) });
+      const receipt = { mode: preview ? 'preview' : 'live', registro: result.registro,
+        etapa_perro: payload.etapa_perro, ...automationDetails(result) };
+      const stored = saveConfirmation(receipt);
+      if (!preview) tracker.registration(receipt, 'registration');
       if (stored) window.location.assign('./confirmacion.html');
       else {
-        tracker.registration(result, 'registration');
         button.textContent = preview ? 'Vista previa completada' : 'Inscripción guardada';
         const status = $('#form-error');
         status.setAttribute('role', 'status');
@@ -422,6 +455,7 @@ const tracker = createWebinarTracker({ enabled: Boolean(pixelSend), send: pixelS
 tracker.pageView(form ? 'registration' : 'confirmation');
 setupPreview();
 setupVideos();
+setupPhoneCountry();
 setupRegistration();
 setupRegistrationDialog();
 setupCountdown();

@@ -9,8 +9,8 @@
     <link rel="preload" href="../assets/fonts/ManropeVariable.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="../assets/fonts/LoraVariable.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="./styles.css?v=9b8181b5357d">
-    <link rel="stylesheet" href="./registration.css?v=ae6710c555cc">
-    <script type="module" src="./app.js?v=417949846220"></script>
+    <link rel="stylesheet" href="./registration.css?v=ddee5885c313">
+    <script type="module" src="./app.js?v=f9976142e9ae"></script>
   </head>
   <body class="registration-page">
     <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -36,7 +36,6 @@
         <div class="hero-copy">
           <p class="hero-kicker">Entrenamiento privado</p>
           <p class="hero-availability">(Cupos agotándose)</p>
-          <p class="eyebrow">Para quienes quieren conocer mejor a su perro</p>
           <h1 id="hero-title">Lo que hay <span class="hero-emphasis">detrás</span><br>de la reacción de tu perro</h1>
           <p class="hero-intro">Te enseño el método que he creado para que puedas <strong>comprender y conocer mejor a tu perro</strong>: interpretar sus señales, identificar sus necesidades y entender por qué reacciona como lo hace en su vida cotidiana. Así sabrás cómo acompañarlo con criterio en cada situación del día a día.</p>
           <p class="hero-price">Mis cursos de este tipo solían costar entre <strong>$15.000 y $30.000 CLP.</strong> Este entrenamiento es <strong>gratis.</strong></p>
@@ -53,6 +52,15 @@
               <span class="hero-dog-portrait" style="--portrait-position: 50% 20%;"><img src="./fotos-perros/WhatsApp%20Image%202026-12-21%20at%201.29.01%20PM.jpeg" width="144" height="144" alt="Perro de hocico corto con arnés naranja" loading="lazy" decoding="async"></span>
               <span class="hero-dog-portrait" style="--portrait-position: 50% 40%;"><img src="./fotos-perros/WhatsApp%20Image%202026-12-21%20at%201.29.30%20PM.jpeg" width="144" height="144" alt="Perro negro de hocico corto con arnés rosado" loading="lazy" decoding="async"></span>
               <span class="hero-dog-portrait" style="--portrait-position: 50% 50%;"><img src="./fotos-perros/WhatsApp%20Image%202026-12-21%20at%201.32.58%20PM.jpeg" width="144" height="144" alt="Perro blanco y negro acostado con arnés rojo" loading="lazy" decoding="async"></span>
+            </div>
+            <div class="hero-rating" role="img" aria-label="Calificación: 9,4 de 10">
+              <span class="hero-rating-score" aria-hidden="true">9.4/10</span>
+              <svg class="hero-rating-stars" viewBox="0 0 142 26" width="164" height="30" aria-hidden="true">
+                <defs><path id="proof-rating-star" d="m12 2 3.09 6.26 6.91 1.01-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01Z"></path><clipPath id="proof-rating-fill"><rect width="134.2" height="26"></rect></clipPath></defs>
+                <g fill="#d6d6d6"><rect width="26" height="26" rx="3"></rect><rect x="29" width="26" height="26" rx="3"></rect><rect x="58" width="26" height="26" rx="3"></rect><rect x="87" width="26" height="26" rx="3"></rect><rect x="116" width="26" height="26" rx="3"></rect></g>
+                <g fill="#00a876" clip-path="url(#proof-rating-fill)"><rect width="26" height="26" rx="3"></rect><rect x="29" width="26" height="26" rx="3"></rect><rect x="58" width="26" height="26" rx="3"></rect><rect x="87" width="26" height="26" rx="3"></rect><rect x="116" width="26" height="26" rx="3"></rect></g>
+                <g fill="#fff"><use href="#proof-rating-star" x="1" y="1"></use><use href="#proof-rating-star" x="30" y="1"></use><use href="#proof-rating-star" x="59" y="1"></use><use href="#proof-rating-star" x="88" y="1"></use><use href="#proof-rating-star" x="117" y="1"></use></g>
+              </svg>
             </div>
             <p><strong>Cientos de tutores</strong><span>acompañados en Latam.</span></p>
           </div>
@@ -138,7 +146,7 @@
           <form class="registration-form" id="webinar-form" method="post">
             <div class="form-heading"><p class="eyebrow">Tu inscripción</p><h3 id="registration-form-title">Guarda tu lugar aquí</h3></div>
             <div class="field"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" type="text" autocomplete="given-name" maxlength="100" required></div>
-            <div class="field"><label for="telefono">Tu WhatsApp</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" aria-describedby="phone-help" placeholder="+56 9 1234 5678" required><p class="field-help" id="phone-help">Incluye el código de tu país. Entre 7 y 15 dígitos en total.</p></div>
+            <div class="field"><label for="telefono">Tu WhatsApp</label><div class="phone-input-row"><select id="phone-country" aria-label="País y código de teléfono" autocomplete="off"><option value="CL" selected>🇨🇱 Chile (+56)</option><option value="AR">🇦🇷 Argentina (+54)</option><option value="MX">🇲🇽 México (+52)</option><option value="CO">🇨🇴 Colombia (+57)</option><option value="ES">🇪🇸 España (+34)</option><option value="">Otro país (número con +)</option></select><input id="telefono" name="telefono" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="24" aria-describedby="phone-help" placeholder="9 1234 5678" required></div><p class="field-help" id="phone-help">Selecciona el país de tu número. Si lo pegas completo con +, usaremos ese código. Entre 7 y 15 dígitos en total.</p></div>
             <div class="field"><label for="email">Tu correo</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
             <div class="field"><label for="etapa-perro">¿En qué momento estás con tu perro?</label><select id="etapa-perro" name="etapa_perro" required><option value="" disabled selected>Elige la opción que más se acerque</option><option value="concern_with_help">Tiene algo que me preocupa y ya busqué ayuda antes</option><option value="concern_no_help">Tiene algo que me preocupa y todavía no busco ayuda</option><option value="learning">Quiero aprender a entenderlo mejor, no tengo un problema puntual</option><option value="no_dog">Todavía no tengo perro</option></select></div>
             <div class="honeypot" hidden aria-hidden="true"><label for="website">Sitio web</label><input id="website" name="website" type="text" autocomplete="off" tabindex="-1"></div>

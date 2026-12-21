@@ -8,8 +8,8 @@ const payload = { submission_id: 'submission-123', email: 'person@example.com' }
 const ok = result => ({ ok: true, json: async () => result });
 
 test('publication requires the confirmation video and a group invitation distinct from the contact chat', () => {
-  assert.equal(WEBINAR.mode, 'preview');
-  assert.equal(WEBINAR.trackingEnabled, false);
+  assert.equal(WEBINAR.mode, 'live');
+  assert.equal(WEBINAR.trackingEnabled, true);
   assert.equal(Object.hasOwn(WEBINAR, 'registrationVideo'), false);
   assert.deepEqual(publicationIssues(WEBINAR), []);
   assert.deepEqual(publicationIssues({ ...WEBINAR, confirmationVideo: '', whatsappGroupUrl: '' }),
