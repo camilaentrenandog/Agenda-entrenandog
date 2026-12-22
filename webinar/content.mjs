@@ -12,7 +12,7 @@ export const WEBINAR = Object.freeze({
   // Group invitation is distinct from the business contact above.
   whatsappGroupUrl: 'https://chat.whatsapp.com/JsvmveGVakG3sUWd4ZomPc',
   instagramUrl: 'https://ig.me/m/entre.nandog',
-  instagramKeyword: 'READY',
+  instagramKeyword: 'LISTO',
   registrationUrl: 'https://entrenandog.cl/webinar/',
   confirmationUrl: 'https://entrenandog.cl/webinar/confirmacion.html',
   crmUrl: 'https://script.google.com/macros/s/AKfycbwi3vx0pI7359ygvN1M6Eu9ItIA_Dsi6mbUScy42HDQqw3kbWzsB4wD9F_yYjpnU4CF/exec',

@@ -49,11 +49,11 @@ function memoryStorage() {
 
 function loadApp({ confirmation = false, storage = memoryStorage(), calls = [],
   fetchImpl = async () => { throw new Error('Unexpected network request'); },
-  pixel = (...args) => calls.push(args), mode = 'live' } = {}) {
+  pixel = (...args) => calls.push(args), mode = 'live', clipboard } = {}) {
   const elements = new Map();
   let fields;
   if (confirmation) {
-    for (const id of ['#confirmation-title', '#registration-status', '.registration-fallback']) {
+    for (const id of ['#confirmation-title', '#registration-status', '.registration-fallback', '#instagram-link', '#instagram-status']) {
       elements.set(id, new Element());
     }
   } else {
@@ -84,7 +84,7 @@ function loadApp({ confirmation = false, storage = memoryStorage(), calls = [],
       constructor(form) { this.entries = Object.entries(form.fields).map(([name, field]) => [name, field.value]); }
       [Symbol.iterator]() { return this.entries[Symbol.iterator](); }
     },
-    setTimeout, clearTimeout, setInterval, clearInterval, URL, Blob, navigator: {} });
+    setTimeout, clearTimeout, setInterval, clearInterval, URL, Blob, navigator: { clipboard } });
   script.runInContext(context);
   return { elements, fields, calls, storage, navigations, document };
 }
@@ -187,4 +187,32 @@ test('Pixel disables automatic collection before initialization and direct confi
   assert.equal(registrationCalls(app.calls).length, 0);
   assert.equal(app.calls.some(call => call[1] === 'WebinarConfirmationViewed'), false);
   assert.notEqual(app.elements.get('#confirmation-title').textContent, '¡Te has registrado con éxito!');
+});
+
+test('confirmation copies LISTO and records an Instagram click without claiming the DM was sent', async () => {
+  const copied = [];
+  const app = loadApp({ confirmation: true, clipboard: { writeText: async text => copied.push(text) } });
+  await app.elements.get('#instagram-link').dispatch('click');
+  await new Promise(setImmediate); // The UI listener intentionally does not await the clipboard promise.
+  assert.deepEqual(copied, ['LISTO']);
+  assert.equal(app.elements.get('#instagram-status').textContent,
+    'Mensaje copiado: LISTO Abre el chat de Instagram, pégalo y pulsa Enviar.');
+  const clicks = app.calls.filter(call => call[1] === 'WebinarInstagramClick');
+  assert.equal(clicks.length, 1);
+  assert.equal(clicks[0][2].keyword, 'LISTO');
+  assert.equal(clicks[0][2].destination, 'instagram_dm');
+  assert.equal(registrationCalls(app.calls).length, 0);
+  assert.equal(app.calls.some(call => /MessageSent|Lead/.test(call[1])), false);
+});
+
+test('blocked or unavailable clipboard still instructs the person to send LISTO manually', async () => {
+  for (const clipboard of [undefined, { writeText: async () => { throw new Error('clipboard unavailable'); } }]) {
+    const app = loadApp({ confirmation: true, clipboard });
+    await app.elements.get('#instagram-link').dispatch('click');
+    await new Promise(setImmediate);
+    assert.equal(app.elements.get('#instagram-status').textContent,
+      'En el chat de @entre.nandog, escribe LISTO y pulsa Enviar.');
+    assert.equal(app.calls.filter(call => call[1] === 'WebinarInstagramClick').length, 1);
+    assert.equal(registrationCalls(app.calls).length, 0);
+  }
 });

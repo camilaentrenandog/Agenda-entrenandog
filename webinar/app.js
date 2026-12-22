@@ -1,8 +1,8 @@
-import { WEBINAR } from './content.mjs?v=76458cd8d650';
+import { WEBINAR } from './content.mjs?v=bd0aff096798';
 import { REGISTRATION_OPTIONS, validateRegistration, createSubmissionSession,
   getCountdown, calendarIcs, googleCalendarUrl, googleCalendarTemplateUrl, googleMeetUrl, youtubeEmbedUrl } from './core.mjs?v=70317629b987';
 import { publicationIssues, saveRegistration, whatsappGroupUrl } from './transport.mjs?v=4c4161e5d61b';
-import { createWebinarTracker } from './tracking.mjs?v=91ab1b35e736';
+import { createWebinarTracker } from './tracking.mjs?v=6d08af209690';
 import { phoneCountryOptions, dialCodeForCountry, buildInternationalPhone } from './phone-countries.mjs?v=3de84a976eaf';
 
 const $ = selector => document.querySelector(selector);

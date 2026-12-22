@@ -91,7 +91,7 @@ export function createWebinarTracker({
       if (registro !== null && (typeof registro !== 'string' || !REGISTRATION_ID.test(registro))) return false;
       const action = ACTIONS[kind];
       const params = { ...base(pageType, action.step), destination: action.destination };
-      if (kind === 'instagram') params.keyword = 'READY';
+      if (kind === 'instagram') params.keyword = 'LISTO';
       return emit({ method: 'trackCustom', event: action.event, params,
         scope: registro === null ? `instance:${instanceId()}` : `registration:${registro}`,
         kind });
