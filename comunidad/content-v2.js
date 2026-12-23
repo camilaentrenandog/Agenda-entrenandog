@@ -25,7 +25,7 @@
       accent: "para guiarlo sin gritos, tirones ni castigos.",
       description: "Con el Método Kala te enseño a conocer mejor a tu perro, comprender lo que comunica y entender qué necesita y qué lo motiva. Así podrás acompañarlo y tomar mejores decisiones en la convivencia cotidiana.",
       video: {
-        id: "jdKyh3C_drk",
+        id: "OReEOKaVgOM",
         play: "Reproducir el video de presentación"
       }
     },
