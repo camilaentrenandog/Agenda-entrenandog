@@ -10,6 +10,18 @@ const date = '2026-12-23';
 const slot = { start: '2026-12-24T01:40:00.000Z', end: '2026-12-24T02:10:00.000Z' };
 const alternate = { start: '2026-12-24T02:00:00.000Z', end: '2026-12-24T02:30:00.000Z' };
 const availability = (slots, day = date) => ({ ok: true, date: day, time_zone: zone, slots });
+const meet = 'https://meet.google.com/aaa-bbbb-ccc';
+
+function calendarDraft(app, dates) {
+  const link = new URL(app.get('booking-calendar-link').href);
+  assert.equal(link.origin, 'https://calendar.google.com');
+  assert.equal(link.pathname, '/calendar/render');
+  assert.equal(link.searchParams.get('action'), 'TEMPLATE');
+  assert.equal(link.searchParams.get('dates'), dates);
+  assert.equal(link.searchParams.get('ctz'), zone);
+  assert.equal(link.searchParams.has('add'), false);
+  return link.searchParams;
+}
 
 class Element {
   constructor() {
@@ -48,7 +60,7 @@ function startApp(handle, { preview = false, now = '2026-12-24T01:30:00.000Z' } 
     'booking-prev-month', 'booking-next-month', 'booking-month-label', 'booking-days', 'booking-day-heading',
     'booking-slots', 'booking-status',
     'booking-error', 'booking-retry', 'booking-back', 'booking-confirm', 'booking-success',
-    'booking-success-title', 'booking-when', 'booking-meet',
+    'booking-success-title', 'booking-when', 'booking-calendar-link',
   ];
   const elements = new Map(ids.map(id => [id, new Element()]));
   const get = id => elements.get(id);
@@ -65,6 +77,7 @@ function startApp(handle, { preview = false, now = '2026-12-24T01:30:00.000Z' } 
   };
   get('booking-form').hidden = true;
   get('booking-success').hidden = true;
+  get('booking-calendar-link').hidden = true;
   const calls = [];
   const leads = [];
   const retryDelays = [];
@@ -133,6 +146,7 @@ test('the public VSL has its own booking view and no third-party scheduler scrip
   assert.match(html, /id="booking-days"/);
   assert.match(html, /id="booking-slots"[^>]*aria-labelledby="booking-day-heading"/);
   assert.match(html, /id="booking-success"[^>]*hidden/);
+  assert.match(html, /id="booking-calendar-link"[^>]*>Añadir a mi calendario<\/a>/);
 });
 
 test('preview shows read-only availability immediately and never submits or loads Meta', async () => {
@@ -159,6 +173,8 @@ test('preview shows read-only availability immediately and never submits or load
   assert.equal(app.calls.length, 2);
   assert.equal(app.leads.length, 0);
   assert.equal(app.get('booking-success').hidden, true);
+  assert.equal(app.get('booking-calendar-link').hidden, true);
+  assert.equal(app.get('booking-calendar-link').href, undefined);
 
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const pixel = html.match(/<!-- Meta Pixel Code -->\s*<script>([\s\S]*?)<\/script>/)[1];
@@ -238,14 +254,18 @@ test('the form opens local-time availability and sends exactly one Meta Lead aft
   const submit = app.book();
   await app.book();
   assert.equal(app.leads.length, 0);
+  assert.equal(app.get('booking-success').hidden, true);
+  assert.equal(app.get('booking-calendar-link').href, undefined);
   assert.equal(app.calls.length, 3);
   assert.deepEqual(app.calls[2].payload, { action: 'agenda_book', booking_token: 'session-a', slot_start: slot.start, request_id: 'record-2' });
   assert.equal(app.calls[2].options.headers, undefined, 'POST must not introduce a CORS preflight');
-  confirm({ ok: true, booking: { ...slot, time_zone: zone, meet_url: 'https://meet.google.com/aaa-bbbb-ccc' } });
+  confirm({ ok: true, booking: { ...slot, time_zone: zone, meet_url: meet } });
   await submit;
   assert.equal(app.get('booking-success').hidden, false);
+  assert.equal(app.get('booking-calendar-link').hidden, false);
   assert.match(app.get('booking-when').textContent, /22:40 a 23:10/);
-  assert.equal(app.get('booking-meet').href, 'https://meet.google.com/aaa-bbbb-ccc');
+  const draft = calendarDraft(app, '20261224T014000Z/20261224T021000Z');
+  assert.ok(draft.get('details')?.includes(meet));
   assert.equal(app.leads.length, 1);
   assert.equal(app.leads[0][1], 'Lead');
   assert.equal(app.leads[0][3].eventID, 'edog-lead-agenda-record-1');
@@ -283,7 +303,7 @@ test('availability and selection are ready while the contact submission is still
   assert.equal(app.leads.length, 1);
 });
 
-test('definitive conflicts refresh availability without retrying the stale slot', async () => {
+test('definitive conflicts refresh availability and unsafe Meet URLs stay out of the calendar draft', async () => {
   let lookups = 0;
   let bookings = 0;
   const app = startApp(call => {
@@ -306,7 +326,10 @@ test('definitive conflicts refresh availability without retrying the stale slot'
   const sentBookings = app.calls.filter(call => call.payload?.action === 'agenda_book');
   assert.equal(sentBookings.length, 2);
   assert.notEqual(sentBookings[0].payload.request_id, sentBookings[1].payload.request_id);
-  assert.equal(app.get('booking-meet').hidden, true, 'reject non-Meet provider URLs');
+  assert.equal(app.get('booking-success').hidden, false);
+  const draft = calendarDraft(app, '20261224T020000Z/20261224T023000Z');
+  assert.doesNotMatch(draft.get('details') || '', /example\.invalid/);
+  assert.equal(draft.has('location'), false);
   assert.equal(app.leads.length, 1);
 });
 
@@ -409,6 +432,7 @@ test('after the automatic retries, manual recovery renews the expired token with
   assert.deepEqual(app.retryDelays, [700, 1600, 3200]);
   assert.equal(app.get('booking-success-title').textContent, 'Ya tienes una cita confirmada');
   assert.match(app.get('booking-when').textContent, /22:40 a 23:10/);
+  calendarDraft(app, '20261224T014000Z/20261224T021000Z');
   assert.equal(app.leads.length, 1);
   assert.equal(app.leads[0][3].eventID, 'edog-lead-agenda-record-1');
 });

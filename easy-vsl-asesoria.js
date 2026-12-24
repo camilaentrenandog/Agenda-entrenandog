@@ -29,7 +29,7 @@
   const bookingSuccess = document.querySelector('#booking-success');
   const bookingSuccessTitle = document.querySelector('#booking-success-title');
   const bookingWhen = document.querySelector('#booking-when');
-  const bookingMeet = document.querySelector('#booking-meet');
+  const bookingCalendarLink = document.querySelector('#booking-calendar-link');
   const timeZone = 'America/Santiago';
   const dayParts = new Intl.DateTimeFormat('en', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' });
   const dayLabel = new Intl.DateTimeFormat('es-CL', { timeZone, dateStyle: 'full' });
@@ -325,6 +325,18 @@
     return '';
   }
 
+  function calendarUrl(booking) {
+    const dates = [booking.start, booking.end].map(value => new Date(value).toISOString().replace(/[-:]|\.\d{3}/g, ''));
+    const url = new URL('https://calendar.google.com/calendar/render');
+    url.searchParams.set('action', 'TEMPLATE');
+    url.searchParams.set('text', 'Asesoría 1 a 1 · Entrenandog');
+    url.searchParams.set('dates', dates.join('/'));
+    url.searchParams.set('ctz', timeZone);
+    const meet = meetUrl(booking.meet_url);
+    if (meet) url.searchParams.set('details', 'Enlace de Google Meet: ' + meet);
+    return url.href;
+  }
+
   async function reserveSlot(start, requestId) {
     const send = () => post({ action: 'agenda_book', booking_token: bookingToken, slot_start: start, request_id: requestId });
     try {
@@ -377,9 +389,8 @@
       if (start.getTime() !== Date.parse(slot.start)) bookingSuccessTitle.textContent = 'Ya tienes una cita confirmada';
       bookingWhen.textContent = dayLabel.format(start) + ' · ' + hourLabel.format(start) + ' a '
         + hourLabel.format(new Date(booking.end)) + ' · hora de Santiago de Chile.';
-      const url = meetUrl(booking.meet_url);
-      bookingMeet.hidden = !url;
-      if (url) bookingMeet.href = url;
+      bookingCalendarLink.href = calendarUrl(booking);
+      bookingCalendarLink.hidden = false;
       bookingForm.hidden = true;
       bookingSuccess.hidden = false;
       counter.textContent = 'Reserva confirmada';
