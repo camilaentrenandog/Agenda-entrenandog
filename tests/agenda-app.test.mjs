@@ -15,6 +15,8 @@ class Element {
   constructor() {
     this.children = [];
     this.listeners = new Map();
+    this.attributes = new Map();
+    this.dataset = {};
     this.value = '';
     this.textContent = '';
     this.hidden = false;
@@ -28,6 +30,8 @@ class Element {
   }
   append(...elements) { this.children.push(...elements); }
   replaceChildren(...elements) { this.children = elements; }
+  setAttribute(name, value) { this.attributes.set(name, String(value)); }
+  getAttribute(name) { return this.attributes.get(name) ?? null; }
   querySelector(selector) {
     return selector === '.step-title' ? this.title : this.children[0]?.children[0];
   }
@@ -37,10 +41,12 @@ class Element {
   focus() { this.focused = true; }
 }
 
-function startApp(handle, { preview = false } = {}) {
+function startApp(handle, { preview = false, now = '2026-12-24T01:30:00.000Z' } = {}) {
   const ids = [
     'evaluation-form', 'next-step', 'previous-step', 'step-counter', 'step-label', 'form-error', 'tutor-phone',
-    'booking-form', 'booking-fields', 'booking-title', 'booking-preview-note', 'booking-navigation', 'booking-date', 'booking-slots', 'booking-status',
+    'booking-form', 'booking-fields', 'booking-title', 'booking-preview-note', 'booking-navigation',
+    'booking-prev-month', 'booking-next-month', 'booking-month-label', 'booking-days', 'booking-day-heading',
+    'booking-slots', 'booking-status',
     'booking-error', 'booking-retry', 'booking-back', 'booking-confirm', 'booking-success',
     'booking-success-title', 'booking-when', 'booking-meet',
   ];
@@ -65,8 +71,8 @@ function startApp(handle, { preview = false } = {}) {
   const context = vm.createContext({
     URL, URLSearchParams,
     Date: class extends Date {
-      constructor(...args) { super(...(args.length ? args : ['2026-12-24T01:30:00.000Z'])); }
-      static now() { return Date.parse('2026-12-24T01:30:10.000Z'); }
+      constructor(...args) { super(...(args.length ? args : [now])); }
+      static now() { return Date.parse(now); }
     },
     document: {
       querySelector: selector => get(selector.slice(1)),
@@ -91,6 +97,7 @@ function startApp(handle, { preview = false } = {}) {
   });
   script.runInContext(context);
 
+  const getDay = day => get('booking-days').children.find(button => button.dataset.date === day);
   return {
     get, fields, calls, leads,
     finishForm: async () => {
@@ -100,12 +107,16 @@ function startApp(handle, { preview = false } = {}) {
     choose: async start => {
       const input = get('booking-slots').children.map(choice => choice.children[0]).find(radio => radio.value === start);
       assert.ok(input, 'slot is rendered');
+      input.checked = true;
       await get('booking-slots').dispatch('change', input);
     },
     book: () => get('booking-form').dispatch('submit'),
+    getDay,
+    selectedDay: () => get('booking-days').children.find(button => button.getAttribute('aria-pressed') === 'true')?.dataset.date,
     setDate: day => {
-      get('booking-date').value = day;
-      return get('booking-date').dispatch('change');
+      const button = getDay(day);
+      assert.ok(button, 'requested date is rendered in the current month');
+      return get('booking-days').dispatch('click', button);
     },
   };
 }
@@ -114,6 +125,8 @@ test('the public VSL has its own booking view and no third-party scheduler scrip
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   assert.doesNotMatch(html + source, /calendly/i);
   assert.match(html, /id="booking-form"[^>]*hidden/);
+  assert.match(html, /id="booking-days"/);
+  assert.match(html, /id="booking-slots"[^>]*aria-labelledby="booking-day-heading"/);
   assert.match(html, /id="booking-success"[^>]*hidden/);
 });
 
@@ -130,7 +143,10 @@ test('preview shows read-only availability immediately and never submits or load
   assert.equal(app.get('booking-fields').disabled, false);
   assert.equal(app.get('booking-navigation').hidden, true);
   assert.equal(app.get('booking-preview-note').hidden, false);
-  assert.equal(app.get('booking-slots').children[0].textContent, '22:40');
+  assert.equal(app.get('booking-slots').children[0].children[1].textContent, '22:40');
+  await app.choose(slot.start);
+  assert.equal(app.get('booking-confirm').disabled, true);
+  await app.book();
   await app.setDate('2026-12-24');
   await app.book();
   await app.get('evaluation-form').dispatch('submit');
@@ -146,6 +162,54 @@ test('preview shows read-only availability immediately and never submits or load
   }), 'preview skips the entire Pixel script, including PageView');
 });
 
+test('calendar navigates month boundaries and disables Sundays and dates outside the booking window', async () => {
+  const app = startApp(call => availability([], call.url.searchParams.get('date')), { preview: true });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.match(app.get('booking-month-label').textContent, /diciembre de 2026/i);
+  assert.equal(app.selectedDay(), date);
+  assert.equal(app.getDay(date).getAttribute('aria-current'), 'date');
+  assert.equal(app.getDay('2026-12-22').disabled, true);
+  assert.equal(app.getDay('2026-12-27').disabled, true);
+  assert.equal(app.get('booking-prev-month').disabled, true);
+  await app.setDate('2026-12-22');
+  await app.setDate('2026-12-27');
+  await app.get('booking-prev-month').dispatch('click');
+  assert.equal(app.calls.length, 1, 'disabled controls do not query availability');
+
+  await app.get('booking-next-month').dispatch('click');
+  assert.match(app.get('booking-month-label').textContent, /enero de 2027/i);
+  assert.equal(app.selectedDay(), '2027-01-01');
+  assert.equal(app.getDay('2026-12-31').disabled, true, 'spillover dates stay disabled');
+  assert.equal(app.get('booking-prev-month').disabled, false);
+  assert.equal(app.get('booking-next-month').disabled, true);
+  assert.equal(app.getDay('2027-01-05').disabled, false, 'day 13 is included');
+  assert.equal(app.getDay('2027-01-06').disabled, true, 'day 14 is excluded');
+  await app.setDate('2027-01-06');
+  await app.get('booking-next-month').dispatch('click');
+  assert.equal(app.calls.length, 2);
+  await app.setDate('2027-01-05');
+  assert.equal(app.selectedDay(), '2027-01-05');
+  assert.match(app.get('booking-day-heading').textContent, /martes, 5/i);
+  await app.get('booking-prev-month').dispatch('click');
+  assert.equal(app.selectedDay(), date);
+  assert.deepEqual(app.calls.map(call => call.url.searchParams.get('date')), [
+    date, '2027-01-01', '2027-01-05', date,
+  ]);
+});
+
+test('opening the calendar on Sunday selects Monday in the Santiago time zone', async () => {
+  const app = startApp(call => availability([], call.url.searchParams.get('date')), {
+    preview: true,
+    now: '2026-12-28T01:30:00.000Z',
+  });
+  await new Promise(resolve => setImmediate(resolve));
+  const sunday = app.getDay('2026-12-27');
+  assert.equal(sunday.getAttribute('aria-current'), 'date');
+  assert.equal(sunday.disabled, true);
+  assert.equal(app.selectedDay(), '2026-12-28');
+  assert.equal(app.calls[0].url.searchParams.get('date'), '2026-12-28');
+});
+
 test('the form opens local-time availability and sends exactly one Meta Lead after the booking acknowledgment', async () => {
   let confirm;
   const response = new Promise(resolve => { confirm = resolve; });
@@ -156,8 +220,7 @@ test('the form opens local-time availability and sends exactly one Meta Lead aft
   });
   await app.finishForm();
   assert.equal(app.get('booking-form').hidden, false);
-  assert.equal(app.get('booking-date').min, date);
-  assert.equal(app.get('booking-date').value, date, 'Santiago is still on the previous calendar day');
+  assert.equal(app.selectedDay(), date, 'Santiago is still on the previous calendar day');
   assert.equal(app.calls[0].payload.origen, 'landing-agenda');
   assert.equal(app.calls[1].url.searchParams.get('action'), 'agenda_slots');
   assert.equal(app.calls[1].url.searchParams.get('date'), date);
@@ -236,7 +299,7 @@ test('returning to the form preserves answers and submit ID, and old availabilit
   await app.setDate(after);
   delayed(availability([], next));
   await slow;
-  assert.equal(app.get('booking-date').value, after);
+  assert.equal(app.selectedDay(), after);
   assert.match(app.get('booking-status').textContent, /No hay horarios/);
   assert.equal(app.leads.length, 0);
 });

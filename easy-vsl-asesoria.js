@@ -15,7 +15,11 @@
   const bookingTitle = document.querySelector('#booking-title');
   const bookingPreviewNote = document.querySelector('#booking-preview-note');
   const bookingNavigation = document.querySelector('#booking-navigation');
-  const bookingDate = document.querySelector('#booking-date');
+  const bookingPrevMonth = document.querySelector('#booking-prev-month');
+  const bookingNextMonth = document.querySelector('#booking-next-month');
+  const bookingMonthLabel = document.querySelector('#booking-month-label');
+  const bookingDays = document.querySelector('#booking-days');
+  const bookingDayHeading = document.querySelector('#booking-day-heading');
   const bookingSlots = document.querySelector('#booking-slots');
   const bookingStatus = document.querySelector('#booking-status');
   const bookingError = document.querySelector('#booking-error');
@@ -30,6 +34,12 @@
   const dayParts = new Intl.DateTimeFormat('en', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' });
   const dayLabel = new Intl.DateTimeFormat('es-CL', { timeZone, dateStyle: 'full' });
   const hourLabel = new Intl.DateTimeFormat('es-CL', { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  const calendarMonthLabel = new Intl.DateTimeFormat('es-CL', { timeZone: 'UTC', month: 'long', year: 'numeric' });
+  const calendarWeekday = new Intl.DateTimeFormat('es-CL', { timeZone: 'UTC', weekday: 'long' });
+  const calendarDayLabel = new Intl.DateTimeFormat('es-CL', { timeZone: 'UTC', dateStyle: 'full' });
+  const dayMs = 86400000;
+  // The Calendar service offers 14 days including today, Monday through Saturday.
+  const bookingWindowDays = 14;
   let current = 0;
   let submitting = false;
 
@@ -96,6 +106,11 @@
   let lastSubmission = null;
   let bookingToken = '';
   let slotRequestVersion = 0;
+  let calendarToday = '';
+  let firstBookingDay = '';
+  let lastBookingDay = '';
+  let visibleMonth = '';
+  let selectedDate = '';
   let selectedSlot = '';
   let bookingInFlight = false;
   let bookingUncertain = false;
@@ -153,6 +168,70 @@
     return parts.year + '-' + parts.month + '-' + parts.day;
   }
 
+  // Calendar days are civil dates in Santiago. Use UTC only to move between those date labels.
+  function offsetDay(date, days) {
+    return new Date(Date.parse(date) + days * dayMs).toISOString().slice(0, 10);
+  }
+
+  function offsetMonth(date, months = 0) {
+    const day = new Date(date);
+    return new Date(Date.UTC(day.getUTCFullYear(), day.getUTCMonth() + months, 1)).toISOString().slice(0, 10);
+  }
+
+  function isSunday(date) {
+    return new Date(date).getUTCDay() === 0;
+  }
+
+  function isBookableDay(date) {
+    return date >= firstBookingDay && date <= lastBookingDay && !isSunday(date);
+  }
+
+  function renderCalendar(focusSelected) {
+    bookingMonthLabel.textContent = calendarMonthLabel.format(new Date(visibleMonth));
+    bookingPrevMonth.disabled = visibleMonth <= offsetMonth(firstBookingDay);
+    bookingNextMonth.disabled = visibleMonth >= offsetMonth(lastBookingDay);
+    const followingMonth = offsetMonth(visibleMonth, 1);
+    const gridStart = offsetDay(visibleMonth, -new Date(visibleMonth).getUTCDay());
+    const dayCount = Math.ceil((Date.parse(followingMonth) - Date.parse(gridStart)) / (7 * dayMs)) * 7;
+    let selectedButton;
+    const days = Array.from({ length: dayCount }, (_, index) => {
+      const date = offsetDay(gridStart, index);
+      const outside = date < visibleMonth || date >= followingMonth;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = outside ? 'booking-day booking-day--outside' : 'booking-day';
+      button.textContent = String(new Date(date).getUTCDate());
+      button.dataset.date = date;
+      button.setAttribute('aria-label', calendarDayLabel.format(new Date(date)));
+      button.setAttribute('aria-pressed', String(date === selectedDate));
+      if (date === calendarToday) button.setAttribute('aria-current', 'date');
+      if (date === selectedDate) selectedButton = button;
+      button.disabled = outside || !isBookableDay(date);
+      return button;
+    });
+    bookingDays.replaceChildren(...days);
+    if (focusSelected) selectedButton?.focus({ preventScroll: true });
+  }
+
+  function chooseDate(date, focusSelected = false) {
+    if (!date || !isBookableDay(date) || bookingForm.hidden || bookingFields.disabled) return;
+    selectedDate = date;
+    visibleMonth = offsetMonth(date);
+    const day = new Date(date);
+    bookingDayHeading.textContent = calendarWeekday.format(day) + ', ' + day.getUTCDate();
+    renderCalendar(focusSelected);
+    return loadSlots();
+  }
+
+  function changeMonth(direction) {
+    if (direction < 0 ? bookingPrevMonth.disabled : bookingNextMonth.disabled) return;
+    const month = offsetMonth(visibleMonth, direction);
+    const firstDay = month < firstBookingDay ? firstBookingDay : month;
+    const day = isSunday(firstDay) ? offsetDay(firstDay, 1) : firstDay;
+    const atBoundary = direction < 0 ? month === offsetMonth(firstBookingDay) : month === offsetMonth(lastBookingDay);
+    return chooseDate(day, atBoundary);
+  }
+
   function showBookingError(message = '') {
     bookingError.textContent = message;
     bookingError.hidden = !message;
@@ -178,11 +257,6 @@
       availableSlots.set(slot.start, slot);
       const text = document.createElement('span');
       text.textContent = hourLabel.format(new Date(slot.start));
-      if (previewMode) {
-        text.className = 'booking-preview-slot';
-        bookingSlots.append(text);
-        continue;
-      }
       const choice = document.createElement('label');
       choice.className = 'radio-option booking-slot';
       const radio = document.createElement('input');
@@ -200,17 +274,14 @@
   async function loadSlots({ preserveError = false } = {}) {
     if ((!previewMode && !bookingToken) || bookingInFlight || bookingUncertain) return;
     const version = ++slotRequestVersion;
-    const date = bookingDate.value;
+    const date = selectedDate;
     selectedSlot = '';
     availableSlots.clear();
     bookingSlots.replaceChildren();
+    bookingSlots.scrollTop = 0;
     bookingRetry.hidden = true;
     if (!preserveError) showBookingError();
     updateBookingControls();
-    if (!date || !bookingDate.checkValidity()) {
-      bookingStatus.textContent = 'Elige una fecha desde hoy para ver los horarios.';
-      return;
-    }
     bookingStatus.textContent = 'Buscando horarios…';
     const url = new URL(CRM);
     url.searchParams.set('action', 'agenda_slots');
@@ -230,15 +301,17 @@
   }
 
   function showBooking() {
-    const today = santiagoDate(new Date());
-    bookingDate.min = today;
-    if (!bookingDate.value || bookingDate.value < today) bookingDate.value = today;
+    calendarToday = santiagoDate(new Date());
+    firstBookingDay = isSunday(calendarToday) ? offsetDay(calendarToday, 1) : calendarToday;
+    const windowEnd = offsetDay(calendarToday, bookingWindowDays - 1);
+    lastBookingDay = isSunday(windowEnd) ? offsetDay(windowEnd, -1) : windowEnd;
     form.hidden = true;
     bookingForm.hidden = false;
     counter.textContent = previewMode ? 'Consulta de disponibilidad' : 'Solicitud recibida';
     label.textContent = 'Fecha y horario';
     bookingTitle.focus();
-    return loadSlots();
+    updateBookingControls();
+    return chooseDate(isBookableDay(selectedDate) ? selectedDate : firstBookingDay);
   }
 
   function meetUrl(value) {
@@ -367,7 +440,12 @@
     clearError();
   });
   form.addEventListener('change', clearError);
-  bookingDate.addEventListener('change', () => loadSlots());
+  bookingPrevMonth.addEventListener('click', () => changeMonth(-1));
+  bookingNextMonth.addEventListener('click', () => changeMonth(1));
+  bookingDays.addEventListener('click', event => {
+    const day = event.target.dataset?.date;
+    if (!event.target.disabled && day && day !== selectedDate) return chooseDate(day, true);
+  });
   bookingRetry.addEventListener('click', () => loadSlots());
   bookingSlots.addEventListener('change', event => {
     if (event.target.name !== 'slot_start' || bookingInFlight || bookingUncertain) return;

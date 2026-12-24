@@ -8,8 +8,8 @@
   <meta name="description" content="Aprende a comprender a tu perro como yo comprendo a Kala. Asesoría 1 a 1 con herramientas adaptadas a tu perro y a tu realidad.">
   <link rel="preload" href="assets/fonts/LoraVariable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/ManropeVariable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="easy-vsl-asesoria.css?v=20261224-02">
-  <script src="easy-vsl-asesoria.js?v=20261224-02" defer></script>
+  <link rel="stylesheet" href="easy-vsl-asesoria.css?v=20261224-03">
+  <script src="easy-vsl-asesoria.js?v=20261224-03" defer></script>
   <!-- Meta Pixel Code -->
   <script>
   if (new URLSearchParams(window.location.search).get('vista') !== 'agenda') {
@@ -152,14 +152,33 @@
         <form id="booking-form" novalidate hidden>
           <fieldset id="booking-fields" aria-labelledby="booking-title">
             <h3 class="step-title" id="booking-title" tabindex="-1">Elige un horario para conversar</h3>
-            <p class="step-description" id="booking-preview-note" hidden>Selecciona una fecha para consultar los horarios disponibles.</p>
-            <label for="booking-date">Fecha
-              <input id="booking-date" type="date" aria-describedby="booking-time-zone" required>
-            </label>
-            <p class="field-note" id="booking-time-zone">Los horarios están en hora de Santiago de Chile.</p>
-            <div class="booking-slots" id="booking-slots" role="group" aria-label="Horarios disponibles"></div>
-            <p class="field-note" id="booking-status" role="status"></p>
-            <button id="booking-retry" class="booking-retry" type="button" hidden>Volver a buscar horarios</button>
+            <p class="step-description" id="booking-preview-note" hidden>Puedes probar la selección de fecha y hora sin reservar.</p>
+            <div class="booking-calendar">
+              <div class="booking-calendar-month">
+                <div class="booking-month-nav">
+                  <button class="booking-month-button" id="booking-prev-month" type="button" aria-label="Mes anterior" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+                  </button>
+                  <h4 class="booking-month-label" id="booking-month-label" aria-live="polite"></h4>
+                  <button class="booking-month-button" id="booking-next-month" type="button" aria-label="Mes siguiente" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                  </button>
+                </div>
+                <div class="booking-weekdays" aria-hidden="true">
+                  <span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span>
+                </div>
+                <div class="booking-days" id="booking-days" role="group" aria-labelledby="booking-month-label"></div>
+              </div>
+              <div class="booking-calendar-times">
+                <h4 class="booking-day-heading" id="booking-day-heading"></h4>
+                <p class="field-note" id="booking-time-zone">Hora de Santiago de Chile</p>
+                <div class="booking-slots" id="booking-slots" role="group" aria-labelledby="booking-day-heading" aria-describedby="booking-time-zone"></div>
+                <div class="booking-slots-status">
+                  <p class="field-note" id="booking-status" role="status"></p>
+                  <button id="booking-retry" class="booking-retry" type="button" hidden>Volver a buscar horarios</button>
+                </div>
+              </div>
+            </div>
           </fieldset>
           <p class="form-error" id="booking-error" role="alert" hidden></p>
           <div class="form-navigation" id="booking-navigation">
