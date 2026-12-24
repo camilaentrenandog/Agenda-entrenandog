@@ -118,17 +118,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   margin: 0;
   color: var(--heading);
   font: 800 clamp(1.0625rem, 2vw, 1.3125rem)/1.25 var(--sans);
-  text-transform: capitalize;
 }
 
 .booking-month-label {
   text-align: center;
 }
 
+.booking-month-label::first-letter {
+  text-transform: uppercase;
+}
+
 .booking-day-heading {
   display: flex;
   align-items: center;
   min-height: 44px;
+  text-transform: capitalize;
 }
 
 .booking-month-button,
