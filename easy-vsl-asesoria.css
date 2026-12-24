@@ -78,6 +78,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .form-next:hover{background:linear-gradient(155deg,#f77540,#f15b32);box-shadow:inset 0 1px 0 rgb(255 255 255 / 30%),0 3px 7px rgb(131 50 19 / 18%)}
 .form-navigation button:disabled{background:#e9ede8;color:#596358;box-shadow:none;cursor:default}
 
+.booking-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.booking-slots:empty,.booking-slots+.field-note:empty{display:none}
+.application-card .booking-slot{align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.application-card .booking-slot input{margin:0}
+.booking-retry{justify-self:start;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fdfef9;color:var(--ink);font:700 14px/1.4 var(--sans);cursor:pointer}
+.booking-success{display:grid;justify-items:start;gap:14px;padding-bottom:24px;text-align:left}
+.booking-success p{font-size:15px;line-height:1.6}
+.booking-success a{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:10px 16px;border-radius:8px;font:700 15px/1.4 var(--sans);text-decoration:none}
+
 .easy-footer{padding:34px 20px 28px;color:var(--muted);font-size:12px;line-height:1.6}
 @media(max-width:1100px){
   .easy-hero::before,.easy-hero::after{width:60px;height:90px;opacity:.1}
@@ -113,7 +122,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   .form-navigation button{font-size:14px;padding-inline:8px}
   .application-progress{font-size:12px;gap:8px}
 }
-@media(max-width:520px){.form-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.form-grid{grid-template-columns:1fr}.booking-slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}.button:hover{transform:none}}
 @media(forced-colors:active){.easy-hero h1{background:none;color:CanvasText;-webkit-text-fill-color:CanvasText;filter:none}.form-next,.form-navigation{background:Canvas;color:CanvasText;border:1px solid ButtonText}}
 @media print{.skip-link,.easy-hero::before,.easy-hero::after{display:none}.easy-hero-copy,.easy-video-frame{width:100%}.easy-hero{padding-top:24px}.easy-hero h1{font-size:32px;background:none;color:#143d27;-webkit-text-fill-color:#143d27;filter:none}.easy-subtitle{font-size:16px}.easy-video-frame,.application-card{break-inside:avoid;box-shadow:none}}

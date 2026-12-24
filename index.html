@@ -8,9 +8,8 @@
   <meta name="description" content="Aprende a comprender a tu perro como yo comprendo a Kala. Asesoría 1 a 1 con herramientas adaptadas a tu perro y a tu realidad.">
   <link rel="preload" href="assets/fonts/LoraVariable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/ManropeVariable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="easy-vsl-asesoria.css?v=20261218-01">
-  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
-  <script src="easy-vsl-asesoria.js?v=20261218-01" defer></script>
+  <link rel="stylesheet" href="easy-vsl-asesoria.css?v=20261224-01">
+  <script src="easy-vsl-asesoria.js?v=20261224-01" defer></script>
   <!-- Meta Pixel Code -->
   <script>
   !function(f,b,e,v,n,t,s)
@@ -71,7 +70,6 @@
       <div class="application-card">
         <h2 id="application-title" class="visually-hidden">Solicitud de evaluación</h2>
         <div class="application-progress" aria-live="polite" aria-atomic="true"><span id="step-counter">Paso 1 de 5</span><span id="step-label">Tu situación</span></div>
-        <!-- La solicitud se guarda antes de abrir Calendly. -->
         <form id="evaluation-form" novalidate autocomplete="off">
           <fieldset data-form-step data-step-label="Tu situación" disabled>
             <legend class="visually-hidden">Tu situación</legend>
@@ -144,12 +142,34 @@
             <button id="previous-step" class="form-back" type="button" hidden disabled><span aria-hidden="true">←</span> Anterior</button>
             <button id="next-step" class="form-next" type="button" disabled>Siguiente <span aria-hidden="true">→</span></button>
           </div>
-                  <div class="hp" aria-hidden="true">
+          <div class="hp" aria-hidden="true">
             <label for="website">No completes este campo</label>
             <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
-</form>
-        <noscript><p class="field-note">Activa JavaScript para recorrer los pasos de este formulario de prueba.</p></noscript>
+        </form>
+        <form id="booking-form" novalidate hidden>
+          <fieldset id="booking-fields" aria-labelledby="booking-title">
+            <h3 class="step-title" id="booking-title" tabindex="-1">Elige un horario para conversar</h3>
+            <label for="booking-date">Fecha
+              <input id="booking-date" type="date" aria-describedby="booking-time-zone" required>
+            </label>
+            <p class="field-note" id="booking-time-zone">Los horarios están en hora de Santiago de Chile.</p>
+            <div class="booking-slots" id="booking-slots" role="group" aria-label="Horarios disponibles"></div>
+            <p class="field-note" id="booking-status" role="status"></p>
+            <button id="booking-retry" class="booking-retry" type="button" hidden>Volver a buscar horarios</button>
+          </fieldset>
+          <p class="form-error" id="booking-error" role="alert" hidden></p>
+          <div class="form-navigation">
+            <button id="booking-back" class="form-back" type="button"><span aria-hidden="true">←</span> Volver a tus datos</button>
+            <button id="booking-confirm" class="form-next" type="submit" disabled>Confirmar horario</button>
+          </div>
+        </form>
+        <section class="booking-success" id="booking-success" aria-labelledby="booking-success-title" hidden>
+          <h3 class="step-title" id="booking-success-title" tabindex="-1">Tu cita está confirmada</h3>
+          <p id="booking-when"></p>
+          <a class="form-next" id="booking-meet" href="#" target="_blank" rel="noopener noreferrer" hidden>Abrir Google Meet</a>
+        </section>
+        <noscript><p class="field-note">Activa JavaScript para completar el formulario y elegir tu horario.</p></noscript>
       </div>
     </section>
   </main>

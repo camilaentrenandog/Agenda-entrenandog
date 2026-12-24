@@ -1,0 +1,253 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
+
+const source = await readFile(new URL('../easy-vsl-asesoria.js', import.meta.url), 'utf8');
+const script = new vm.Script(source, { filename: 'easy-vsl-asesoria.js' });
+const zone = 'America/Santiago';
+const date = '2026-12-23';
+const slot = { start: '2026-12-24T01:40:00.000Z', end: '2026-12-24T02:10:00.000Z' };
+const alternate = { start: '2026-12-24T02:00:00.000Z', end: '2026-12-24T02:30:00.000Z' };
+const availability = (slots, day = date) => ({ ok: true, date: day, time_zone: zone, slots });
+
+class Element {
+  constructor() {
+    this.children = [];
+    this.listeners = new Map();
+    this.value = '';
+    this.textContent = '';
+    this.hidden = false;
+    this.disabled = false;
+    this.title = { focus() {} };
+  }
+
+  addEventListener(type, listener) { this.listeners.set(type, listener); }
+  dispatch(type, target = this) {
+    return this.listeners.get(type)?.({ target, preventDefault() {} });
+  }
+  append(...elements) { this.children.push(...elements); }
+  replaceChildren(...elements) { this.children = elements; }
+  querySelector(selector) {
+    return selector === '.step-title' ? this.title : this.children[0]?.children[0];
+  }
+  querySelectorAll() { return []; }
+  checkValidity() { return true; }
+  contains() { return false; }
+  focus() { this.focused = true; }
+}
+
+function startApp(handle) {
+  const ids = [
+    'evaluation-form', 'next-step', 'previous-step', 'step-counter', 'step-label', 'form-error', 'tutor-phone',
+    'booking-form', 'booking-fields', 'booking-title', 'booking-date', 'booking-slots', 'booking-status',
+    'booking-error', 'booking-retry', 'booking-back', 'booking-confirm', 'booking-success',
+    'booking-success-title', 'booking-when', 'booking-meet',
+  ];
+  const elements = new Map(ids.map(id => [id, new Element()]));
+  const get = id => elements.get(id);
+  const steps = Array.from({ length: 5 }, (_, index) => Object.assign(new Element(), { dataset: { stepLabel: 'Paso ' + (index + 1) } }));
+  const fields = [
+    { name: 'nombre', type: 'text', value: 'Tutor de prueba' },
+    { name: 'email', type: 'email', value: 'tutor@example.invalid' },
+    { name: 'ayuda_previa', type: 'radio', value: 'si', checked: true },
+  ];
+  get('evaluation-form').querySelectorAll = selector => {
+    if (selector === '[data-form-step]') return steps;
+    if (selector === 'input[name], textarea[name], select[name]') return fields;
+    return [];
+  };
+  get('booking-form').hidden = true;
+  get('booking-success').hidden = true;
+  const calls = [];
+  const leads = [];
+  let sequence = 0;
+  const context = vm.createContext({
+    URL,
+    Date: class extends Date {
+      constructor(...args) { super(...(args.length ? args : ['2026-12-24T01:30:00.000Z'])); }
+      static now() { return Date.parse('2026-12-24T01:30:10.000Z'); }
+    },
+    document: {
+      querySelector: selector => get(selector.slice(1)),
+      querySelectorAll: () => [],
+      createElement: () => new Element(),
+    },
+    window: {
+      crypto: { randomUUID: () => 'record-' + ++sequence },
+      fbq: (...args) => leads.push(args),
+    },
+    fetch: async (url, options = {}) => {
+      const call = {
+        url: new URL(url),
+        payload: options.body ? JSON.parse(options.body) : null,
+        options,
+      };
+      calls.push(call);
+      const data = await handle(call);
+      return { ok: true, json: async () => data };
+    },
+  });
+  script.runInContext(context);
+
+  return {
+    get, fields, calls, leads,
+    finishForm: async () => {
+      for (let step = 0; step < steps.length; ++step) await get('next-step').dispatch('click');
+      await new Promise(resolve => setImmediate(resolve));
+    },
+    choose: async start => {
+      const input = get('booking-slots').children.map(choice => choice.children[0]).find(radio => radio.value === start);
+      assert.ok(input, 'slot is rendered');
+      await get('booking-slots').dispatch('change', input);
+    },
+    book: () => get('booking-form').dispatch('submit'),
+    setDate: day => {
+      get('booking-date').value = day;
+      return get('booking-date').dispatch('change');
+    },
+  };
+}
+
+test('the public VSL has its own booking view and no third-party scheduler script', async () => {
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(html + source, /calendly/i);
+  assert.match(html, /id="booking-form"[^>]*hidden/);
+  assert.match(html, /id="booking-success"[^>]*hidden/);
+});
+
+test('the form opens local-time availability and sends exactly one Meta Lead after the booking acknowledgment', async () => {
+  let confirm;
+  const response = new Promise(resolve => { confirm = resolve; });
+  const app = startApp(call => {
+    if (!call.payload) return availability([slot]);
+    if (call.payload.action === 'agenda_book') return response;
+    return { ok: true, booking_token: 'session-a' };
+  });
+  await app.finishForm();
+  assert.equal(app.get('booking-form').hidden, false);
+  assert.equal(app.get('booking-date').min, date);
+  assert.equal(app.get('booking-date').value, date, 'Santiago is still on the previous calendar day');
+  assert.equal(app.calls[0].payload.origen, 'landing-agenda');
+  assert.equal(app.calls[1].url.searchParams.get('action'), 'agenda_slots');
+  assert.equal(app.calls[1].url.searchParams.get('date'), date);
+  assert.equal(app.get('booking-slots').children[0].children[1].textContent, '22:40');
+  assert.equal(app.leads.length, 0);
+
+  await app.choose(slot.start);
+  const submit = app.book();
+  await app.book();
+  assert.equal(app.leads.length, 0);
+  assert.equal(app.calls.length, 3);
+  assert.deepEqual(app.calls[2].payload, { action: 'agenda_book', booking_token: 'session-a', slot_start: slot.start, request_id: 'record-2' });
+  assert.equal(app.calls[2].options.headers, undefined, 'POST must not introduce a CORS preflight');
+  confirm({ ok: true, booking: { ...slot, time_zone: zone, meet_url: 'https://meet.google.com/aaa-bbbb-ccc' } });
+  await submit;
+  assert.equal(app.get('booking-success').hidden, false);
+  assert.match(app.get('booking-when').textContent, /22:40 a 23:10/);
+  assert.equal(app.get('booking-meet').href, 'https://meet.google.com/aaa-bbbb-ccc');
+  assert.equal(app.leads.length, 1);
+  assert.equal(app.leads[0][1], 'Lead');
+  assert.equal(app.leads[0][3].eventID, 'edog-lead-agenda-record-1');
+});
+
+test('definitive conflicts refresh availability and uncertain confirmation reuses its original request', async () => {
+  let lookups = 0;
+  let bookings = 0;
+  const app = startApp(call => {
+    if (!call.payload) return availability(++lookups === 1 ? [slot] : [alternate]);
+    if (call.payload.action !== 'agenda_book') return { ok: true, booking_token: 'session-b' };
+    if (++bookings === 1) return { ok: false, code: 'SLOT_UNAVAILABLE' };
+    if (bookings === 2) return { ok: false, code: 'BOOKING_SYNC_PENDING' };
+    return { ok: true, booking: { ...alternate, time_zone: zone, meet_url: 'https://example.invalid/fake-meet' } };
+  });
+  await app.finishForm();
+  await app.choose(slot.start);
+  await app.book();
+  assert.equal(lookups, 2);
+  assert.match(app.get('booking-error').textContent, /ocupar/);
+  assert.equal(app.leads.length, 0);
+  await app.choose(alternate.start);
+  await app.book();
+  assert.equal(app.get('booking-back').disabled, true);
+  assert.equal(app.get('booking-fields').disabled, true);
+  assert.equal(app.get('booking-confirm').disabled, false);
+  assert.equal(app.get('booking-confirm').textContent, 'Verificar confirmación');
+  assert.equal(app.leads.length, 0);
+  await app.book();
+
+  const sentBookings = app.calls.filter(call => call.payload?.action === 'agenda_book');
+  assert.notEqual(sentBookings[0].payload.request_id, sentBookings[1].payload.request_id);
+  assert.deepEqual(sentBookings[1].payload, sentBookings[2].payload);
+  assert.equal(app.get('booking-meet').hidden, true, 'reject non-Meet provider URLs');
+  assert.equal(app.leads.length, 1);
+});
+
+test('returning to the form preserves answers and submit ID, and old availability cannot override a newer date', async () => {
+  let delayed;
+  const next = '2026-12-24';
+  const after = '2026-12-25';
+  const app = startApp(call => {
+    if (call.payload) return { ok: true, booking_token: 'session-retained' };
+    const day = call.url.searchParams.get('date');
+    if (day === next) return new Promise(resolve => { delayed = resolve; });
+    return availability(day === date ? [slot] : [], day);
+  });
+  await app.finishForm();
+  await app.get('booking-back').dispatch('click');
+  assert.equal(app.get('evaluation-form').hidden, false);
+  assert.equal(app.fields[0].value, 'Tutor de prueba');
+  await app.get('next-step').dispatch('click');
+  const submissions = app.calls.filter(call => call.payload);
+  assert.equal(submissions[0].payload.submission_id, submissions[1].payload.submission_id);
+  assert.equal(submissions[0].payload.submitted_at, submissions[1].payload.submitted_at);
+
+  const slow = app.setDate(next);
+  await app.setDate(after);
+  delayed(availability([], next));
+  await slow;
+  assert.equal(app.get('booking-date').value, after);
+  assert.match(app.get('booking-status').textContent, /No hay horarios/);
+  assert.equal(app.leads.length, 0);
+});
+
+test('a response without a booking token leaves the submitted information editable', async () => {
+  const app = startApp(() => ({ ok: true }));
+  await app.finishForm();
+  assert.equal(app.get('evaluation-form').hidden, false);
+  assert.equal(app.get('booking-form').hidden, true);
+  assert.equal(app.fields[1].value, 'tutor@example.invalid');
+  assert.match(app.get('form-error').textContent, /habilitar la reserva/);
+  assert.equal(app.calls.length, 1);
+  assert.equal(app.leads.length, 0);
+});
+
+test('an expired pending token renews the same registration and displays the original confirmed time from Calendar', async () => {
+  let submissions = 0;
+  let bookings = 0;
+  const app = startApp(call => {
+    if (!call.payload) return availability([alternate]);
+    if (call.payload.action !== 'agenda_book') {
+      return { ok: true, booking_token: 'session-' + ++submissions };
+    }
+    if (++bookings === 1) return { ok: false, code: 'BOOKING_SYNC_PENDING' };
+    if (bookings === 2) return { ok: false, code: 'BOOKING_TOKEN_INVALID' };
+    return { ok: true, booking: { ...slot, time_zone: zone, meet_url: 'https://meet.google.com/aaa-bbbb-ccc' } };
+  });
+  await app.finishForm();
+  await app.choose(alternate.start);
+  await app.book();
+  assert.equal(app.leads.length, 0);
+  await app.book();
+
+  const formRequests = app.calls.filter(call => call.payload && !call.payload.action);
+  assert.equal(formRequests.length, 2);
+  assert.deepEqual(formRequests[0].payload, formRequests[1].payload);
+  const sentBookings = app.calls.filter(call => call.payload?.action === 'agenda_book');
+  assert.deepEqual(sentBookings.map(call => call.payload.booking_token), ['session-1', 'session-1', 'session-2']);
+  assert.equal(new Set(sentBookings.map(call => call.payload.request_id)).size, 1);
+  assert.equal(app.get('booking-success-title').textContent, 'Ya tienes una cita confirmada');
+  assert.match(app.get('booking-when').textContent, /22:40 a 23:10/);
+  assert.equal(app.leads.length, 1);
+  assert.equal(app.leads[0][3].eventID, 'edog-lead-agenda-record-1');
+});

@@ -9,8 +9,26 @@
   const label = document.querySelector('#step-label');
   const error = document.querySelector('#form-error');
   const phone = document.querySelector('#tutor-phone');
-  const calendly = 'https://calendly.com/camilalopezbennett/30min';
+  const bookingForm = document.querySelector('#booking-form');
+  const bookingFields = document.querySelector('#booking-fields');
+  const bookingTitle = document.querySelector('#booking-title');
+  const bookingDate = document.querySelector('#booking-date');
+  const bookingSlots = document.querySelector('#booking-slots');
+  const bookingStatus = document.querySelector('#booking-status');
+  const bookingError = document.querySelector('#booking-error');
+  const bookingRetry = document.querySelector('#booking-retry');
+  const bookingBack = document.querySelector('#booking-back');
+  const bookingConfirm = document.querySelector('#booking-confirm');
+  const bookingSuccess = document.querySelector('#booking-success');
+  const bookingSuccessTitle = document.querySelector('#booking-success-title');
+  const bookingWhen = document.querySelector('#booking-when');
+  const bookingMeet = document.querySelector('#booking-meet');
+  const timeZone = 'America/Santiago';
+  const dayParts = new Intl.DateTimeFormat('en', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' });
+  const dayLabel = new Intl.DateTimeFormat('es-CL', { timeZone, dateStyle: 'full' });
+  const hourLabel = new Intl.DateTimeFormat('es-CL', { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   let current = 0;
+  let submitting = false;
 
   function clearError() {
     error.hidden = true;
@@ -69,12 +87,17 @@
     return false;
   }
 
-  // Antes vivía en contacto@casascad.com; ahora en cursos.entrenandog@gmail.com.
   const CRM = 'https://script.google.com/macros/s/AKfycbwi3vx0pI7359ygvN1M6Eu9ItIA_Dsi6mbUScy42HDQqw3kbWzsB4wD9F_yYjpnU4CF/exec';
   const abierto = Date.now();
-  // Se guardan afuera de enviar() para que, cuando Calendly confirme el
-  // agendamiento, el listener de abajo sepa quién fue y qué respondió.
   let datosEnviados = null;
+  let lastSubmission = null;
+  let bookingToken = '';
+  let slotRequestVersion = 0;
+  let selectedSlot = '';
+  let bookingInFlight = false;
+  let bookingUncertain = false;
+  const availableSlots = new Map();
+  const bookingRequests = new Map();
 
   function recolectarDatos() {
     // FormData ignora los campos deshabilitados, y acá todos los pasos menos el
@@ -87,64 +110,242 @@
         datos[campo.name] = campo.value;
       }
     });
-    datos.ms = Date.now() - abierto;
     datos.origen = 'landing-agenda';
     return datos;
   }
 
-  async function enviar(datos) {
-    // Se envía como texto plano a propósito: evita el preflight CORS que
-    // Apps Script no responde.
-    const respuesta = await fetch(CRM, { method: 'POST', body: JSON.stringify(datos) });
-    const cuerpo = await respuesta.json();
-    if (!cuerpo.ok) throw new Error(cuerpo.error || 'No se pudo guardar');
+  function makeId() {
+    if (typeof window.crypto?.randomUUID === 'function') return window.crypto.randomUUID();
+    return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
   }
 
-  // Cliente potencial: se dispara solo cuando Calendly confirma que la
-  // persona eligió hora de verdad, no cuando solo abre el widget.
+  async function request(url, options) {
+    const response = await fetch(url, options);
+    const body = await response.json();
+    if (!response.ok || body?.ok !== true) {
+      throw Object.assign(new Error(body?.error || 'No se pudo completar la solicitud.'), { code: body?.code });
+    }
+    return body;
+  }
+
+  function post(datos) {
+    // Se envía como texto plano a propósito: evita el preflight CORS que
+    // Apps Script no responde.
+    return request(CRM, { method: 'POST', body: JSON.stringify(datos) });
+  }
+
   function avisarClientePotencial() {
-    if (!window.fbq || !datosEnviados) return;
-    fbq('track', 'Lead', {
+    if (typeof window.fbq !== 'function' || !datosEnviados) return;
+    window.fbq('track', 'Lead', {
       landing: 'landing-agenda',
       busco_ayuda_antes: datosEnviados.ayuda_previa || '',
       contexto: datosEnviados.contexto || '',
       comportamiento: datosEnviados.comportamiento || '',
       compromiso: datosEnviados.compromiso || ''
-    }, { eventID: window.ENTRENANDOG_EVENT_ID('lead-agenda') });
+    }, { eventID: 'edog-lead-agenda-' + datosEnviados.submission_id });
   }
 
-  window.addEventListener('message', event => {
-    if (event.origin !== 'https://calendly.com') return;
-    if (event.data && event.data.event === 'calendly.event_scheduled') avisarClientePotencial();
-  });
+  function santiagoDate(date) {
+    const parts = Object.fromEntries(dayParts.formatToParts(date).map(({ type, value }) => [type, value]));
+    return parts.year + '-' + parts.month + '-' + parts.day;
+  }
+
+  function showBookingError(message = '') {
+    bookingError.textContent = message;
+    bookingError.hidden = !message;
+  }
+
+  function updateBookingControls() {
+    bookingFields.disabled = bookingInFlight || bookingUncertain || !bookingToken;
+    bookingBack.disabled = bookingInFlight || bookingUncertain;
+    bookingConfirm.disabled = bookingInFlight || !bookingToken || !availableSlots.has(selectedSlot);
+    bookingConfirm.textContent = bookingInFlight ? 'Confirmando…'
+      : bookingUncertain ? 'Verificar confirmación' : 'Confirmar horario';
+  }
+
+  function renderSlots(slots, date) {
+    const validSlots = slots.filter(slot => {
+      if (typeof slot?.start !== 'string' || typeof slot?.end !== 'string') return false;
+      const start = new Date(slot.start);
+      return Number.isFinite(start.getTime()) && santiagoDate(start) === date && start < new Date(slot.end);
+    }).sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+
+    for (const slot of validSlots) {
+      if (availableSlots.has(slot.start)) continue;
+      availableSlots.set(slot.start, slot);
+      const choice = document.createElement('label');
+      choice.className = 'radio-option booking-slot';
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = 'slot_start';
+      radio.value = slot.start;
+      const text = document.createElement('span');
+      text.textContent = hourLabel.format(new Date(slot.start));
+      choice.append(radio, text);
+      bookingSlots.append(choice);
+    }
+    const count = availableSlots.size;
+    bookingStatus.textContent = count === 0 ? 'No hay horarios disponibles para este día. Prueba otra fecha.'
+      : count === 1 ? 'Un horario disponible.' : count + ' horarios disponibles.';
+  }
+
+  async function loadSlots({ preserveError = false } = {}) {
+    if (!bookingToken || bookingInFlight || bookingUncertain) return;
+    const version = ++slotRequestVersion;
+    const date = bookingDate.value;
+    selectedSlot = '';
+    availableSlots.clear();
+    bookingSlots.replaceChildren();
+    bookingRetry.hidden = true;
+    if (!preserveError) showBookingError();
+    updateBookingControls();
+    if (!date || !bookingDate.checkValidity()) {
+      bookingStatus.textContent = 'Elige una fecha desde hoy para ver los horarios.';
+      return;
+    }
+    bookingStatus.textContent = 'Buscando horarios…';
+    const url = new URL(CRM);
+    url.searchParams.set('action', 'agenda_slots');
+    url.searchParams.set('date', date);
+    try {
+      const result = await request(url, { cache: 'no-store' });
+      if (version !== slotRequestVersion) return;
+      if (result.time_zone !== timeZone || result.date !== date || !Array.isArray(result.slots)) throw new Error();
+      renderSlots(result.slots, date);
+      if (preserveError && availableSlots.size) bookingSlots.querySelector('input')?.focus();
+    } catch {
+      if (version !== slotRequestVersion) return;
+      bookingStatus.textContent = 'No pudimos consultar los horarios. Tus datos siguen guardados.';
+      bookingRetry.hidden = false;
+    }
+  }
+
+  function showBooking() {
+    const today = santiagoDate(new Date());
+    bookingDate.min = today;
+    if (!bookingDate.value || bookingDate.value < today) bookingDate.value = today;
+    form.hidden = true;
+    bookingForm.hidden = false;
+    counter.textContent = 'Solicitud recibida';
+    label.textContent = 'Fecha y horario';
+    bookingTitle.focus();
+    return loadSlots();
+  }
+
+  function meetUrl(value) {
+    try {
+      const url = new URL(value);
+      if (url.protocol === 'https:' && url.hostname === 'meet.google.com' && !url.username && !url.password) return url.href;
+    } catch {
+      // Una reserva confirmada puede llegar sin enlace de Meet.
+    }
+    return '';
+  }
+
+  async function reserveSlot(start, requestId) {
+    const send = () => post({ action: 'agenda_book', booking_token: bookingToken, slot_start: start, request_id: requestId });
+    try {
+      return await send();
+    } catch (failure) {
+      if (failure.code !== 'BOOKING_TOKEN_INVALID' || !datosEnviados) throw failure;
+      const refreshed = await post(datosEnviados);
+      if (typeof refreshed.booking_token !== 'string' || !refreshed.booking_token.trim()) throw failure;
+      bookingToken = refreshed.booking_token;
+      return send();
+    }
+  }
+
+  async function confirmBooking(event) {
+    event.preventDefault();
+    const slot = availableSlots.get(selectedSlot);
+    if (!bookingToken || !slot || bookingInFlight || bookingForm.hidden) return;
+    let requestId = bookingRequests.get(slot.start);
+    if (!requestId) {
+      requestId = makeId();
+      bookingRequests.set(slot.start, requestId);
+    }
+    bookingInFlight = true;
+    showBookingError();
+    updateBookingControls();
+    try {
+      const result = await reserveSlot(slot.start, requestId);
+      const booking = result.booking;
+      if (!booking || booking.time_zone !== timeZone
+          || !(Date.parse(booking.end) > Date.parse(booking.start))) throw new Error();
+      const start = new Date(booking.start);
+      if (start.getTime() !== Date.parse(slot.start)) bookingSuccessTitle.textContent = 'Ya tienes una cita confirmada';
+      bookingWhen.textContent = dayLabel.format(start) + ' · ' + hourLabel.format(start) + ' a '
+        + hourLabel.format(new Date(booking.end)) + ' · hora de Santiago de Chile.';
+      const url = meetUrl(booking.meet_url);
+      bookingMeet.hidden = !url;
+      if (url) bookingMeet.href = url;
+      bookingForm.hidden = true;
+      bookingSuccess.hidden = false;
+      counter.textContent = 'Reserva confirmada';
+      label.textContent = '';
+      bookingSuccessTitle.focus();
+    } catch (failure) {
+      bookingInFlight = false;
+      const previouslyUncertain = bookingUncertain;
+      bookingUncertain = false;
+      if (failure.code === 'SLOT_UNAVAILABLE') {
+        showBookingError('Ese horario se acaba de ocupar. Elige otro.');
+        return loadSlots({ preserveError: true });
+      }
+      if (failure.code === 'BOOKING_TOKEN_INVALID' && !previouslyUncertain) {
+        bookingToken = '';
+        showBookingError('Tu sesión para reservar venció. Vuelve a tus datos y envía la solicitud de nuevo.');
+      } else if (failure.code === 'BOOKING_UNAVAILABLE' && !previouslyUncertain) {
+        showBookingError('La agenda no está disponible por ahora. Puedes volver a intentar con este horario.');
+      } else {
+        bookingUncertain = true;
+        showBookingError('Todavía no podemos confirmar el resultado. Verifica este mismo horario antes de elegir otro.');
+      }
+      updateBookingControls();
+      return;
+    }
+    avisarClientePotencial();
+  }
 
   async function advance() {
-    if (!validateStep()) return;
+    if (submitting || form.hidden || !validateStep()) return;
     if (current < steps.length - 1) {
       showStep(current + 1);
       return;
     }
+    submitting = true;
+    steps[current].disabled = true;
     next.disabled = true;
+    previous.disabled = true;
     next.textContent = 'Enviando…';
     try {
       const datos = recolectarDatos();
-      await enviar(datos);
+      const fingerprint = JSON.stringify(datos);
+      if (fingerprint !== lastSubmission?.fingerprint) {
+        lastSubmission = { fingerprint, submission_id: makeId(), submitted_at: new Date().toISOString() };
+        bookingRequests.clear();
+      }
+      datos.ms = Date.now() - abierto;
+      datos.submission_id = lastSubmission.submission_id;
+      datos.submitted_at = lastSubmission.submitted_at;
+      const result = await post(datos);
+      if (typeof result.booking_token !== 'string' || !result.booking_token.trim()) {
+        throw new Error('No pudimos habilitar la reserva. Tus respuestas siguen aquí. Inténtalo de nuevo.');
+      }
+      bookingToken = result.booking_token;
       datosEnviados = datos;
-      next.textContent = 'Enviado';
-      // Se abre embebido (no se sale de entrenandog.cl): así se puede
-      // escuchar el mensaje de Calendly cuando confirme la hora. Si el
-      // widget no alcanzó a cargar, se cae al redirect de siempre.
-      if (window.Calendly) window.Calendly.initPopupWidget({ url: calendly });
-      else window.location.assign(calendly);
+      showBooking();
     } catch (fallo) {
       error.textContent = fallo.message && fallo.message !== 'Failed to fetch'
         ? fallo.message
         : 'No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo otra vez.';
       error.hidden = false;
       next.innerHTML = 'Reintentar <span aria-hidden="true">→</span>';
-      console.error(fallo);
     } finally {
+      submitting = false;
+      steps[current].disabled = false;
       next.disabled = false;
+      previous.disabled = current === 0;
     }
   }
 
@@ -156,6 +357,21 @@
     clearError();
   });
   form.addEventListener('change', clearError);
+  bookingDate.addEventListener('change', () => loadSlots());
+  bookingRetry.addEventListener('click', () => loadSlots());
+  bookingSlots.addEventListener('change', event => {
+    if (event.target.name !== 'slot_start' || bookingInFlight || bookingUncertain) return;
+    selectedSlot = event.target.value;
+    showBookingError();
+    updateBookingControls();
+  });
+  bookingBack.addEventListener('click', () => {
+    if (bookingInFlight || bookingUncertain) return;
+    ++slotRequestVersion;
+    bookingForm.hidden = true;
+    showStep(steps.length - 1);
+  });
+  bookingForm.addEventListener('submit', confirmBooking);
   showStep(0, false);
 })();
 
