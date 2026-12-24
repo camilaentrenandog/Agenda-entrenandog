@@ -8,10 +8,11 @@
   <meta name="description" content="Aprende a comprender a tu perro como yo comprendo a Kala. Asesoría 1 a 1 con herramientas adaptadas a tu perro y a tu realidad.">
   <link rel="preload" href="assets/fonts/LoraVariable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/ManropeVariable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="easy-vsl-asesoria.css?v=20261224-01">
-  <script src="easy-vsl-asesoria.js?v=20261224-01" defer></script>
+  <link rel="stylesheet" href="easy-vsl-asesoria.css?v=20261224-02">
+  <script src="easy-vsl-asesoria.js?v=20261224-02" defer></script>
   <!-- Meta Pixel Code -->
   <script>
+  if (new URLSearchParams(window.location.search).get('vista') !== 'agenda') {
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
   n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -34,6 +35,7 @@
   // 'landing' distingue de qué página viene el PageView: en Meta vas a poder
   // filtrar o segmentar anuncios por esta landing en particular.
   fbq('track', 'PageView', { landing: 'landing-agenda' }, { eventID: window.ENTRENANDOG_EVENT_ID('pageview') });
+  }
   </script>
   <noscript><img height="1" width="1" style="display:none"
   src="https://www.facebook.com/tr?id=1475128477623266&ev=PageView&noscript=1"
@@ -150,6 +152,7 @@
         <form id="booking-form" novalidate hidden>
           <fieldset id="booking-fields" aria-labelledby="booking-title">
             <h3 class="step-title" id="booking-title" tabindex="-1">Elige un horario para conversar</h3>
+            <p class="step-description" id="booking-preview-note" hidden>Selecciona una fecha para consultar los horarios disponibles.</p>
             <label for="booking-date">Fecha
               <input id="booking-date" type="date" aria-describedby="booking-time-zone" required>
             </label>
@@ -159,7 +162,7 @@
             <button id="booking-retry" class="booking-retry" type="button" hidden>Volver a buscar horarios</button>
           </fieldset>
           <p class="form-error" id="booking-error" role="alert" hidden></p>
-          <div class="form-navigation">
+          <div class="form-navigation" id="booking-navigation">
             <button id="booking-back" class="form-back" type="button"><span aria-hidden="true">←</span> Volver a tus datos</button>
             <button id="booking-confirm" class="form-next" type="submit" disabled>Confirmar horario</button>
           </div>

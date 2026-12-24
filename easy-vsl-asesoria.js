@@ -1,6 +1,7 @@
 (() => {
   const form = document.querySelector('#evaluation-form');
   if (!form) return;
+  const previewMode = new URLSearchParams(window.location.search).get('vista') === 'agenda';
 
   const steps = [...form.querySelectorAll('[data-form-step]')];
   const next = document.querySelector('#next-step');
@@ -12,6 +13,8 @@
   const bookingForm = document.querySelector('#booking-form');
   const bookingFields = document.querySelector('#booking-fields');
   const bookingTitle = document.querySelector('#booking-title');
+  const bookingPreviewNote = document.querySelector('#booking-preview-note');
+  const bookingNavigation = document.querySelector('#booking-navigation');
   const bookingDate = document.querySelector('#booking-date');
   const bookingSlots = document.querySelector('#booking-slots');
   const bookingStatus = document.querySelector('#booking-status');
@@ -156,9 +159,9 @@
   }
 
   function updateBookingControls() {
-    bookingFields.disabled = bookingInFlight || bookingUncertain || !bookingToken;
+    bookingFields.disabled = !previewMode && (bookingInFlight || bookingUncertain || !bookingToken);
     bookingBack.disabled = bookingInFlight || bookingUncertain;
-    bookingConfirm.disabled = bookingInFlight || !bookingToken || !availableSlots.has(selectedSlot);
+    bookingConfirm.disabled = previewMode || bookingInFlight || !bookingToken || !availableSlots.has(selectedSlot);
     bookingConfirm.textContent = bookingInFlight ? 'Confirmando…'
       : bookingUncertain ? 'Verificar confirmación' : 'Confirmar horario';
   }
@@ -173,14 +176,19 @@
     for (const slot of validSlots) {
       if (availableSlots.has(slot.start)) continue;
       availableSlots.set(slot.start, slot);
+      const text = document.createElement('span');
+      text.textContent = hourLabel.format(new Date(slot.start));
+      if (previewMode) {
+        text.className = 'booking-preview-slot';
+        bookingSlots.append(text);
+        continue;
+      }
       const choice = document.createElement('label');
       choice.className = 'radio-option booking-slot';
       const radio = document.createElement('input');
       radio.type = 'radio';
       radio.name = 'slot_start';
       radio.value = slot.start;
-      const text = document.createElement('span');
-      text.textContent = hourLabel.format(new Date(slot.start));
       choice.append(radio, text);
       bookingSlots.append(choice);
     }
@@ -190,7 +198,7 @@
   }
 
   async function loadSlots({ preserveError = false } = {}) {
-    if (!bookingToken || bookingInFlight || bookingUncertain) return;
+    if ((!previewMode && !bookingToken) || bookingInFlight || bookingUncertain) return;
     const version = ++slotRequestVersion;
     const date = bookingDate.value;
     selectedSlot = '';
@@ -215,7 +223,8 @@
       if (preserveError && availableSlots.size) bookingSlots.querySelector('input')?.focus();
     } catch {
       if (version !== slotRequestVersion) return;
-      bookingStatus.textContent = 'No pudimos consultar los horarios. Tus datos siguen guardados.';
+      bookingStatus.textContent = previewMode ? 'No pudimos consultar los horarios.'
+        : 'No pudimos consultar los horarios. Tus datos siguen guardados.';
       bookingRetry.hidden = false;
     }
   }
@@ -226,7 +235,7 @@
     if (!bookingDate.value || bookingDate.value < today) bookingDate.value = today;
     form.hidden = true;
     bookingForm.hidden = false;
-    counter.textContent = 'Solicitud recibida';
+    counter.textContent = previewMode ? 'Consulta de disponibilidad' : 'Solicitud recibida';
     label.textContent = 'Fecha y horario';
     bookingTitle.focus();
     return loadSlots();
@@ -257,6 +266,7 @@
 
   async function confirmBooking(event) {
     event.preventDefault();
+    if (previewMode) return;
     const slot = availableSlots.get(selectedSlot);
     if (!bookingToken || !slot || bookingInFlight || bookingForm.hidden) return;
     let requestId = bookingRequests.get(slot.start);
@@ -308,7 +318,7 @@
   }
 
   async function advance() {
-    if (submitting || form.hidden || !validateStep()) return;
+    if (previewMode || submitting || form.hidden || !validateStep()) return;
     if (current < steps.length - 1) {
       showStep(current + 1);
       return;
@@ -366,13 +376,20 @@
     updateBookingControls();
   });
   bookingBack.addEventListener('click', () => {
-    if (bookingInFlight || bookingUncertain) return;
+    if (previewMode || bookingInFlight || bookingUncertain) return;
     ++slotRequestVersion;
     bookingForm.hidden = true;
     showStep(steps.length - 1);
   });
   bookingForm.addEventListener('submit', confirmBooking);
-  showStep(0, false);
+  if (previewMode) {
+    bookingTitle.textContent = 'Vista previa de la agenda';
+    bookingPreviewNote.hidden = false;
+    bookingNavigation.hidden = true;
+    showBooking();
+  } else {
+    showStep(0, false);
+  }
 })();
 
 // El reproductor de YouTube se carga solo al hacer clic: el hero no paga su peso al abrir.

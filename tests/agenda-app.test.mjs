@@ -37,10 +37,10 @@ class Element {
   focus() { this.focused = true; }
 }
 
-function startApp(handle) {
+function startApp(handle, { preview = false } = {}) {
   const ids = [
     'evaluation-form', 'next-step', 'previous-step', 'step-counter', 'step-label', 'form-error', 'tutor-phone',
-    'booking-form', 'booking-fields', 'booking-title', 'booking-date', 'booking-slots', 'booking-status',
+    'booking-form', 'booking-fields', 'booking-title', 'booking-preview-note', 'booking-navigation', 'booking-date', 'booking-slots', 'booking-status',
     'booking-error', 'booking-retry', 'booking-back', 'booking-confirm', 'booking-success',
     'booking-success-title', 'booking-when', 'booking-meet',
   ];
@@ -63,7 +63,7 @@ function startApp(handle) {
   const leads = [];
   let sequence = 0;
   const context = vm.createContext({
-    URL,
+    URL, URLSearchParams,
     Date: class extends Date {
       constructor(...args) { super(...(args.length ? args : ['2026-12-24T01:30:00.000Z'])); }
       static now() { return Date.parse('2026-12-24T01:30:10.000Z'); }
@@ -74,6 +74,7 @@ function startApp(handle) {
       createElement: () => new Element(),
     },
     window: {
+      location: { search: preview ? '?vista=agenda' : '' },
       crypto: { randomUUID: () => 'record-' + ++sequence },
       fbq: (...args) => leads.push(args),
     },
@@ -114,6 +115,35 @@ test('the public VSL has its own booking view and no third-party scheduler scrip
   assert.doesNotMatch(html + source, /calendly/i);
   assert.match(html, /id="booking-form"[^>]*hidden/);
   assert.match(html, /id="booking-success"[^>]*hidden/);
+});
+
+test('preview shows read-only availability immediately and never submits or loads Meta', async () => {
+  const app = startApp(call => {
+    assert.equal(call.payload, null, 'preview must never send data');
+    assert.equal(call.url.searchParams.get('action'), 'agenda_slots');
+    const requested = call.url.searchParams.get('date');
+    return availability(requested === date ? [slot] : [], requested);
+  }, { preview: true });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(app.get('evaluation-form').hidden, true);
+  assert.equal(app.get('booking-form').hidden, false);
+  assert.equal(app.get('booking-fields').disabled, false);
+  assert.equal(app.get('booking-navigation').hidden, true);
+  assert.equal(app.get('booking-preview-note').hidden, false);
+  assert.equal(app.get('booking-slots').children[0].textContent, '22:40');
+  await app.setDate('2026-12-24');
+  await app.book();
+  await app.get('evaluation-form').dispatch('submit');
+  await app.get('booking-back').dispatch('click');
+  assert.equal(app.calls.length, 2);
+  assert.equal(app.leads.length, 0);
+  assert.equal(app.get('booking-success').hidden, true);
+
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const pixel = html.match(/<!-- Meta Pixel Code -->\s*<script>([\s\S]*?)<\/script>/)[1];
+  assert.doesNotThrow(() => vm.runInNewContext(pixel, {
+    URLSearchParams, window: { location: { search: '?vista=agenda' } },
+  }), 'preview skips the entire Pixel script, including PageView');
 });
 
 test('the form opens local-time availability and sends exactly one Meta Lead after the booking acknowledgment', async () => {

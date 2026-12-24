@@ -82,6 +82,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .booking-slots:empty,.booking-slots+.field-note:empty{display:none}
 .application-card .booking-slot{align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
 .application-card .booking-slot input{margin:0}
+.booking-preview-slot{display:grid;place-items:center;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:9px;color:var(--heading);font-size:14px;font-variant-numeric:tabular-nums}
+#booking-form:has(#booking-navigation[hidden]){padding-bottom:24px}
 .booking-retry{justify-self:start;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fdfef9;color:var(--ink);font:700 14px/1.4 var(--sans);cursor:pointer}
 .booking-success{display:grid;justify-items:start;gap:14px;padding-bottom:24px;text-align:left}
 .booking-success p{font-size:15px;line-height:1.6}
