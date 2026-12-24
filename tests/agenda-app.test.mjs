@@ -67,6 +67,7 @@ function startApp(handle, { preview = false, now = '2026-12-24T01:30:00.000Z' } 
   get('booking-success').hidden = true;
   const calls = [];
   const leads = [];
+  const retryDelays = [];
   let sequence = 0;
   const context = vm.createContext({
     URL, URLSearchParams,
@@ -84,6 +85,10 @@ function startApp(handle, { preview = false, now = '2026-12-24T01:30:00.000Z' } 
       crypto: { randomUUID: () => 'record-' + ++sequence },
       fbq: (...args) => leads.push(args),
     },
+    setTimeout: (callback, delay) => {
+      retryDelays.push(delay);
+      queueMicrotask(callback);
+    },
     fetch: async (url, options = {}) => {
       const call = {
         url: new URL(url),
@@ -99,7 +104,7 @@ function startApp(handle, { preview = false, now = '2026-12-24T01:30:00.000Z' } 
 
   const getDay = day => get('booking-days').children.find(button => button.dataset.date === day);
   return {
-    get, fields, calls, leads,
+    get, fields, calls, leads, retryDelays,
     finishForm: async () => {
       for (let step = 0; step < steps.length; ++step) await get('next-step').dispatch('click');
       await new Promise(resolve => setImmediate(resolve));
@@ -225,9 +230,11 @@ test('the form opens local-time availability and sends exactly one Meta Lead aft
   assert.equal(app.calls[1].url.searchParams.get('action'), 'agenda_slots');
   assert.equal(app.calls[1].url.searchParams.get('date'), date);
   assert.equal(app.get('booking-slots').children[0].children[1].textContent, '22:40');
+  assert.equal(app.get('booking-confirm').hidden, true);
   assert.equal(app.leads.length, 0);
 
   await app.choose(slot.start);
+  assert.equal(app.get('booking-confirm').hidden, false);
   const submit = app.book();
   await app.book();
   assert.equal(app.leads.length, 0);
@@ -244,14 +251,45 @@ test('the form opens local-time availability and sends exactly one Meta Lead aft
   assert.equal(app.leads[0][3].eventID, 'edog-lead-agenda-record-1');
 });
 
-test('definitive conflicts refresh availability and uncertain confirmation reuses its original request', async () => {
+test('availability and selection are ready while the contact submission is still pending', async () => {
+  let confirmRegistration;
+  const registration = new Promise(resolve => { confirmRegistration = resolve; });
+  const app = startApp(call => {
+    if (!call.payload) return availability([slot]);
+    if (call.payload.action !== 'agenda_book') return registration;
+    return { ok: true, booking: { ...slot, time_zone: zone, meet_url: 'https://meet.google.com/aaa-bbbb-ccc' } };
+  });
+  const save = app.finishForm();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(app.get('evaluation-form').hidden, true);
+  assert.equal(app.get('booking-form').hidden, false);
+  assert.equal(app.get('booking-fields').disabled, false);
+  assert.equal(app.get('booking-slots').children.length, 1);
+  assert.equal(app.get('booking-confirm').hidden, true);
+  assert.equal(app.calls.length, 2);
+  await app.choose(slot.start);
+  assert.equal(app.get('booking-confirm').hidden, false);
+  assert.equal(app.get('booking-confirm').disabled, false);
+  const booking = app.book();
+  assert.equal(app.get('booking-confirm').disabled, true);
+  assert.equal(app.calls.length, 2, 'no booking request before the registration acknowledgement');
+  assert.equal(app.leads.length, 0);
+  confirmRegistration({ ok: true, booking_token: 'saved-session' });
+  await Promise.all([save, booking]);
+  assert.deepEqual(app.calls[2].payload, {
+    action: 'agenda_book', booking_token: 'saved-session', slot_start: slot.start, request_id: 'record-2',
+  });
+  assert.equal(app.get('booking-success').hidden, false);
+  assert.equal(app.leads.length, 1);
+});
+
+test('definitive conflicts refresh availability without retrying the stale slot', async () => {
   let lookups = 0;
   let bookings = 0;
   const app = startApp(call => {
     if (!call.payload) return availability(++lookups === 1 ? [slot] : [alternate]);
     if (call.payload.action !== 'agenda_book') return { ok: true, booking_token: 'session-b' };
     if (++bookings === 1) return { ok: false, code: 'SLOT_UNAVAILABLE' };
-    if (bookings === 2) return { ok: false, code: 'BOOKING_SYNC_PENDING' };
     return { ok: true, booking: { ...alternate, time_zone: zone, meet_url: 'https://example.invalid/fake-meet' } };
   });
   await app.finishForm();
@@ -259,20 +297,39 @@ test('definitive conflicts refresh availability and uncertain confirmation reuse
   await app.book();
   assert.equal(lookups, 2);
   assert.match(app.get('booking-error').textContent, /ocupar/);
+  assert.equal(app.get('booking-confirm').hidden, true);
+  assert.deepEqual(app.retryDelays, []);
   assert.equal(app.leads.length, 0);
   await app.choose(alternate.start);
   await app.book();
-  assert.equal(app.get('booking-back').disabled, true);
-  assert.equal(app.get('booking-fields').disabled, true);
-  assert.equal(app.get('booking-confirm').disabled, false);
-  assert.equal(app.get('booking-confirm').textContent, 'Verificar confirmación');
-  assert.equal(app.leads.length, 0);
-  await app.book();
 
   const sentBookings = app.calls.filter(call => call.payload?.action === 'agenda_book');
+  assert.equal(sentBookings.length, 2);
   assert.notEqual(sentBookings[0].payload.request_id, sentBookings[1].payload.request_id);
-  assert.deepEqual(sentBookings[1].payload, sentBookings[2].payload);
   assert.equal(app.get('booking-meet').hidden, true, 'reject non-Meet provider URLs');
+  assert.equal(app.leads.length, 1);
+});
+
+test('transient booking failures retry automatically with the same identity and emit one Lead on success', async () => {
+  let bookings = 0;
+  const app = startApp(call => {
+    if (!call.payload) return availability([slot]);
+    if (call.payload.action !== 'agenda_book') return { ok: true, booking_token: 'retry-session' };
+    assert.equal(app.leads.length, 0, 'no event before Calendar acknowledgement');
+    bookings += 1;
+    if (bookings === 2) throw new TypeError('Failed to fetch');
+    if (bookings < 4) return { ok: false, code: 'BOOKING_SYNC_PENDING' };
+    return { ok: true, booking: { ...slot, time_zone: zone, meet_url: 'https://meet.google.com/aaa-bbbb-ccc' } };
+  });
+  await app.finishForm();
+  await app.choose(slot.start);
+  await app.book();
+  const requests = app.calls.filter(call => call.payload?.action === 'agenda_book');
+  assert.equal(requests.length, 4);
+  for (const request of requests) assert.deepEqual(request.payload, requests[0].payload);
+  assert.deepEqual(app.retryDelays, [700, 1600, 3200]);
+  assert.equal(app.get('booking-error').hidden, true);
+  assert.equal(app.get('booking-success').hidden, false);
   assert.equal(app.leads.length, 1);
 });
 
@@ -305,17 +362,17 @@ test('returning to the form preserves answers and submit ID, and old availabilit
 });
 
 test('a response without a booking token leaves the submitted information editable', async () => {
-  const app = startApp(() => ({ ok: true }));
+  const app = startApp(call => call.payload ? ({ ok: true }) : availability([slot]));
   await app.finishForm();
   assert.equal(app.get('evaluation-form').hidden, false);
   assert.equal(app.get('booking-form').hidden, true);
   assert.equal(app.fields[1].value, 'tutor@example.invalid');
   assert.match(app.get('form-error').textContent, /habilitar la reserva/);
-  assert.equal(app.calls.length, 1);
+  assert.equal(app.calls.filter(call => call.payload).length, 1);
   assert.equal(app.leads.length, 0);
 });
 
-test('an expired pending token renews the same registration and displays the original confirmed time from Calendar', async () => {
+test('after the automatic retries, manual recovery renews the expired token without changing the reservation identity', async () => {
   let submissions = 0;
   let bookings = 0;
   const app = startApp(call => {
@@ -323,13 +380,21 @@ test('an expired pending token renews the same registration and displays the ori
     if (call.payload.action !== 'agenda_book') {
       return { ok: true, booking_token: 'session-' + ++submissions };
     }
-    if (++bookings === 1) return { ok: false, code: 'BOOKING_SYNC_PENDING' };
-    if (bookings === 2) return { ok: false, code: 'BOOKING_TOKEN_INVALID' };
+    if (++bookings <= 4) return { ok: false, code: 'BOOKING_SYNC_PENDING' };
+    if (bookings === 5) return { ok: false, code: 'BOOKING_TOKEN_INVALID' };
     return { ok: true, booking: { ...slot, time_zone: zone, meet_url: 'https://meet.google.com/aaa-bbbb-ccc' } };
   });
   await app.finishForm();
   await app.choose(alternate.start);
   await app.book();
+  assert.equal(bookings, 4);
+  assert.deepEqual(app.retryDelays, [700, 1600, 3200]);
+  assert.equal(app.get('booking-back').disabled, true);
+  assert.equal(app.get('booking-fields').disabled, true);
+  assert.equal(app.get('booking-confirm').disabled, false);
+  assert.equal(app.get('booking-confirm').textContent, 'Confirmar horario');
+  assert.doesNotMatch(app.get('booking-error').textContent, /verifica/i);
+  assert.equal(app.get('booking-success').hidden, true);
   assert.equal(app.leads.length, 0);
   await app.book();
 
@@ -337,8 +402,11 @@ test('an expired pending token renews the same registration and displays the ori
   assert.equal(formRequests.length, 2);
   assert.deepEqual(formRequests[0].payload, formRequests[1].payload);
   const sentBookings = app.calls.filter(call => call.payload?.action === 'agenda_book');
-  assert.deepEqual(sentBookings.map(call => call.payload.booking_token), ['session-1', 'session-1', 'session-2']);
+  assert.deepEqual(sentBookings.map(call => call.payload.booking_token), [
+    'session-1', 'session-1', 'session-1', 'session-1', 'session-1', 'session-2',
+  ]);
   assert.equal(new Set(sentBookings.map(call => call.payload.request_id)).size, 1);
+  assert.deepEqual(app.retryDelays, [700, 1600, 3200]);
   assert.equal(app.get('booking-success-title').textContent, 'Ya tienes una cita confirmada');
   assert.match(app.get('booking-when').textContent, /22:40 a 23:10/);
   assert.equal(app.leads.length, 1);

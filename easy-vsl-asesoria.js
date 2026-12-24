@@ -104,6 +104,7 @@
   const abierto = Date.now();
   let datosEnviados = null;
   let lastSubmission = null;
+  let pendingRegistration = null;
   let bookingToken = '';
   let slotRequestVersion = 0;
   let calendarToday = '';
@@ -238,11 +239,12 @@
   }
 
   function updateBookingControls() {
-    bookingFields.disabled = !previewMode && (bookingInFlight || bookingUncertain || !bookingToken);
-    bookingBack.disabled = bookingInFlight || bookingUncertain;
-    bookingConfirm.disabled = previewMode || bookingInFlight || !bookingToken || !availableSlots.has(selectedSlot);
-    bookingConfirm.textContent = bookingInFlight ? 'Confirmando…'
-      : bookingUncertain ? 'Verificar confirmación' : 'Confirmar horario';
+    const timeChosen = availableSlots.has(selectedSlot);
+    bookingFields.disabled = !previewMode && (bookingInFlight || bookingUncertain);
+    bookingBack.disabled = submitting || bookingInFlight || bookingUncertain;
+    bookingConfirm.hidden = previewMode || !timeChosen;
+    bookingConfirm.disabled = bookingConfirm.hidden || bookingInFlight || (!bookingToken && !submitting);
+    bookingConfirm.textContent = bookingInFlight ? 'Confirmando…' : 'Confirmar horario';
   }
 
   function renderSlots(slots, date) {
@@ -272,7 +274,7 @@
   }
 
   async function loadSlots({ preserveError = false } = {}) {
-    if ((!previewMode && !bookingToken) || bookingInFlight || bookingUncertain) return;
+    if (bookingForm.hidden || bookingInFlight || bookingUncertain) return;
     const version = ++slotRequestVersion;
     const date = selectedDate;
     selectedSlot = '';
@@ -294,8 +296,7 @@
       if (preserveError && availableSlots.size) bookingSlots.querySelector('input')?.focus();
     } catch {
       if (version !== slotRequestVersion) return;
-      bookingStatus.textContent = previewMode ? 'No pudimos consultar los horarios.'
-        : 'No pudimos consultar los horarios. Tus datos siguen guardados.';
+      bookingStatus.textContent = 'No pudimos consultar los horarios.';
       bookingRetry.hidden = false;
     }
   }
@@ -307,7 +308,7 @@
     lastBookingDay = isSunday(windowEnd) ? offsetDay(windowEnd, -1) : windowEnd;
     form.hidden = true;
     bookingForm.hidden = false;
-    counter.textContent = previewMode ? 'Consulta de disponibilidad' : 'Solicitud recibida';
+    counter.textContent = previewMode ? 'Consulta de disponibilidad' : 'Agenda tu asesoría';
     label.textContent = 'Fecha y horario';
     bookingTitle.focus();
     updateBookingControls();
@@ -337,11 +338,23 @@
     }
   }
 
+  async function confirmWithRetry(start, requestId) {
+    for (const delay of [700, 1600, 3200]) {
+      try {
+        return await reserveSlot(start, requestId);
+      } catch (failure) {
+        if (failure.code && failure.code !== 'BOOKING_SYNC_PENDING') throw failure;
+      }
+      await new Promise(resolve => setTimeout(resolve, delay));
+    }
+    return reserveSlot(start, requestId);
+  }
+
   async function confirmBooking(event) {
     event.preventDefault();
     if (previewMode) return;
     const slot = availableSlots.get(selectedSlot);
-    if (!bookingToken || !slot || bookingInFlight || bookingForm.hidden) return;
+    if (!slot || bookingInFlight || bookingForm.hidden || (!bookingToken && !submitting)) return;
     let requestId = bookingRequests.get(slot.start);
     if (!requestId) {
       requestId = makeId();
@@ -351,7 +364,12 @@
     showBookingError();
     updateBookingControls();
     try {
-      const result = await reserveSlot(slot.start, requestId);
+      if (!(await pendingRegistration)) {
+        bookingInFlight = false;
+        updateBookingControls();
+        return;
+      }
+      const result = await confirmWithRetry(slot.start, requestId);
       const booking = result.booking;
       if (!booking || booking.time_zone !== timeZone
           || !(Date.parse(booking.end) > Date.parse(booking.start))) throw new Error();
@@ -382,7 +400,7 @@
         showBookingError('La agenda no está disponible por ahora. Puedes volver a intentar con este horario.');
       } else {
         bookingUncertain = true;
-        showBookingError('Todavía no podemos confirmar el resultado. Verifica este mismo horario antes de elegir otro.');
+        showBookingError('La confirmación está tardando más de lo habitual.');
       }
       updateBookingControls();
       return;
@@ -390,7 +408,7 @@
     avisarClientePotencial();
   }
 
-  async function advance() {
+  function advance() {
     if (previewMode || submitting || form.hidden || !validateStep()) return;
     if (current < steps.length - 1) {
       showStep(current + 1);
@@ -401,34 +419,47 @@
     next.disabled = true;
     previous.disabled = true;
     next.textContent = 'Enviando…';
+    const datos = recolectarDatos();
+    const fingerprint = JSON.stringify(datos);
+    if (fingerprint !== lastSubmission?.fingerprint) {
+      lastSubmission = { fingerprint, submission_id: makeId(), submitted_at: new Date().toISOString() };
+      bookingRequests.clear();
+    }
+    datos.ms = Date.now() - abierto;
+    datos.submission_id = lastSubmission.submission_id;
+    datos.submitted_at = lastSubmission.submitted_at;
+    bookingToken = '';
+    pendingRegistration = saveRegistration(datos);
+    showBooking();
+    return pendingRegistration;
+  }
+
+  async function saveRegistration(datos) {
     try {
-      const datos = recolectarDatos();
-      const fingerprint = JSON.stringify(datos);
-      if (fingerprint !== lastSubmission?.fingerprint) {
-        lastSubmission = { fingerprint, submission_id: makeId(), submitted_at: new Date().toISOString() };
-        bookingRequests.clear();
-      }
-      datos.ms = Date.now() - abierto;
-      datos.submission_id = lastSubmission.submission_id;
-      datos.submitted_at = lastSubmission.submitted_at;
       const result = await post(datos);
       if (typeof result.booking_token !== 'string' || !result.booking_token.trim()) {
         throw new Error('No pudimos habilitar la reserva. Tus respuestas siguen aquí. Inténtalo de nuevo.');
       }
       bookingToken = result.booking_token;
       datosEnviados = datos;
-      showBooking();
+      counter.textContent = 'Solicitud recibida';
+      return true;
     } catch (fallo) {
+      ++slotRequestVersion;
+      bookingForm.hidden = true;
+      showStep(steps.length - 1);
       error.textContent = fallo.message && fallo.message !== 'Failed to fetch'
         ? fallo.message
         : 'No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo otra vez.';
       error.hidden = false;
       next.innerHTML = 'Reintentar <span aria-hidden="true">→</span>';
+      return false;
     } finally {
       submitting = false;
       steps[current].disabled = false;
       next.disabled = false;
       previous.disabled = current === 0;
+      updateBookingControls();
     }
   }
 
@@ -454,7 +485,7 @@
     updateBookingControls();
   });
   bookingBack.addEventListener('click', () => {
-    if (previewMode || bookingInFlight || bookingUncertain) return;
+    if (previewMode || submitting || bookingInFlight || bookingUncertain) return;
     ++slotRequestVersion;
     bookingForm.hidden = true;
     showStep(steps.length - 1);

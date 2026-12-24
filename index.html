@@ -8,8 +8,8 @@
   <meta name="description" content="Aprende a comprender a tu perro como yo comprendo a Kala. Asesoría 1 a 1 con herramientas adaptadas a tu perro y a tu realidad.">
   <link rel="preload" href="assets/fonts/LoraVariable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/ManropeVariable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="easy-vsl-asesoria.css?v=20261224-04">
-  <script src="easy-vsl-asesoria.js?v=20261224-03" defer></script>
+  <link rel="stylesheet" href="easy-vsl-asesoria.css?v=20261224-05">
+  <script src="easy-vsl-asesoria.js?v=20261224-05" defer></script>
   <!-- Meta Pixel Code -->
   <script>
   if (new URLSearchParams(window.location.search).get('vista') !== 'agenda') {
@@ -180,10 +180,10 @@
               </div>
             </div>
           </fieldset>
-          <p class="form-error" id="booking-error" role="alert" hidden></p>
+          <p class="field-note booking-feedback" id="booking-error" role="status" hidden></p>
           <div class="form-navigation" id="booking-navigation">
             <button id="booking-back" class="form-back" type="button"><span aria-hidden="true">←</span> Volver a tus datos</button>
-            <button id="booking-confirm" class="form-next" type="submit" disabled>Confirmar horario</button>
+            <button id="booking-confirm" class="form-next" type="submit" hidden disabled>Confirmar horario</button>
           </div>
         </form>
         <section class="booking-success" id="booking-success" aria-labelledby="booking-success-title" hidden>

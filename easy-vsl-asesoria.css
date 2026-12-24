@@ -306,6 +306,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 
 #booking-form:has(#booking-navigation[hidden]){padding-bottom:24px}
 .booking-retry{justify-self:start;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fdfef9;color:var(--ink);font:700 14px/1.4 var(--sans);cursor:pointer}
+.booking-feedback {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: left;
+}
 .booking-success{display:grid;justify-items:start;gap:14px;padding-bottom:24px;text-align:left}
 .booking-success p{font-size:15px;line-height:1.6}
 .booking-success a{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:10px 16px;border-radius:8px;font:700 15px/1.4 var(--sans);text-decoration:none}
